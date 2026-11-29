@@ -891,6 +891,72 @@
           "personId": "2826985"
         }
       ]
+    },
+    {
+      "id": "16070118",
+      "datum": "2026-11-27",
+      "heim": "TTF Laudenbach IV",
+      "gast": "TSV Rossfeld V",
+      "url": "https://ttbw.click-tt.de/cgi-bin/WebObjects/nuLigaTTDE.woa/wa/clubMeetingReport?championship=SK+Bez.+HO+26%2F27&club=3920&group=530002&meeting=16070118",
+      "spieler": [
+        {
+          "name": "Dietrich Kruth",
+          "personId": "382184"
+        },
+        {
+          "name": "Frank Repovs",
+          "personId": "2857966"
+        },
+        {
+          "name": "Erwin Mezger",
+          "personId": "2893743"
+        },
+        {
+          "name": "Dominik Huber",
+          "personId": "2819807"
+        },
+        {
+          "name": "Christopher Wolfert",
+          "personId": "393008"
+        },
+        {
+          "name": "Armin Ulshöfer",
+          "personId": "2902625"
+        }
+      ]
+    },
+    {
+      "id": "16071881",
+      "datum": "2026-11-27",
+      "heim": "TSG Kirchberg II",
+      "gast": "TTF Laudenbach II",
+      "url": "https://ttbw.click-tt.de/cgi-bin/WebObjects/nuLigaTTDE.woa/wa/clubMeetingReport?championship=SK+Bez.+HO+26%2F27&club=3920&group=529997&meeting=16071881",
+      "spieler": [
+        {
+          "name": "Christian Heer",
+          "personId": "360413"
+        },
+        {
+          "name": "Stefan Wolfert",
+          "personId": "361039"
+        },
+        {
+          "name": "Gerhard Wolfert",
+          "personId": "383646"
+        },
+        {
+          "name": "Florian Wolfert",
+          "personId": "384787"
+        },
+        {
+          "name": "Günter Friedel",
+          "personId": "392917"
+        },
+        {
+          "name": "Melanie Wolfert",
+          "personId": "392953"
+        }
+      ]
     }
   ],
   "fehler": [
@@ -902,13 +968,13 @@
     },
     {
       "typ": "bericht",
-      "datum": "2026-11-20",
-      "mannschaft": "spieleHerren2",
+      "datum": "2026-11-29",
+      "mannschaft": "spieleHerren1",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     },
     {
       "typ": "bericht",
-      "datum": "2026-11-27",
+      "datum": "2026-11-20",
       "mannschaft": "spieleHerren2",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     },
@@ -920,17 +986,11 @@
     },
     {
       "typ": "bericht",
-      "datum": "2026-11-27",
-      "mannschaft": "spieleHerren4",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
       "datum": "2026-11-28",
       "mannschaft": "spieleHerren5",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     }
   ],
-  "zuletztGeprueft": "2026-11-22T14:11:00+00:00",
+  "zuletztGeprueft": "2026-11-29T05:58:54+00:00",
   "vollstaendigBis": "2026-11-15"
 }
