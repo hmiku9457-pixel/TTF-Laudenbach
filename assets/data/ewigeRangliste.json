@@ -19,6 +19,12 @@
     },
     {
       "typ": "bericht",
+      "datum": "2026-12-04",
+      "mannschaft": "spieleHerren1",
+      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
+    },
+    {
+      "typ": "bericht",
       "datum": "2026-11-20",
       "mannschaft": "spieleHerren2",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
@@ -34,9 +40,15 @@
       "datum": "2026-11-28",
       "mannschaft": "spieleHerren5",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
+    },
+    {
+      "typ": "bericht",
+      "datum": "2026-12-04",
+      "mannschaft": "spieleHerren5",
+      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     }
   ],
-  "anzahlFehler": 5,
+  "anzahlFehler": 7,
   "anzahlBegegnungen": 29,
   "saisons": [
     "2026-27.json"
