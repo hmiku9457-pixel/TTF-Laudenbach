@@ -54,21 +54,21 @@
     "status": "gespielt"
   },
   {
-    "datum": "Fr., 20.11.2026",
-    "uhrzeit": "20:00",
-    "spielort": "1",
-    "heim": "TTF Laudenbach II",
-    "gast": "SC Buchenbach III",
-    "ergebnis": null,
-    "status": "geplant"
-  },
-  {
     "datum": "Fr., 27.11.2026",
     "uhrzeit": "20:00",
     "spielort": "1",
     "heim": "TSG Kirchberg II",
     "gast": "TTF Laudenbach II",
     "ergebnis": "1:9",
+    "status": "gespielt"
+  },
+  {
+    "datum": "Mo., 30.11.2026",
+    "uhrzeit": "20:00",
+    "spielort": "1",
+    "heim": "TTF Laudenbach II",
+    "gast": "SC Buchenbach III",
+    "ergebnis": "7:9",
     "status": "gespielt"
   },
   {

@@ -250,16 +250,6 @@
     "status": "gespielt"
   },
   {
-    "datum": "Fr., 20.11.2026",
-    "uhrzeit": "20:00",
-    "spielort": "1",
-    "klasse": "E KLA",
-    "heim": "TTF Laudenbach II",
-    "gast": "SC Buchenbach III",
-    "ergebnis": null,
-    "status": "geplant"
-  },
-  {
     "datum": "Sa., 21.11.2026",
     "uhrzeit": "12:15",
     "spielort": "1",
@@ -347,6 +337,16 @@
     "heim": "TTF Laudenbach",
     "gast": "SG Garnberg II",
     "ergebnis": "9:1",
+    "status": "gespielt"
+  },
+  {
+    "datum": "Mo., 30.11.2026",
+    "uhrzeit": "20:00",
+    "spielort": "1",
+    "klasse": "E KLA",
+    "heim": "TTF Laudenbach II",
+    "gast": "SC Buchenbach III",
+    "ergebnis": "7:9",
     "status": "gespielt"
   }
 ]
