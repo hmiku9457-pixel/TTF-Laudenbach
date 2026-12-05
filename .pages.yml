@@ -326,6 +326,21 @@ content:
               switcher: false
               media: false
 
+  - name: screenshot_import
+    label: Screenshot-Import
+    type: file
+    path: content/screenshot-import/aktuell.json
+    format: json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: payload
+        label: Geprüfter Datenblock
+        type: text
+        description: "Screenshot-Import unter https://www.ttf-laudenbach.de/pages/screenshot-import.html öffnen, Daten prüfen, kopieren und hier einfügen. Speichern startet die serverseitige Prüfung. Keine Screenshots oder privaten Daten einfügen."
+
 settings:
   content:
     merge: true

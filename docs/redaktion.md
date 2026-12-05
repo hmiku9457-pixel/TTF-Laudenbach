@@ -6,7 +6,7 @@ title: "Redaktionshandbuch – TTF Laudenbach"
 
 Dieses Handbuch richtet sich an alle Personen, die Neuigkeiten auf der Webseite der **Tischtennis-Freunde Laudenbach** pflegen. Für die normale redaktionelle Arbeit sind keine Kenntnisse in HTML, CSS, JavaScript, Python oder Git erforderlich.
 
-Die Redaktion arbeitet ausschließlich über **Pages CMS**. Technische Dateien der Webseite werden dabei nicht manuell bearbeitet.
+Die Redaktion arbeitet überwiegend über **Pages CMS**. Für Spielergebnisse und Ligatabellen gibt es zusätzlich den [Screenshot-Import](https://www.ttf-laudenbach.de/pages/screenshot-import.html); der geprüfte Datenblock wird anschließend im CMS gespeichert. Technische Dateien der Webseite werden dabei nicht manuell bearbeitet.
 
 ## 1. Was kann über das CMS gepflegt werden?
 
@@ -23,7 +23,7 @@ Die Redaktion arbeitet ausschließlich über **Pages CMS**. Technische Dateien d
 - Veranstaltungen hervorheben,
 - Trenner und zusätzliche Abstände verwenden.
 
-Navigation, Fotoalben und Seitenlayouts können über die vorgesehenen CMS-Formulare bearbeitet werden. Nicht zur Redaktion gehören technische Vorlagen, CSS/JavaScript, Spielpläne, Tabellenstände, Spielerlisten, Scraper und Workflows. Diese Bereiche werden separat technisch betreut.
+Navigation, Fotoalben und Seitenlayouts können über die vorgesehenen CMS-Formulare bearbeitet werden. Technische Vorlagen, CSS/JavaScript, Spielerlisten, Scraper und Workflows werden separat technisch betreut. Bestehende Spielergebnisse und vollständige Ligatabellen können über den Screenshot-Import ergänzt werden. Diese Bereiche werden separat technisch betreut.
 
 ## 2. Pages CMS öffnen
 

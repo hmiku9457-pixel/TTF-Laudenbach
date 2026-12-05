@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Screenshot-Import – TTF Laudenbach</title>
+<link rel="stylesheet" href="../assets/css/components/screenshot-import.css">
+</head>
+<body><main>
+<header><div class="eyebrow">TTF Laudenbach · Redaktion</div><h1>Screenshot-Import</h1><p>Ergebnisse und vollständige Ligatabellen erkennen, prüfen und für Pages CMS vorbereiten.</p><a href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Pages CMS öffnen</a> · <a href="https://github.com/hmiku9457-pixel/TTF-Laudenbach/actions/workflows/screenshot-import.yml" target="_blank" rel="noopener noreferrer">Importstatus</a></header>
+<section><h2>1. Screenshots hinzufügen</h2><p>PNG, JPG oder WebP; möglichst die ganze Tabelle bzw. Spielzeile mit Datum, Heim, Gast und Ergebnis. Keine vertraulichen Inhalte verwenden. Die Texterkennung läuft im Browser; beim ersten Start werden OCR-Dateien aus dem Internet geladen.</p>
+<div id="drop" tabindex="0" role="group" aria-label="Bilder hier ablegen oder einfügen"><strong>Bilder hier ablegen oder per Strg + V einfügen</strong><label class="button secondary">Dateien auswählen<input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><small>Bis zu 12 Bilder, je 15 MB</small></div>
+<div class="actions"><button id="recognize" disabled>Texterkennung starten</button><button id="clear" class="secondary" disabled>Alles entfernen</button></div><p id="status" role="status" aria-live="polite">Spielpläne und Tabellen werden geladen …</p><div id="images"></div></section>
+<section><h2>2. Änderungen prüfen</h2><p>Erkannte Werte werden mit den veröffentlichten Daten abgeglichen. Fehler im erkannten Text korrigieren und erneut auswerten. Vorhandene abweichende Ergebnisse, ältere oder unvollständige Tabellen werden nicht übernommen.</p><div class="actions"><button id="parse" class="secondary" disabled>Text erneut auswerten</button></div><div id="preview" aria-live="polite">Noch keine Auswertung.</div></section>
+<section><h2>3. Übernehmen</h2><p>Nach der Prüfung den vorbereiteten Datenblock kopieren. In Pages CMS (Branch main) unter <strong>Screenshot-Import</strong> in das Feld „Geprüfter Datenblock“ einfügen und speichern. Die GitHub Action prüft alles erneut und veröffentlicht nur gültige Änderungen. Keine Zugangsdaten auf dieser Seite eingeben.</p>
+<label class="review"><input type="checkbox" id="review" disabled> Ich habe alle angezeigten Änderungen mit den Screenshots verglichen.</label>
+<div class="actions"><button id="copy" disabled>Datenblock kopieren</button><a class="button secondary" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Zum CMS</a></div>
+<textarea id="output" readonly rows="6" aria-label="Geprüfter Datenblock" placeholder="Der Datenblock erscheint nach der Freigabe."></textarea>
+<p id="exportStatus" role="status"></p></section>
+<footer>Nur für redaktionelle Arbeit. Keine direkten Änderungen an der Live-Webseite durch dieses Werkzeug.</footer>
+</main><script type="module" src="../assets/js/features/screenshot-import-ui.mjs"></script></body></html>

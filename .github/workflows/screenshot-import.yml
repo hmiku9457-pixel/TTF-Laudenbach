@@ -1,0 +1,64 @@
+name: Screenshot-Import – Daten prüfen und veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/screenshot-import/aktuell.json"
+      - ".github/workflows/screenshot-import.yml"
+      - "assets/python/import_screenshot_data.py"
+      - "assets/js/features/screenshot-import*.mjs"
+      - "tests/test_screenshot_import*"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repository-writer
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Import- und Parser-Tests
+        run: |
+          python -m unittest discover -s tests -p "test_screenshot_import.py" -v
+          node --check assets/js/features/screenshot-import-ui.mjs
+          node tests/test_screenshot_import.mjs
+          python -m unittest discover -s tests -p "test_import_assistant_data.py" -v
+      - name: Bestätigten Datenblock prüfen und übernehmen
+        run: python assets/python/import_screenshot_data.py
+      - name: Datendateien gemeinsam committen
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/data
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daten: redaktionell geprüfte Screenshot-Ergebnisse übernehmen"
+          # Kein Rebase: bei parallel geänderten Daten neu prüfen statt überschreiben.
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: import
+    if: needs.import.result == 'success' && needs.import.outputs.changed == 'true'
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml

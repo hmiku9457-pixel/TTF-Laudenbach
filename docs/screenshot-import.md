@@ -1,0 +1,12 @@
+# Screenshot-Import – Redaktion
+Die Redaktionsseite https://www.ttf-laudenbach.de/pages/screenshot-import.html lädt die veröffentlichten Spielpläne und Tabellen. Bilder werden nicht gespeichert oder hochgeladen. Die Browser-OCR (Tesseract.js 5.1.1, Deutsch/Englisch) lädt Bibliothek, Worker und Sprachmodelle von externen CDN-Diensten. Keine vertraulichen Bilder verwenden.
+
+1. Screenshots auswählen, ablegen oder einfügen; Texterkennung starten.
+2. Automatische Erkennung prüfen. Bei Problemen Mannschaft und Typ auswählen, OCR-Text korrigieren, erneut auswerten. Vollständige Tabellen mit Rang, Name, Partien, S/U/N, Spiele, Differenz und Punkten unterstützen; Spielzeilen benötigen Datum, Heim, Gast und Ergebnis.
+3. Geprüfte Änderungen bestätigen, Datenblock kopieren.
+4. Im Pages CMS auf main unter Screenshot-Import in das Feld Geprüfter Datenblock einfügen und speichern.
+5. [Importstatus](https://github.com/hmiku9457-pixel/TTF-Laudenbach/actions/workflows/screenshot-import.yml) prüfen. Die bestehende Live-Seite bleibt bei Fehlern unverändert.
+
+Keine GitHub-Tokens in der OCR-Seite, keine Bilder im öffentlichen Repo. Nur bestehende Begegnungen ergänzen, keine neuen Spielpläne und keine Korrektur widersprüchlicher Resultate. Tabellen müssen vollständig sein, mit bekannter Mannschaftsliste und nicht rückläufigen Zählern. Herren II/III teilen sich eine Liga und werden gemeinsam aktualisiert. Gleichartige Daten sind idempotent; ein Konflikt beendet den serverseitigen Import ohne Commit. Mannschaftsspielberichte, Einzel/Doppel und Ewige Rangliste sind in dieser Ausbaustufe nicht automatisch enthalten (echte Bericht-IDs und Aufstellungen müssen unabhängig verifiziert werden). Das Ergebnis ist ein separater, redaktionell bestätigter Importweg neben dem täglichen Assistenten-Import.
+
+Bei Ausfall des OCR-CDN kann Text in den OCR-Textfeldern manuell korrigiert/eingefügt werden. Reale Screenshot-Layouts können von den erwarteten Zeilenformaten abweichen; dann wird kein unsicherer Datensatz übernommen. Die Browser-Vorschau ist keine Veröffentlichungsbestätigung.
