@@ -957,52 +957,230 @@
           "personId": "392953"
         }
       ]
+    },
+    {
+      "id": "reviewed-405fa16724b7542d3cef1ca425ff6e7c",
+      "datum": "2026-11-28",
+      "heim": "SpVgg Gröningen-Satteldorf VI",
+      "gast": "TTF Laudenbach III",
+      "spieler": [
+        {
+          "name": "Dietrich Kruth",
+          "personId": "382184"
+        },
+        {
+          "name": "Dominik Huber",
+          "personId": "2819807"
+        },
+        {
+          "name": "Florian Wolfert",
+          "personId": "384787"
+        },
+        {
+          "name": "Frank Repovs",
+          "personId": "2857966"
+        },
+        {
+          "name": "Melanie Wolfert",
+          "personId": "392953"
+        },
+        {
+          "name": "Stefan Wolfert",
+          "personId": "361039"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
+    },
+    {
+      "id": "reviewed-807c130f4e441ab343a103e20fe4bafa",
+      "datum": "2026-11-28",
+      "heim": "TSG Kirchberg",
+      "gast": "TTF Laudenbach",
+      "spieler": [
+        {
+          "name": "Hubert Kraft",
+          "personId": "391386"
+        },
+        {
+          "name": "Ludwig Moll",
+          "personId": "392912"
+        },
+        {
+          "name": "Manuel Ilzhöfer",
+          "personId": "360416"
+        },
+        {
+          "name": "Oleksandr Pochereniuk",
+          "personId": "2837640"
+        },
+        {
+          "name": "Peter Pflüger",
+          "personId": "477913"
+        },
+        {
+          "name": "Thomas Ruske",
+          "personId": "369539"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
+    },
+    {
+      "id": "reviewed-b241c0033258f631dd88105f1b805c88",
+      "datum": "2026-11-28",
+      "heim": "TTF Laudenbach V",
+      "gast": "TSV Markelsheim II",
+      "spieler": [
+        {
+          "name": "Armin Ulshöfer",
+          "personId": "2902625"
+        },
+        {
+          "name": "Linda Ilzhöfer",
+          "personId": null
+        },
+        {
+          "name": "Markus Rahn",
+          "personId": "3117090"
+        },
+        {
+          "name": "Tobias Kimmelmann",
+          "personId": "2961406"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
+    },
+    {
+      "id": "reviewed-1cf1b2c15d0d728a1ef9454a9d4c3726",
+      "datum": "2026-11-29",
+      "heim": "TTF Laudenbach",
+      "gast": "SG Garnberg II",
+      "spieler": [
+        {
+          "name": "Hubert Kraft",
+          "personId": "391386"
+        },
+        {
+          "name": "Ludwig Moll",
+          "personId": "392912"
+        },
+        {
+          "name": "Manuel Ilzhöfer",
+          "personId": "360416"
+        },
+        {
+          "name": "Oleksandr Pochereniuk",
+          "personId": "2837640"
+        },
+        {
+          "name": "Peter Pflüger",
+          "personId": "477913"
+        },
+        {
+          "name": "Thomas Ruske",
+          "personId": "369539"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
+    },
+    {
+      "id": "reviewed-3d8e3155704b1bcc1df6a5029034b868",
+      "datum": "2026-11-30",
+      "heim": "TTF Laudenbach II",
+      "gast": "SC Buchenbach III",
+      "spieler": [
+        {
+          "name": "Christian Heer",
+          "personId": "360413"
+        },
+        {
+          "name": "Dietrich Kruth",
+          "personId": "382184"
+        },
+        {
+          "name": "Gerhard Wolfert",
+          "personId": "383646"
+        },
+        {
+          "name": "Günter Friedel",
+          "personId": "392917"
+        },
+        {
+          "name": "Jörg Hever",
+          "personId": "1994826"
+        },
+        {
+          "name": "Martin Schneider",
+          "personId": "2113412"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
+    },
+    {
+      "id": "reviewed-31521f7582787bc8fdc3f30aaf82b567",
+      "datum": "2026-12-04",
+      "heim": "TTF Laudenbach",
+      "gast": "SV Tiefenbach",
+      "spieler": [
+        {
+          "name": "Hubert Kraft",
+          "personId": "391386"
+        },
+        {
+          "name": "Ludwig Moll",
+          "personId": "392912"
+        },
+        {
+          "name": "Manuel Ilzhöfer",
+          "personId": "360416"
+        },
+        {
+          "name": "Oleksandr Pochereniuk",
+          "personId": "2837640"
+        },
+        {
+          "name": "Peter Pflüger",
+          "personId": "477913"
+        },
+        {
+          "name": "Thomas Ruske",
+          "personId": "369539"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
     }
   ],
   "fehler": [
     {
       "typ": "bericht",
-      "datum": "2026-11-28",
-      "mannschaft": "spieleHerren1",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-11-29",
-      "mannschaft": "spieleHerren1",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-04",
-      "mannschaft": "spieleHerren1",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-11-20",
-      "mannschaft": "spieleHerren2",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-11-28",
-      "mannschaft": "spieleHerren3",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-11-28",
-      "mannschaft": "spieleHerren5",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
       "datum": "2026-12-04",
       "mannschaft": "spieleHerren5",
+      "meldung": "Bestätigte TTF-Aufstellung aus Spielbericht fehlt."
+    },
+    {
+      "typ": "bericht",
+      "datum": "2026-12-05",
+      "mannschaft": "spieleHerren4",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     }
   ],
-  "zuletztGeprueft": "2026-11-29T05:58:54+00:00",
+  "zuletztGeprueft": "2026-12-05T14:55:17+00:00",
   "vollstaendigBis": "2026-11-15"
 }
