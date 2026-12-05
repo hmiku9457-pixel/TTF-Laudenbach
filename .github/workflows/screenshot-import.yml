@@ -34,6 +34,7 @@ jobs:
           python -m unittest discover -s tests -p "test_screenshot_import.py" -v
           node --check assets/js/features/screenshot-import-ui.mjs
           node tests/test_screenshot_import.mjs
+          node tests/test_screenshot_import_ui.mjs
           python -m unittest discover -s tests -p "test_import_assistant_data.py" -v
       - name: Bestätigten Datenblock prüfen und übernehmen
         run: python assets/python/import_screenshot_data.py

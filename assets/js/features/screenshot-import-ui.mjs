@@ -5,7 +5,7 @@ let ready=false,busy=false,batch=null;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const teamLabel=t=>t.replace(/(\D+)(\d+)/,'$1 $2');
 function invalidate(){batch=null;$('review').checked=false;$('review').disabled=true;$('copy').disabled=true;$('output').value='';$('preview').textContent='Änderungen noch nicht geprüft. Bitte „Änderungen prüfen“ wählen.';$('exportStatus').textContent='';}
-function buttons(){$('recognize').disabled=!ready||busy||!items.length;$('clear').disabled=busy||!items.length;$('parse').disabled=!ready||busy||!items.some(i=>i.text.value.trim());$('files').disabled=busy;items.forEach(i=>{i.remove.disabled=busy;i.text.disabled=busy;i.team.disabled=busy;i.kind.disabled=busy;i.draftBox.querySelectorAll('input,button').forEach(e=>e.disabled=busy);});}
+function buttons(){$('recognize').disabled=!ready||busy||!items.length;$('recognize').title=busy?'Texterkennung läuft':!ready?'Spielpläne und Tabellen sind noch nicht geladen':!items.length?'Zuerst mindestens einen Screenshot hinzufügen':'';$('clear').disabled=busy||!items.length;$('parse').disabled=!ready||busy||!items.some(i=>i.text.value.trim());$('files').disabled=busy;items.forEach(i=>{i.remove.disabled=busy;i.text.disabled=busy;i.team.disabled=busy;i.kind.disabled=busy;i.draftBox.querySelectorAll('input,button').forEach(e=>e.disabled=busy);});}
 function select(label,values){const l=el('label',label),s=el('select');for(const [v,t] of values){const o=el('option',t);o.value=v;s.append(o);}l.append(s);return [l,s];}
 function addFiles(files){
  if(busy)return;
@@ -21,7 +21,7 @@ function addFiles(files){
   const message=el('small','Noch nicht analysiert.');const draftBox=el('div',undefined,'draft-box');right.append(title,controls,text,message);card.append(left,right,draftBox);$('images').append(card);
   const item={file:f,card,url,img,team,kind,text,message,remove,draftBox,edits:new Map()};items.push(item);
   remove.onclick=()=>{URL.revokeObjectURL(url);items.splice(items.indexOf(item),1);card.remove();invalidate();buttons();};
-  for(const input of [team,kind,text])if(k!=='spieleDifferenz')input.addEventListener('input',()=>{invalidate();buttons();});
+  for(const input of [team,kind,text])input.addEventListener('input',()=>{invalidate();buttons();});
  }
  invalidate();buttons();$('status').textContent=items.length+' Screenshot(s) hinzugefügt.'+(rejected?' '+rejected+' Datei(en) abgelehnt.':'');
 }
@@ -123,7 +123,7 @@ function renderDraft(item,draft){
     if(problems.length){input.classList.add('draft-invalid');input.setAttribute('aria-invalid','true');input.title=problems.map(issue=>issue.message).join(' · ');}
     if(k==='spieleDifferenz'){input.readOnly=true;input.tabIndex=-1;input.classList.add('draft-derived');input.title='Automatisch berechnet: gewonnene minus verlorene Spiele';}
     if(k!=='spieleDifferenz'&&Object.hasOwn(manual[row.mannschaft]||{},k))input.classList.add('draft-edited');
-    input.addEventListener('input',()=>{
+    if(k!=='spieleDifferenz')input.addEventListener('input',()=>{
      const changed=manual[row.mannschaft]||(manual[row.mannschaft]=Object.create(null));
      changed[k]=input.value;
      input.classList.toggle('draft-missing',!input.value.trim());input.classList.add('draft-edited');
@@ -182,7 +182,7 @@ $('parse').onclick=parse;
 $('review').onchange=()=>{const valid=Boolean(batch&&$('review').checked&&(batch.matches.length||batch.tables.length));$('copy').disabled=!valid;$('output').value=valid?exportBatch(batch):'';$('exportStatus').textContent='';};
 $('copy').onclick=async()=>{if(!$('output').value)return;try{await navigator.clipboard.writeText($('output').value);$('exportStatus').textContent='Kopiert. Jetzt im CMS einfügen und speichern.';}catch{$('output').focus();$('output').select();$('exportStatus').textContent='Automatisches Kopieren nicht verfügbar. Bitte den markierten Text manuell kopieren.';}};
 async function load(){
- try{await Promise.all(TEAMS.map(async t=>{for(const [prefix,target] of [['spiele',schedules],['tabelle',tables]]){const r=await fetch('../assets/data/'+prefix+t+'.json',{cache:'no-store'});if(!r.ok)throw new Error(prefix+t+' nicht verfügbar');const data=await r.json();if(!Array.isArray(data))throw new Error('Ungültige Daten');target[t]=data;}}));ready=true;$('status').textContent='Spielpläne und Tabellen geladen. Screenshots auswählen.';buttons();}
- catch(e){$('status').textContent='Daten konnten nicht geladen werden: '+e.message+' – Seite neu laden.';}
+ try{await Promise.all(TEAMS.map(async t=>{for(const [prefix,target] of [['spiele',schedules],['tabelle',tables]]){const r=await fetch('../assets/data/'+prefix+t+'.json',{cache:'no-store'});if(!r.ok)throw new Error(prefix+t+' nicht verfügbar');const data=await r.json();if(!Array.isArray(data))throw new Error('Ungültige Daten');target[t]=data;}}));ready=true;$('status').textContent=items.length?items.length+' Screenshot(s) bereit. Texterkennung starten.':'Spielpläne und Tabellen geladen. Screenshots auswählen.';buttons();}
+ catch(e){$('status').textContent='Daten konnten nicht geladen werden: '+e.message+' – Seite neu laden.';buttons();}
 }
 load();
