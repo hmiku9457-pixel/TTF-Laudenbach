@@ -23,90 +23,90 @@
   },
   {
     "rang": "3",
-    "mannschaft": "TV Niederstetten",
-    "partien": "6",
-    "siege": "3",
-    "unentschieden": "2",
-    "niederlagen": "1",
-    "spiele": "47:28",
-    "spieleDifferenz": "+19",
-    "punkte": "8:4"
+    "mannschaft": "TSV Rossfeld V",
+    "partien": "8",
+    "siege": "5",
+    "unentschieden": "0",
+    "niederlagen": "3",
+    "spiele": "60:51",
+    "spieleDifferenz": "+9",
+    "punkte": "10:6"
   },
   {
     "rang": "4",
-    "mannschaft": "TSV Rossfeld V",
-    "partien": "6",
+    "mannschaft": "TSV Gerabronn III",
+    "partien": "8",
     "siege": "4",
-    "unentschieden": "0",
-    "niederlagen": "2",
-    "spiele": "45:36",
-    "spieleDifferenz": "+9",
-    "punkte": "8:4"
+    "unentschieden": "1",
+    "niederlagen": "3",
+    "spiele": "57:43",
+    "spieleDifferenz": "+14",
+    "punkte": "9:7"
   },
   {
     "rang": "5",
-    "mannschaft": "TSV Gerabronn III",
+    "mannschaft": "TV Niederstetten",
     "partien": "7",
     "siege": "3",
-    "unentschieden": "1",
-    "niederlagen": "3",
-    "spiele": "48:43",
-    "spieleDifferenz": "+5",
-    "punkte": "7:7"
+    "unentschieden": "2",
+    "niederlagen": "2",
+    "spiele": "53:37",
+    "spieleDifferenz": "+16",
+    "punkte": "8:6"
   },
   {
     "rang": "6",
-    "mannschaft": "SV Bieberehren",
-    "partien": "7",
+    "mannschaft": "FC Igersheim II",
+    "partien": "8",
     "siege": "3",
-    "unentschieden": "1",
+    "unentschieden": "2",
     "niederlagen": "3",
-    "spiele": "47:47",
-    "spieleDifferenz": "0",
-    "punkte": "7:7"
+    "spiele": "59:57",
+    "spieleDifferenz": "+2",
+    "punkte": "8:8"
   },
   {
     "rang": "7",
-    "mannschaft": "FC Igersheim II",
-    "partien": "6",
-    "siege": "2",
+    "mannschaft": "SV Bieberehren",
+    "partien": "8",
+    "siege": "3",
     "unentschieden": "1",
-    "niederlagen": "3",
-    "spiele": "42:43",
-    "spieleDifferenz": "-1",
-    "punkte": "5:7"
+    "niederlagen": "4",
+    "spiele": "47:56",
+    "spieleDifferenz": "-9",
+    "punkte": "7:9"
   },
   {
     "rang": "8",
     "mannschaft": "KSG Ellrichshausen III",
-    "partien": "6",
+    "partien": "7",
     "siege": "1",
-    "unentschieden": "1",
+    "unentschieden": "2",
     "niederlagen": "4",
-    "spiele": "36:51",
+    "spiele": "44:59",
     "spieleDifferenz": "-15",
-    "punkte": "3:9"
+    "punkte": "4:10"
   },
   {
     "rang": "9",
     "mannschaft": "TTF Laudenbach IV",
-    "partien": "6",
-    "siege": "0",
+    "partien": "7",
+    "siege": "1",
     "unentschieden": "2",
     "niederlagen": "4",
-    "spiele": "24:52",
-    "spieleDifferenz": "-28",
-    "punkte": "2:10"
+    "spiele": "33:58",
+    "spieleDifferenz": "-25",
+    "punkte": "4:10"
   },
   {
     "rang": "10",
     "mannschaft": "SC Buchenbach IV",
-    "partien": "7",
+    "partien": "8",
     "siege": "1",
     "unentschieden": "0",
-    "niederlagen": "6",
-    "spiele": "26:57",
-    "spieleDifferenz": "-31",
-    "punkte": "2:12"
+    "niederlagen": "7",
+    "spiele": "32:66",
+    "spieleDifferenz": "-34",
+    "punkte": "2:14"
   }
 ]

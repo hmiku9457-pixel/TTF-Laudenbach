@@ -41,8 +41,8 @@
     "spielort": "1",
     "heim": "TTF Laudenbach V",
     "gast": "TSV Markelsheim II",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "1:9",
+    "status": "gespielt"
   },
   {
     "datum": "Fr., 04.12.2026",
@@ -50,8 +50,8 @@
     "spielort": "1",
     "heim": "TTF Laudenbach V",
     "gast": "FC Creglingen II",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "5:5",
+    "status": "gespielt"
   },
   {
     "datum": "Sa., 30.01.2027",

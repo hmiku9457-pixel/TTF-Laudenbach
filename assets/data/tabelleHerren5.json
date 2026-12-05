@@ -13,67 +13,67 @@
   {
     "rang": "2",
     "mannschaft": "TSV Markelsheim II",
-    "partien": "5",
-    "siege": "2",
+    "partien": "6",
+    "siege": "3",
     "unentschieden": "1",
     "niederlagen": "2",
-    "spiele": "29:21",
-    "spieleDifferenz": "+8",
-    "punkte": "5:5"
+    "spiele": "38:22",
+    "spieleDifferenz": "+16",
+    "punkte": "7:5"
   },
   {
     "rang": "3",
-    "mannschaft": "VFB Bad Mergentheim IV",
-    "partien": "3",
-    "siege": "1",
-    "unentschieden": "2",
-    "niederlagen": "0",
-    "spiele": "18:12",
-    "spieleDifferenz": "+6",
-    "punkte": "4:2"
+    "mannschaft": "SV Elpersheim IV",
+    "partien": "5",
+    "siege": "3",
+    "unentschieden": "0",
+    "niederlagen": "2",
+    "spiele": "25:25",
+    "spieleDifferenz": "0",
+    "punkte": "6:4"
   },
   {
     "rang": "4",
     "mannschaft": "FC Creglingen II",
-    "partien": "4",
+    "partien": "6",
     "siege": "2",
-    "unentschieden": "0",
+    "unentschieden": "2",
     "niederlagen": "2",
-    "spiele": "22:18",
+    "spiele": "32:28",
     "spieleDifferenz": "+4",
-    "punkte": "4:4"
+    "punkte": "6:6"
   },
   {
     "rang": "5",
-    "mannschaft": "SV Elpersheim IV",
-    "partien": "3",
+    "mannschaft": "VFB Bad Mergentheim IV",
+    "partien": "4",
     "siege": "1",
-    "unentschieden": "0",
-    "niederlagen": "2",
-    "spiele": "10:20",
-    "spieleDifferenz": "-10",
-    "punkte": "2:4"
+    "unentschieden": "3",
+    "niederlagen": "0",
+    "spiele": "23:17",
+    "spieleDifferenz": "+6",
+    "punkte": "5:3"
   },
   {
     "rang": "6",
-    "mannschaft": "SC Buchenbach V",
-    "partien": "5",
+    "mannschaft": "TTF Laudenbach V",
+    "partien": "6",
     "siege": "0",
     "unentschieden": "2",
-    "niederlagen": "3",
-    "spiele": "12:38",
+    "niederlagen": "4",
+    "spiele": "17:43",
     "spieleDifferenz": "-26",
-    "punkte": "2:8"
+    "punkte": "2:10"
   },
   {
     "rang": "7",
-    "mannschaft": "TTF Laudenbach V",
-    "partien": "3",
+    "mannschaft": "SC Buchenbach V",
+    "partien": "6",
     "siege": "0",
-    "unentschieden": "1",
-    "niederlagen": "2",
-    "spiele": "8:22",
-    "spieleDifferenz": "-14",
-    "punkte": "1:5"
+    "unentschieden": "2",
+    "niederlagen": "4",
+    "spiele": "14:46",
+    "spieleDifferenz": "-32",
+    "punkte": "2:10"
   }
 ]
