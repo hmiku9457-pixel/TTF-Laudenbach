@@ -2,15 +2,9 @@
   "schemaVersion": 1,
   "masterStichtag": "2026-09-18",
   "exportStichtag": "2026-11-15",
-  "zuletztGeprueft": "2026-12-05T14:55:17+00:00",
+  "zuletztGeprueft": "2026-12-05T15:11:13+00:00",
   "unvollstaendig": true,
   "hinweise": [
-    {
-      "typ": "bericht",
-      "datum": "2026-12-04",
-      "mannschaft": "spieleHerren5",
-      "meldung": "Bestätigte TTF-Aufstellung aus Spielbericht fehlt."
-    },
     {
       "typ": "bericht",
       "datum": "2026-12-05",
@@ -18,8 +12,8 @@
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     }
   ],
-  "anzahlFehler": 2,
-  "anzahlBegegnungen": 35,
+  "anzahlFehler": 1,
+  "anzahlBegegnungen": 36,
   "saisons": [
     "2026-27.json"
   ],
@@ -466,6 +460,14 @@
     },
     {
       "rang": 56,
+      "name": "Sascha Warth",
+      "master": 36,
+      "delta": 2,
+      "spiele": 38,
+      "exportSpiele": 36
+    },
+    {
+      "rang": 56,
       "name": "Wolfgang Silberzahn",
       "master": 38,
       "delta": 0,
@@ -473,20 +475,12 @@
       "exportSpiele": 38
     },
     {
-      "rang": 57,
+      "rang": 58,
       "name": "Günter Kraft",
       "master": 37,
       "delta": 0,
       "spiele": 37,
       "exportSpiele": 37
-    },
-    {
-      "rang": 57,
-      "name": "Sascha Warth",
-      "master": 36,
-      "delta": 1,
-      "spiele": 37,
-      "exportSpiele": 36
     },
     {
       "rang": 59,
@@ -698,6 +692,14 @@
     },
     {
       "rang": 85,
+      "name": "Armin Ulshöfer",
+      "master": 4,
+      "delta": 9,
+      "spiele": 13,
+      "exportSpiele": 9
+    },
+    {
+      "rang": 85,
       "name": "Carl Klärle",
       "master": 13,
       "delta": 0,
@@ -705,15 +707,7 @@
       "exportSpiele": 13
     },
     {
-      "rang": 86,
-      "name": "Armin Ulshöfer",
-      "master": 4,
-      "delta": 8,
-      "spiele": 12,
-      "exportSpiele": 9
-    },
-    {
-      "rang": 86,
+      "rang": 87,
       "name": "Peter Pflüger",
       "master": 3,
       "delta": 9,
@@ -751,6 +745,14 @@
       "delta": 0,
       "spiele": 8,
       "exportSpiele": 8
+    },
+    {
+      "rang": 91,
+      "name": "Markus Rahn",
+      "master": 0,
+      "delta": 8,
+      "spiele": 8,
+      "exportSpiele": 5
     },
     {
       "rang": 91,
@@ -793,7 +795,7 @@
       "exportSpiele": 8
     },
     {
-      "rang": 97,
+      "rang": 98,
       "name": "Adriane Wetzel",
       "master": 7,
       "delta": 0,
@@ -801,7 +803,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 97,
+      "rang": 98,
       "name": "Andrea Hofmann",
       "master": 7,
       "delta": 0,
@@ -809,7 +811,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 97,
+      "rang": 98,
       "name": "Kerstin Wildermuth",
       "master": 7,
       "delta": 0,
@@ -817,15 +819,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 97,
-      "name": "Markus Rahn",
-      "master": 0,
-      "delta": 7,
-      "spiele": 7,
-      "exportSpiele": 5
-    },
-    {
-      "rang": 97,
+      "rang": 98,
       "name": "Max Maureira",
       "master": 7,
       "delta": 0,
@@ -865,7 +859,15 @@
       "exportSpiele": 5
     },
     {
-      "rang": 106,
+      "rang": 104,
+      "name": "Tobias Kimmelmann",
+      "master": 1,
+      "delta": 4,
+      "spiele": 5,
+      "exportSpiele": 2
+    },
+    {
+      "rang": 107,
       "name": "Michaela Lampert",
       "master": 4,
       "delta": 0,
@@ -873,20 +875,12 @@
       "exportSpiele": 4
     },
     {
-      "rang": 106,
+      "rang": 107,
       "name": "Rainer Wehr",
       "master": 4,
       "delta": 0,
       "spiele": 4,
       "exportSpiele": 4
-    },
-    {
-      "rang": 106,
-      "name": "Tobias Kimmelmann",
-      "master": 1,
-      "delta": 3,
-      "spiele": 4,
-      "exportSpiele": 2
     },
     {
       "rang": 109,

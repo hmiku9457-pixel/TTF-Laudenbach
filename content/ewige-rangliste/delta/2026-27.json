@@ -1165,15 +1165,37 @@
         "typ": "nutzer-screenshot",
         "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
       }
+    },
+    {
+      "id": "reviewed-d1f40e853a0706aa30cfa6d05123703c",
+      "datum": "2026-12-04",
+      "heim": "TTF Laudenbach V",
+      "gast": "FC Creglingen II",
+      "spieler": [
+        {
+          "name": "Armin Ulshöfer",
+          "personId": "2902625"
+        },
+        {
+          "name": "Markus Rahn",
+          "personId": "3117090"
+        },
+        {
+          "name": "Sascha Warth",
+          "personId": "1325669"
+        },
+        {
+          "name": "Tobias Kimmelmann",
+          "personId": "2961406"
+        }
+      ],
+      "quelle": {
+        "typ": "nutzer-screenshot",
+        "beschreibung": "Redaktionell bestätigte Aufstellung aus Spielbericht (OCR oder manuelle Auswahl)"
+      }
     }
   ],
   "fehler": [
-    {
-      "typ": "bericht",
-      "datum": "2026-12-04",
-      "mannschaft": "spieleHerren5",
-      "meldung": "Bestätigte TTF-Aufstellung aus Spielbericht fehlt."
-    },
     {
       "typ": "bericht",
       "datum": "2026-12-05",
@@ -1181,6 +1203,6 @@
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
     }
   ],
-  "zuletztGeprueft": "2026-12-05T14:55:17+00:00",
+  "zuletztGeprueft": "2026-12-05T15:11:13+00:00",
   "vollstaendigBis": "2026-11-15"
 }
