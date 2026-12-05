@@ -69,10 +69,12 @@ export function applyGameEdits(parsed,edits={},confirmedDates={}){
     const value=manual?String(edits[id]).trim():(g.ergebnis||g.rawScore);
     const ergebnis=manual?normalizeGameScore(value):g.ergebnis;
     const dateConfirmed=!g.previousDatum||confirmedDates[id]===g.previousDatum;
-    const issue=[!dateConfirmed?'Terminabweichung bestätigen ('+g.previousDatum+' → '+g.datum+')':'',!ergebnis?'Ergebnis ergänzen (OCR: '+g.rawScore+')':g.old&&g.old!==ergebnis?'Abweichendes vorhandenes Ergebnis – Original prüfen':''].filter(Boolean).join(' · ');
+    const dateIssue=!dateConfirmed?'Terminabweichung bestätigen ('+g.previousDatum+' → '+g.datum+')':'';
+    const scoreIssue=!ergebnis?'Ergebnis ergänzen (OCR: '+g.rawScore+')':g.old&&g.old!==ergebnis?'Abweichendes vorhandenes Ergebnis – Original prüfen':'';
+    const issue=[dateIssue,scoreIssue].filter(Boolean).join(' · ');
     if(issue)warnings.push(g.heim+' – '+g.gast+' ('+g.datum+'): '+issue);
     else matches.push({...g,ergebnis});
-    return {...g,id,value,ergebnis,manual,issue,dateConfirmed};
+    return {...g,id,value,ergebnis,manual,issue,dateConfirmed,dateIssue,scoreIssue};
   });
   return {matches,drafts,warnings};
 }

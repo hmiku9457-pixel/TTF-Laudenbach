@@ -1,4 +1,4 @@
-import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch,applyDraftEdits,scoreDifference,applyGameEdits} from './screenshot-import.mjs?v=7';
+import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch,applyDraftEdits,scoreDifference,applyGameEdits} from './screenshot-import.mjs?v=8';
 const $=id=>document.getElementById(id);
 const schedules={},tables={},items=[];
 let ready=false,busy=false,batch=null;
@@ -147,37 +147,66 @@ function renderDraft(item,draft){
  reset.onclick=()=>{if(Object.keys(manual).length&&!window.confirm('Manuelle Korrekturen dieser Tabelle verwerfen?'))return;item.edits.delete(draft.team);parse();};
  actions.append(apply,reset);box.append(actions);
 }
+const displayDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)?value.split('-').reverse().join('.'):value;
 function renderGames(item,games){
  if(!games?.length)return;
  const box=item.draftBox;
  box.append(el('h3','Erkannte Begegnungen · '+games.length));
- box.append(el('p','Unvollständige Ergebnisse ergänzen. Bereits vorhandene Resultate werden nicht überschrieben. Eingaben bleiben beim erneuten Prüfen erhalten.'));
+ box.append(el('p','Unvollständige Ergebnisse ergänzen. Terminänderungen direkt in der Datumsspalte bestätigen. Eingaben bleiben beim erneuten Prüfen erhalten.'));
  const wrap=el('div',undefined,'draft-table-wrap'),table=el('table',undefined,'draft-table game-draft-table'),thead=el('thead'),tr=el('tr');
  const labels=['Datum','Heim','Gast','Bisher','OCR / Ergebnis','Status'];
  for(const h of labels){const th=el('th',h);th.scope='col';tr.append(th);}
  thead.append(tr);table.append(thead);const body=el('tbody');
  for(const g of games){
-  const line=el('tr');if(g.issue)line.classList.add('draft-review');
-  for(const [index,value] of [g.datum,g.heim,g.gast,g.old||'–'].entries()){
-   const td=el('td',value);td.dataset.label=labels[index];line.append(td);
+  const line=el('tr');
+  const dateCell=el('td',undefined,'game-date-cell');dateCell.dataset.label=labels[0];
+  let dateCheck=null,dateLabel=null,dateChange=null;
+  if(g.previousDatum){
+    dateChange=el('div',undefined,'game-date-change');
+    const before=el('span',displayDate(g.previousDatum),'game-date-old');
+    before.title='Bisheriger Termin';
+    const after=el('strong',displayDate(g.datum),'game-date-new');after.title='Termin laut Screenshot';
+    const dates=el('div',undefined,'game-date-pair');
+    const arrow=el('span','→','game-date-arrow');arrow.setAttribute('aria-hidden','true');
+    dates.append(before,arrow,after);
+    const label=el('label',undefined,'date-confirm');dateCheck=el('input');dateCheck.type='checkbox';dateCheck.checked=g.dateConfirmed;
+    dateCheck.setAttribute('aria-label',g.heim+' – '+g.gast+': Terminänderung von '+displayDate(g.previousDatum)+' auf '+displayDate(g.datum)+' bestätigen');
+    dateLabel=el('span');label.append(dateCheck,dateLabel);dateChange.append(dates,label);dateCell.append(dateChange);
+  }else dateCell.textContent=displayDate(g.datum);
+  line.append(dateCell);
+  for(const [index,value] of [g.heim,g.gast,g.old||'–'].entries()){
+   const td=el('td',value);td.dataset.label=labels[index+1];line.append(td);
   }
   const td=el('td');td.dataset.label=labels[4];
   const input=el('input');input.type='text';input.value=g.value||'';input.className='draft-input';input.placeholder='9:1';input.maxLength=10;input.setAttribute('aria-label',g.heim+' – '+g.gast+' Ergebnis');
-  if(g.issue){input.classList.add('draft-invalid');input.setAttribute('aria-invalid','true');}
-  if(g.manual)input.classList.add('draft-edited');
-  input.addEventListener('input',()=>{item.gameEdits[g.id]=input.value;input.classList.add('draft-edited');input.classList.remove('draft-invalid');input.removeAttribute('aria-invalid');invalidate();});
   td.append(input);line.append(td);
-  const status=el('td',g.issue||(g.old?'Bereits vorhanden':g.note||'Importbereit'));status.dataset.label=labels[5];
-  if(g.previousDatum){
-    const l=el('label',undefined,'date-confirm'),c=el('input');c.type='checkbox';c.checked=g.dateConfirmed;
-    c.addEventListener('change',()=>{if(c.checked)item.confirmedDates[g.id]=g.previousDatum;else delete item.confirmedDates[g.id];invalidate();});
-    l.append(c,el('span','Termin '+g.previousDatum+' → '+g.datum+' laut Original bestätigen'));status.append(l);
+  const status=el('td');status.dataset.label=labels[5];
+  const statusText=el('span',undefined,'game-status');statusText.setAttribute('aria-live','polite');status.append(statusText);line.append(status);
+  function refresh(){
+    const next=applyGameEdits({drafts:[g],warnings:[]},item.gameEdits,item.confirmedDates).drafts[0];
+    line.classList.toggle('draft-review',Boolean(next.issue));
+    input.classList.toggle('draft-invalid',Boolean(next.scoreIssue));
+    input.classList.toggle('draft-edited',next.manual&&!next.scoreIssue);
+    if(next.scoreIssue)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');
+    if(dateCheck){
+      dateCheck.checked=next.dateConfirmed;
+      dateChange.classList.toggle('date-confirmed',next.dateConfirmed);
+      dateLabel.textContent=next.dateConfirmed?'Bestätigt':'Termin bestätigen';
+    }
+    const label=next.scoreIssue?(next.ergebnis?'Ergebnis abweichend':'Ergebnis prüfen'):next.dateIssue?'Termin offen':next.old?'Bereits vorhanden':'Importbereit';
+    statusText.textContent=label;
+    statusText.classList.toggle('game-status-error',Boolean(next.scoreIssue));
+    statusText.classList.toggle('game-status-pending',!next.scoreIssue&&Boolean(next.dateIssue));
+    statusText.classList.toggle('game-status-ready',!next.issue&&!next.old);
+    statusText.title=next.issue||next.note||label;
   }
-  line.append(status);body.append(line);
+  input.addEventListener('input',()=>{item.gameEdits[g.id]=input.value;refresh();invalidate();});
+  if(dateCheck)dateCheck.addEventListener('change',()=>{if(dateCheck.checked)item.confirmedDates[g.id]=g.previousDatum;else delete item.confirmedDates[g.id];refresh();invalidate();});
+  refresh();body.append(line);
  }
  table.append(body);wrap.append(table);box.append(wrap);
  const actions=el('div',undefined,'actions'),check=el('button','Änderungen prüfen','secondary'),reset=el('button','Spielkorrekturen zurücksetzen','secondary');
- check.onclick=()=>parse();reset.onclick=()=>{if(Object.keys(item.gameEdits).length&&!window.confirm('Manuelle Spielkorrekturen verwerfen?'))return;item.gameEdits=Object.create(null);item.confirmedDates=Object.create(null);parse();};actions.append(check,reset);box.append(actions);
+ check.onclick=()=>parse();reset.onclick=()=>{if((Object.keys(item.gameEdits).length||Object.keys(item.confirmedDates).length)&&!window.confirm('Manuelle Spielkorrekturen verwerfen?'))return;item.gameEdits=Object.create(null);item.confirmedDates=Object.create(null);parse();};actions.append(check,reset);box.append(actions);
 }
 function tableWithEdits(item,parsed){
  const base=parsed.draft || (parsed.tables.length===1 ? {
@@ -212,7 +241,7 @@ function parse(){
   if(pending){
     const ul=el('ul');for(const w of result.warnings)ul.append(el('li',w));card.append(ul);
   }
-  const jump=el('button',pending?'Zum Screenshot / Fehler':'Zum Screenshot','secondary');jump.onclick=()=>{const target=item.draftBox.querySelector('.draft-invalid')||item.draftBox.querySelector('.date-confirm')||item.card;target.scrollIntoView({behavior:'smooth',block:'center'});};card.append(jump);
+  const jump=el('button',pending?'Zum Screenshot / Fehler':'Zum Screenshot','secondary');jump.onclick=()=>{const target=item.draftBox.querySelector('.draft-invalid')||item.draftBox.querySelector('.game-date-change:not(.date-confirmed)')||item.card;target.scrollIntoView({behavior:'smooth',block:'center'});};card.append(jump);
   if(result.repairs.length){const d=el('details',undefined,'summary-repairs');d.append(el('summary',result.repairs.length+' automatische OCR-Korrekturen / Hinweise anzeigen'));const ul=el('ul');for(const r of result.repairs)ul.append(el('li',r));d.append(ul);card.append(d);}
   overview.append(card);
  });
@@ -221,7 +250,7 @@ function parse(){
  const globalWarnings=batch.warnings.filter(w=>!localWarnings.has(w));
  if(globalWarnings.length){const warn=el('div',undefined,'warning');warn.append(el('strong','Konflikte zwischen Screenshots'));const ul=el('ul');for(const w of globalWarnings)ul.append(el('li',w));warn.append(ul);p.append(warn);}
  if(batch.warnings.length&&(batch.matches.length||batch.tables.length))p.append(el('p','Nur die unten aufgelisteten gültigen Änderungen werden übernommen. Offene Hinweise werden nicht importiert.','warning'));
- if(batch.matches.length)p.append(renderTable(['Mannschaft','Datum','Heim','Gast','Bisher','Neu'],batch.matches.map(g=>[teamLabel(g.team),g.previousDatum?g.previousDatum+' → '+g.datum:g.datum,g.heim,g.gast,g.old||'–',g.ergebnis])));
+ if(batch.matches.length)p.append(renderTable(['Mannschaft','Datum','Heim','Gast','Bisher','Neu'],batch.matches.map(g=>[teamLabel(g.team),g.previousDatum?displayDate(g.previousDatum)+' → '+displayDate(g.datum):displayDate(g.datum),g.heim,g.gast,g.old||'–',g.ergebnis])));
  for(const t of batch.tables){p.append(el('h3','Ligatabelle '+teamLabel(t.team)+(t.team==='Herren2'?' / Herren 3':'')));p.append(renderTable(['Rang','Mannschaft','Partien','S','U','N','Spiele','Diff.','Punkte'],t.rows.map(r=>FIELDS.map(k=>r[k]))));}
  if(!batch.matches.length&&!batch.tables.length)p.append(el('p','Keine neuen, eindeutig zugeordneten Änderungen.'));
  $('review').disabled=!batch.matches.length&&!batch.tables.length;
