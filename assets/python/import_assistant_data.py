@@ -15,7 +15,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from ewige_rangliste import DELTA_DIR, build, load_active, write_json
+from ewige_rangliste import DELTA_DIR, build, load_active, write_json, ALIASES, key as player_name_key
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "assets" / "data"
@@ -256,9 +256,20 @@ def apply():
             evidence = old_event.get("quelle")
             if not isinstance(evidence, dict) or evidence.get("typ") != "nutzer-screenshot":
                 raise ValueError("Begegnung mit anderer Berichts-ID vorhanden: " + str(k))
-            old_people = {str(p.get("personId") or normalized(p["name"])) for p in old_event["spieler"]}
-            new_people = {str(p.get("personId") or normalized(p["name"])) for p in event["spieler"]}
-            if old_people != new_people:
+            # Match the canonical names first; a screenshot can legitimately lack
+            # a numeric identity. If both sides have IDs, they must agree.
+            def identities(players):
+                result = {}
+                for p in players:
+                    name = p if isinstance(p, str) else p["name"]
+                    kname = player_name_key(ALIASES.get(player_name_key(name), name))
+                    result[kname] = str(p.get("personId") or "") if isinstance(p, dict) else ""
+                return result
+            old_people = identities(old_event["spieler"])
+            new_people = identities(event["spieler"])
+            if set(old_people) != set(new_people) or any(
+                old_people[n] and new_people[n] and old_people[n] != new_people[n] for n in old_people
+            ):
                 raise ValueError("Originalbericht widerspricht dem Screenshot-Nachweis: " + str(k))
             del events[old_id]
         if eid not in events:

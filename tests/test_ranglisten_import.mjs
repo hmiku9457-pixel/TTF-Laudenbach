@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {suggestions,validateSelection,payload} from '../assets/js/features/ranglisten-import.mjs';
+const people=[{name:'Peter Pflüger',eligible:true},{name:'Steffen Wolfert (ehem. Fahrbach)',eligible:true},{name:'Clara C',eligible:true},{name:'Unbekannt U',eligible:false}];
+assert.equal(suggestions('Pflüger, Peter / Wolfert Steffen',people).join(','),'Peter Pflüger,Steffen Wolfert (ehem. Fahrbach)');
+assert.equal(suggestions('Peter / andere Spieler',people).length,0);
+const g={status:'fehlt',heim:'TTF Laudenbach',gast:'SG Garnberg II'};
+const names=people.slice(0,3).map(p=>p.name);
+assert.equal(validateSelection(g,names,people,true),'');
+assert.notEqual(validateSelection(g,names,people,false),'');
+assert.notEqual(validateSelection(g,[...names,people[3].name],people,true),'');
+assert.notEqual(validateSelection(g,[names[0],names[0],names[1]],people,true),'');
+assert.notEqual(validateSelection({...g,status:'erfasst'},names,people,true),'');
+assert.equal(validateSelection({...g,status:'erfasst',editable:true},names,people,true),'');
+assert.equal(JSON.parse(payload('2026/27',new Map([['k',{key:'k',players:names,confirmed:true,revision:null}]]))).reports.length,1);
+console.log('Ranglisten-Import: Namensvorschläge und Validierung bestanden');

@@ -1,0 +1,11 @@
+# Ranglisten-Import
+Eigenständige Redaktionsseite: https://www.ttf-laudenbach.de/pages/ranglisten-import.html.
+Der Pages-Build erzeugt ranglistenImportStatus.json aus Spielplänen, Master, Meldung, Delta und Saisonarchiv. Öffentlich sind nur Begegnungsstatus, Namen, Mannschaftsmeldung, Zuordnungsfähigkeit und technische Revisionsschlüssel, keine Spieler-IDs oder personenbezogenen Aufstellungen je Begegnung.
+
+1. Fehlende Erwachsenenbegegnung auswählen (Mannschaftsergebnis muss bereits vorliegen).
+2. Optional einen oder mehrere Ausschnitte desselben tatsächlichen Spielberichts einfügen. Browser-OCR (Tesseract.js 5.1.1 von CDN) schlägt bekannte Namen vor, ohne TTF-/Gegnerseite zuverlässig zu unterscheiden. Alternativ Spieler manuell suchen.
+3. Nur tatsächliche TTF-Spieler auswählen; bei Vereinsduellen beide Seiten; Einzel und Doppel zählen nur einmal. Keine automatische Übernahme einer Mannschaftsmeldung. Die vollständige Aufstellung bestätigen.
+4. Aufstellung vormerken; weitere Begegnungen bearbeiten oder Datenblock kopieren.
+5. In Pages CMS unter Ranglisten-Import speichern. Die separate Action prüft und berechnet die Ewige Rangliste und veröffentlicht sie. Der Master und Mannschaftsergebnisse bleiben unverändert.
+
+Nur Spieler aus Master oder mit bereits belegter eindeutiger Personen-ID werden akzeptiert. Neue/unbekannte oder mehrdeutige Identitäten müssen separat geklärt werden. Reguläre Begegnungen mit 3–6 TTF-Spielern bzw. vereinsintern 3–12 werden unterstützt; Sonderfälle (z.B. kampflose Spiele ohne Einsatz) separat prüfen. Neue redaktionelle Aufstellungen können mit Revisionsprüfung korrigiert werden; bei einer Korrektur komplette tatsächliche Aufstellung neu eingeben. Originalberichte und ältere Screenshot-Nachweise sind schreibgeschützt. Gleiche Begegnung/Spieler werden nicht doppelt gezählt. Später eintreffende übereinstimmende Originalberichte ersetzen den redaktionellen Nachweis; widersprüchliche Identitäten werden abgelehnt. Der historische Masterstichtag und der zertifizierte Vollständigkeitsstand werden nicht automatisch erhöht. Kein Passwortschutz auf der statischen Seite; Schreibrechte ausschließlich im CMS. Bilder und OCR-Rohtext werden nicht gespeichert. OCR-Vorschläge müssen mit echten Layouts erprobt werden.

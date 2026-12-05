@@ -341,6 +341,21 @@ content:
         type: text
         description: "Screenshot-Import unter https://www.ttf-laudenbach.de/pages/screenshot-import.html öffnen, Daten prüfen, kopieren und hier einfügen. Speichern startet die serverseitige Prüfung. Keine Screenshots oder privaten Daten einfügen."
 
+  - name: ranglisten_import
+    label: Ranglisten-Import
+    type: file
+    path: content/ranglisten-import/aktuell.json
+    format: json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: payload
+        label: Geprüfte Aufstellungen
+        type: text
+        description: "Unter https://www.ttf-laudenbach.de/pages/ranglisten-import.html die tatsächlichen TTF-Aufstellungen prüfen, Datenblock kopieren und hier speichern. Keine Bilder einfügen."
+
 settings:
   content:
     merge: true
