@@ -8,6 +8,9 @@ on:
       - "assets/python/import_screenshot_data.py"
       - "assets/js/features/screenshot-import*.mjs"
       - "tests/test_screenshot_import*"
+      - "assets/js/features/cms-import-*.mjs"
+      - "assets/js/features/cms-save-*.mjs"
+      - "tests/test_cms_import_api.mjs"
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,6 +38,9 @@ jobs:
           node --check assets/js/features/screenshot-import-ui.mjs
           node tests/test_screenshot_import.mjs
           node tests/test_screenshot_import_ui.mjs
+          node --check assets/js/features/cms-import-save.mjs
+          node tests/test_cms_import_api.mjs
+          python -m unittest discover -s tests -p 'test_ewige_rangliste_saison.py' -v
           python -m unittest discover -s tests -p "test_import_assistant_data.py" -v
       - name: Bestätigten Datenblock prüfen und übernehmen
         run: python assets/python/import_screenshot_data.py

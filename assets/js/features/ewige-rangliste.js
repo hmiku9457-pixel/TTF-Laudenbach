@@ -142,8 +142,7 @@ export async function initEwigeRangliste() {
             if (seasonData) {
                 seasonInfo.textContent = "Saison " + seasonData.saison + " · " +
                     Number(seasonData.erfassteBegegnungen || 0) +
-                    " Begegnungen erfasst · Markierte Spieler sind aktuell für Erwachsenenmannschaften gemeldet." +
-                    (seasonData.unvollstaendig ? " Einzelne Saisonberichte sind möglicherweise noch unvollständig." : "");
+                    " Begegnungen erfasst · Markierte Spieler sind aktuell für Erwachsenenmannschaften gemeldet.";
             } else {
                 seasonInfo.textContent = "Saisoninformationen derzeit nicht verfügbar. Die Gesamteinsätze bleiben sichtbar.";
             }
@@ -153,13 +152,14 @@ export async function initEwigeRangliste() {
             " · Sicherer CSV-Export bis: " + dateLabel +
             (data.zuletztGeprueft ? " · Letzte Prüfung: " +
                 new Date(data.zuletztGeprueft).toLocaleString("de-DE") : "");
-        const isUncertain = Boolean(data.unvollstaendig);
+        const isUncertain = seasonData && typeof seasonData.fehlendeGespielteBegegnungen === "number"
+            ? seasonData.fehlendeGespielteBegegnungen > 0
+            : Boolean(data.unvollstaendig);
         status.classList.toggle("ranking-status--warning", isUncertain);
         status.textContent = isUncertain
-            ? "Hinweis: Die Daten sind möglicherweise unvollständig (" +
-                (data.anzahlFehler || 0) + " offene Prüfhinweise). Der Export ist auf den " +
-                dateLabel + " begrenzt."
-            : "Alle bisher erfassten Erwachsenenbegegnungen wurden ausgewertet.";
+            ? "Nicht alle gespielten Partien dieser Saison sind erfasst!"
+            : "";
+        status.hidden = !isUncertain;
         button.disabled = false;
         button.addEventListener("click", () => downloadMaster(data));
         // Die generierten Tabellenzeilen auch bei bereits eingegebenem Suchtext filtern.
@@ -173,6 +173,7 @@ export async function initEwigeRangliste() {
         cell.textContent = "Die Ewige Rangliste konnte nicht geladen werden.";
         row.append(cell);
         tbody.append(row);
+        status.hidden = false;
         status.textContent = "Datenabruf fehlgeschlagen. Bitte später erneut versuchen.";
         if (seasonInfo) seasonInfo.textContent = "";
         status.classList.add("ranking-status--warning");

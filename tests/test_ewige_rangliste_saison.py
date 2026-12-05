@@ -93,6 +93,20 @@ class EwigeRanglisteSaisonTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "mehrfach"):
                 generate(root, "26--27")
 
+    def test_public_missing_reports_ignore_unplayed_matches(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = self.make_root(temp)
+            game = {"datum": "2026-09-19", "heim": "TTF Laudenbach", "gast": "TSV A"}
+            planned = {"datum": "2026-09-20", "heim": "TTF Laudenbach", "gast": "TSV B", "ergebnis": None, "status": "geplant"}
+            fixture = root / "assets/data/spieleHerren1.json"
+            fixture.write_text(json.dumps([{**game, "ergebnis": "9:1"}, planned]), encoding="utf-8")
+            self.write_events(root, "delta", [])
+            self.assertEqual(generate(root, "26--27")["fehlendeGespielteBegegnungen"], 1)
+            self.write_events(root, "delta", [{**game, "id": "a", "spieler": [{"name": "Steffen Wolfert"}]}])
+            self.assertEqual(generate(root, "26--27")["fehlendeGespielteBegegnungen"], 0)
+            fixture.write_text(json.dumps([{**game, "ergebnis": "9:1"}, {**planned, "ergebnis": "7:9"}]), encoding="utf-8")
+            self.assertEqual(generate(root, "26--27")["fehlendeGespielteBegegnungen"], 1)
+
     def test_wrong_season_rejected(self):
         with self.assertRaisesRegex(ValueError, "aufeinanderfolgende"):
             get_season("26--28")

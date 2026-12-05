@@ -14,6 +14,14 @@ from pathlib import Path
 
 from config import SAISON
 from ewige_rangliste import ALIASES, iso_date, key, load_json, norm, write_json
+import re
+
+
+def fixture_key(row):
+    raw = row['datum']
+    match = re.search(r'(\d{1,2})\.(\d{1,2})\.(\d{4})', raw)
+    day = date(int(match[3]), int(match[2]), int(match[1])).isoformat() if match else iso_date(raw)
+    return day, key(row['heim']), key(row['gast'])
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -51,6 +59,7 @@ def generate(root=ROOT, season=SAISON):
             entry["mannschaften"].add(team)
 
     seen_events = set()
+    covered_fixtures = set()
     appearances = Counter()
     event_names = {}
     encounter_count = 0
@@ -68,6 +77,8 @@ def generate(root=ROOT, season=SAISON):
             if event_id in seen_events:
                 raise ValueError(f"Begegnung mehrfach im aktiven und archivierten Delta: {event_id}")
             seen_events.add(event_id)
+            if event.get("heim") and event.get("gast"):
+                covered_fixtures.add(fixture_key(event))
             encounter_count += 1
             counted = set()
             for player in event.get("spieler", []):
@@ -93,12 +104,27 @@ def generate(root=ROOT, season=SAISON):
             "mannschaften": sorted(registered_item["mannschaften"]) if registered_item else []
         })
     delta = load_json(delta_path) if delta_path.exists() else {}
+    active_path = root / "content/ewige-rangliste/aktiver-master.json"
+    cutoff = load_json(active_path)["stichtag"] if active_path.exists() else ""
+    played = set()
+    for i in range(1, 6):
+        path = root / f"assets/data/spieleHerren{i}.json"
+        if not path.exists():
+            continue
+        for row in load_json(path):
+            result = str(row.get("ergebnis") or "")
+            if not re.fullmatch(r"\d{1,2}:\d{1,2}", result) or result == "0:0":
+                continue
+            k = fixture_key(row)
+            if start <= k[0] <= end and cutoff < k[0] <= date.today().isoformat():
+                played.add(k)
     return {
         "schemaVersion": 1,
         "saison": display_season,
         "saisonBeginn": start,
         "saisonEnde": end,
         "erfassteBegegnungen": encounter_count,
+        "fehlendeGespielteBegegnungen": len(played - covered_fixtures),
         "vollstaendigBis": delta.get("vollstaendigBis"),
         "unvollstaendig": bool(delta.get("fehler", [])) or delta.get("zuletztGeprueft") is None,
         "spieler": records
