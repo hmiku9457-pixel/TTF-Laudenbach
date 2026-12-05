@@ -1,15 +1,28 @@
-// Names are suggestions, never automatically counted as appearances.
+// OCR preselection is a draft; appearances require explicit user confirmation.
 const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+function nameVariants(person){
+ const words=normalize(person.name.replace(/\s*\(.*?\)\s*/g,'')).split(' ');
+ if(words.length<2)return [];
+ return [...new Set([words.join(' '),[words.at(-1),...words.slice(0,-1)].join(' ')])];
+}
 export function suggestions(text,people){
  const hay=' '+normalize(text)+' ';
- const hits=[];
- for(const p of people){
-  const words=normalize(p.name.replace(/\s*\(.*?\)\s*/g,'')).split(' ');
-  if(words.length<2)continue;
-  const variants=[words.join(' '),[words.at(-1),...words.slice(0,-1)].join(' ')];
-  if(variants.some(s=>hay.includes(' '+s+' ')))hits.push(p.name);
+ return [...new Set(people.filter(p=>nameVariants(p).some(s=>hay.includes(' '+s+' '))).map(p=>p.name))];
+}
+export function autoSelection(text,people,manual=new Map()){
+ const hay=' '+normalize(text)+' ',owners=new Map();
+ for(const p of people)for(const variant of nameVariants(p)){
+  if(!owners.has(variant))owners.set(variant,new Set());
+  owners.get(variant).add(p.name);
  }
- return [...new Set(hits)];
+ const automatic=new Set();
+ for(const p of people){
+  if(!p.eligible||manual.has(p.name))continue;
+  const variants=nameVariants(p).filter(v=>hay.includes(' '+v+' '));
+  if(variants.length&&variants.every(v=>owners.get(v).size===1))automatic.add(p.name);
+ }
+ const selected=new Set([...automatic,...[...manual].filter(([name,on])=>on&&people.some(p=>p.name===name&&p.eligible)).map(([name])=>name)]);
+ return {automatic,selected};
 }
 export function validateSelection(fixture,names,people,confirmed){
  if(!fixture||!(fixture.status==='fehlt'||fixture.editable))return 'Keine bearbeitbare Begegnung ausgewählt.';

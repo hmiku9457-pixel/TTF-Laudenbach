@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {suggestions,validateSelection,payload,groupFixtures} from '../assets/js/features/ranglisten-import.mjs';
+import {suggestions,validateSelection,payload,groupFixtures,autoSelection} from '../assets/js/features/ranglisten-import.mjs';
 const people=[{name:'Peter Pflüger',eligible:true},{name:'Steffen Wolfert (ehem. Fahrbach)',eligible:true},{name:'Clara C',eligible:true},{name:'Unbekannt U',eligible:false}];
 assert.equal(suggestions('Pflüger, Peter / Wolfert Steffen',people).join(','),'Peter Pflüger,Steffen Wolfert (ehem. Fahrbach)');
 assert.equal(suggestions('Peter / andere Spieler',people).length,0);
@@ -29,3 +29,15 @@ assert.deepEqual(groupFixtures(fixtures,'erfasst').map(g=>g.team),[4]);
 assert.deepEqual(groupFixtures(fixtures,'all').map(g=>g.team),[1,2,4,5]);
 assert.deepEqual(groupFixtures(fixtures,'fehlt','4'),[]);
 console.log('Ranglisten-Import: Mannschaftsgruppen, Sortierung, Filter und Vereinsduell bestanden');
+
+const ocr='Pflüger, Peter / Wolfert Steffen / Unbekannt U / Clara C / Clara C';
+let selection=autoSelection(ocr,people);
+assert.deepEqual([...selection.selected],names);
+assert.deepEqual([...selection.automatic],names);
+selection=autoSelection(ocr,people,new Map([[names[0],false],[names[1],true]]));
+assert.deepEqual([...selection.selected].sort(),[names[1],names[2]].sort());
+assert.deepEqual([...selection.automatic],[names[2]]);
+assert.deepEqual([...autoSelection('',people,new Map([[names[1],true]])).selected],[names[1]]);
+assert.deepEqual([...autoSelection('Peter Pflüger',[...people,{name:'Peter Pfluger',eligible:true}]).selected],[]);
+assert.deepEqual([...autoSelection('Unbekannt U',people,new Map([['Unbekannt U',true]])).selected],[]);
+console.log('Ranglisten-Import: automatische Vorauswahl, Mehrdeutigkeit und manuelle Korrekturen bestanden');

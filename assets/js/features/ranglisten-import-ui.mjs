@@ -1,9 +1,9 @@
-import {suggestions,validateSelection,payload,groupFixtures} from './ranglisten-import.mjs?v=2';
+import {suggestions,validateSelection,payload,groupFixtures,autoSelection} from './ranglisten-import.mjs?v=3';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,fn,cls='secondary')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};
 const fmt=s=>s.split('-').reverse().join('.');
-let data=null,current=null,selected=new Set(),images=[],busy=false;
+let data=null,current=null,selected=new Set(),automatic=new Set(),manual=new Map(),images=[],busy=false;
 const queue=new Map();
 function renderFixtures(){
  const box=$('fixtures'),metrics=$('metrics');box.replaceChildren();metrics.replaceChildren();
@@ -39,13 +39,27 @@ function resetImages(){
 function open(g){
  if(busy)return;
  if(current&&!window.confirm('Aktuellen Entwurf verlassen? Nicht vorgemerkte Eingaben gehen verloren.'))return;
- current=g;selected=new Set(queue.get(g.key)?.players||[]);resetImages();$('confirmed').checked=false;$('search').value='';$('edit-status').textContent='';
+ current=g;selected=new Set(queue.get(g.key)?.players||[]);manual=new Map([...selected].map(n=>[n,true]));automatic=new Set();resetImages();$('confirmed').checked=false;$('search').value='';$('edit-status').textContent='';
  $('current').textContent=g.heim+' – '+g.gast+' · '+fmt(g.datum)+' · '+g.ergebnis;
  if(g.editable&&!queue.has(g.key))$('edit-status').textContent='Korrektur: vollständige Aufstellung erneut auswählen; bisheriger Bericht wird ersetzt, nicht addiert.';
  $('editor').hidden=false;renderPeople();renderSelected();$('editor').scrollIntoView({behavior:'smooth'});
 }
-function close(){if(busy)return;current=null;selected.clear();resetImages();$('editor').hidden=true;}
-function change(name,on){if(busy)return;if(on)selected.add(name);else selected.delete(name);$('confirmed').checked=false;renderPeople();renderSelected();}
+function close(){if(busy)return;current=null;selected.clear();automatic.clear();manual.clear();resetImages();$('editor').hidden=true;}
+function change(name,on){
+ if(busy||!current)return;
+ manual.set(name,on);automatic.delete(name);
+ if(on)selected.add(name);else selected.delete(name);
+ $('confirmed').checked=false;renderPeople();renderSelected();renderSuggestions();
+}
+function updateConfirmation(){
+ const issue=current?validateSelection(current,[...selected],data.spieler,true):'Keine Begegnung ausgewählt.';
+ const checked=$('confirmed').checked;
+ $('confirmation-card').classList.toggle('is-confirmed',checked&&!issue);
+ $('confirmed').disabled=busy||Boolean(issue);
+ $('stage').disabled=busy||!checked||Boolean(issue);
+ $('confirmation-status').textContent=issue|| (checked?'Aufstellung bestätigt · '+selected.size+' Spieler':'Noch nicht bestätigt · '+selected.size+' Spieler ausgewählt');
+}
+$('confirmed').onchange=updateConfirmation;
 function renderPeople(){
  const box=$('people');box.replaceChildren();const q=$('search').value.trim().toLocaleLowerCase('de');
  const sorted=data.spieler.slice().sort((a,b)=>Number(b.teams.some(t=>current.teams.some(i=>t==='Herren '+i)))-Number(a.teams.some(t=>current.teams.some(i=>t==='Herren '+i)))||a.name.localeCompare(b.name,'de'));
@@ -57,7 +71,11 @@ function renderPeople(){
 function renderSelected(){
  $('count').textContent='('+selected.size+')';const box=$('selected');box.replaceChildren();
  if(!selected.size)box.append(el('p','Noch keine Spieler ausgewählt.'));
- for(const name of selected){const row=el('div',undefined,'rank-selected');row.append(el('span',name),button('Entfernen',()=>change(name,false)));box.append(row);}
+ for(const name of selected){const row=el('div',undefined,'rank-selected'),info=el('span',name);
+  if(automatic.has(name))info.append(el('small','Automatisch erkannt','rank-auto-label'));
+  row.append(info,button('Entfernen',()=>change(name,false)));box.append(row);
+ }
+ updateConfirmation();
 }
 function renderQueue(){
  const box=$('queue');box.replaceChildren();
@@ -76,22 +94,35 @@ function addFiles(files){
 $('files').onchange=e=>{addFiles(e.target.files);e.target.value='';};
 $('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files);};
 document.addEventListener('paste',e=>{if(!current||busy)return;const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();addFiles(files);}});
-$('clear-images').onclick=()=>{if(!busy)resetImages();};
-function showSuggestions(){
+$('clear-images').onclick=()=>{if(!busy){resetImages();if(current)showSuggestions();}};
+function renderSuggestions(){
  const box=$('suggestions');box.replaceChildren();const names=suggestions($('ocr-text').value,data.spieler);
- box.append(el('p',names.length?names.length+' bekannte Namen im OCR-Text. Nur tatsächliche TTF-Spieler auswählen.':'Keine eindeutigen Namen erkannt. Bitte manuell auswählen.'));
+ box.append(el('p',names.length?automatic.size+' automatisch ausgewählt · '+names.length+' bekannte Namen erkannt. TTF-Zugehörigkeit im Bericht prüfen.':'Keine eindeutigen Namen erkannt. Bitte manuell auswählen.'));
  const row=el('div',undefined,'rank-suggestion');
- for(const name of names){const p=data.spieler.find(p=>p.name===name),b=button(name,()=>change(name,true));b.disabled=!p.eligible;row.append(b);}box.append(row);
+ for(const name of names){
+  const p=data.spieler.find(p=>p.name===name),on=selected.has(name);
+  const b=button((on?'✓ ':'+ ')+name,()=>change(name,!on),on?'secondary is-selected':'secondary');
+  b.disabled=!p.eligible||busy;b.setAttribute('aria-pressed',String(on));
+  if(!p.eligible)b.title='Identität noch nicht eindeutig verifiziert';
+  row.append(b);
+ }box.append(row);
 }
-$('find-names').onclick=showSuggestions;
+function showSuggestions(){
+ if(!current)return;
+ const next=autoSelection($('ocr-text').value,data.spieler,manual);
+ selected=next.selected;automatic=next.automatic;
+ $('confirmed').checked=false;renderPeople();renderSelected();renderSuggestions();
+}
+$('find-names').onclick=()=>{if(!busy)showSuggestions();};
+$('ocr-text').oninput=()=>{if(current&&!busy){$('confirmed').checked=false;updateConfirmation();}};
 async function loadOcr(){if(window.Tesseract)return window.Tesseract;await new Promise((resolve,reject)=>{const s=el('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>{s.remove();reject(new Error('OCR-Bibliothek nicht erreichbar'));};document.head.append(s);});return window.Tesseract;}
 $('recognize').onclick=async()=>{
- if(!current||busy||!images.length)return;busy=true;$('recognize').disabled=true;$('stage').disabled=true;$('cancel').disabled=true;let worker;
+ if(!current||busy||!images.length)return;busy=true;$('recognize').disabled=true;$('confirmed').checked=false;updateConfirmation();$('cancel').disabled=true;let worker;
  try{const T=await loadOcr();worker=await T.createWorker('deu+eng',1,{logger:m=>{$('ocr-status').textContent=m.status+(Number.isFinite(m.progress)?' '+Math.round(m.progress*100)+'%':'');}});const texts=[];
   for(const image of images){const img=el('img');img.src=image.url;await img.decode();const factor=Math.min(Math.max(1,1800/img.naturalWidth),3500/img.naturalWidth,4500/img.naturalHeight);const c=el('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*factor));c.height=Math.max(1,Math.round(img.naturalHeight*factor));const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.filter='grayscale(1) contrast(1.2)';ctx.drawImage(img,0,0,c.width,c.height);texts.push((await worker.recognize(c)).data.text);}
   $('ocr-text').value=texts.join('\n\n');showSuggestions();$('ocr-status').textContent='Erkennung abgeschlossen. Namen am Original prüfen.';
  }catch(e){$('ocr-status').textContent='OCR fehlgeschlagen: '+e.message+' – manuelle Auswahl möglich.';}
- finally{try{if(worker)await worker.terminate();}catch{}busy=false;$('recognize').disabled=!images.length;$('stage').disabled=false;$('cancel').disabled=false;}
+ finally{try{if(worker)await worker.terminate();}catch{}busy=false;$('recognize').disabled=!images.length;$('cancel').disabled=false;renderSuggestions();updateConfirmation();}
 };
 $('copy').onclick=async()=>{if(!$('output').value)return;try{await navigator.clipboard.writeText($('output').value);$('export-status').textContent='Kopiert. Im Pages CMS unter Ranglisten-Import speichern.';}catch{$('output').focus();$('output').select();$('export-status').textContent='Bitte markierten Text manuell kopieren.';}};
 async function load(){try{const r=await fetch('../assets/data/ranglistenImportStatus.json',{cache:'no-store'});if(!r.ok)throw Error('Abgleichdaten fehlen');data=await r.json();if(data.schemaVersion!==1||!Array.isArray(data.begegnungen)||!Array.isArray(data.spieler))throw Error('Ungültige Abgleichdaten');$('load-status').textContent='Saison '+data.saison+' · Master '+fmt(data.masterStichtag);renderFixtures();renderQueue();}catch(e){$('load-status').textContent='Laden fehlgeschlagen: '+e.message;}}
