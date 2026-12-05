@@ -22,3 +22,17 @@ export function validateSelection(fixture,names,people,confirmed){
 export function payload(season,reports){
  return JSON.stringify({schemaVersion:1,saison:season,reports:[...reports.values()]},null,2);
 }
+
+export function groupFixtures(rows,filter='fehlt',team='all'){
+ const groups=new Map();
+ for(const g of rows){
+  if(filter!=='all'&&g.status!==filter)continue;
+  if(team!=='all'&&!g.teams.includes(Number(team)))continue;
+  // A club derby is one encounter. In the all-team view list it once,
+  // under the lower team number; a team filter can find it on either side.
+  const owner=team==='all'?Math.min(...g.teams):Number(team);
+  if(!groups.has(owner))groups.set(owner,[]);
+  groups.get(owner).push(g);
+ }
+ return [...groups].sort(([a],[b])=>a-b).map(([team,fixtures])=>({team,fixtures:fixtures.sort((a,b)=>a.datum.localeCompare(b.datum)||a.heim.localeCompare(b.heim,'de')||a.gast.localeCompare(b.gast,'de'))}));
+}

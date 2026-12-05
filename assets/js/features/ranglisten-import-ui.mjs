@@ -1,4 +1,4 @@
-import {suggestions,validateSelection,payload} from './ranglisten-import.mjs?v=1';
+import {suggestions,validateSelection,payload,groupFixtures} from './ranglisten-import.mjs?v=2';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,fn,cls='secondary')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};
@@ -12,15 +12,24 @@ function renderFixtures(){
   const m=el('div',undefined,'rank-metric');m.append(el('small',label),el('strong',String(value)));metrics.append(m);
  }
  const filter=$('filter').value,team=$('team').value;
- const visible=rows.filter(g=>(filter==='all'||g.status===filter)&&(team==='all'||g.teams.includes(Number(team))));
- if(!visible.length)box.append(el('p','Keine Begegnungen in dieser Auswahl.'));
- for(const g of visible){
-  const row=el('div',undefined,'fixture'),info=el('div');info.append(el('strong',g.heim+' – '+g.gast),el('small',fmt(g.datum)+' · Herren '+g.teams.join(' / ')));row.append(info,el('span',g.ergebnis||'–','score'));
+ const groups=groupFixtures(rows,filter,team);
+ if(!groups.length)box.append(el('p','Keine Begegnungen in dieser Auswahl.'));
+ const roman=['','I','II','III','IV','V'];
+ for(const group of groups){
+  const block=el('div',undefined,'fixture-group'),head=el('div',undefined,'fixture-group-head');
+  const pending=group.fixtures.filter(g=>g.status==='fehlt'&&!queue.has(g.key)).length;
+  const staged=group.fixtures.filter(g=>queue.has(g.key)).length;
+  const label=filter==='fehlt'?pending+' offen'+(staged?' · '+staged+' vorgemerkt':''):group.fixtures.length+' Begegnung'+(group.fixtures.length===1?'':'en')+(pending?' · '+pending+' offen':'');
+  head.append(el('h3','Herren '+roman[group.team]),el('span',label,'fixture-group-count'));block.append(head);
+  for(const g of group.fixtures){
+  const row=el('div',undefined,'fixture'),info=el('div');info.append(el('strong',g.heim+' – '+g.gast),el('small',fmt(g.datum)+(g.teams.length>1?' · Vereinsduell Herren '+g.teams.map(n=>roman[n]).join(' / '):'')));row.append(info,el('span',g.ergebnis||'–','score'));
   const action=el('div');
   if(queue.has(g.key))action.append(button('Vorgemerkt · bearbeiten',()=>open(g)));
   else if(g.status==='fehlt'||g.editable)action.append(button(g.editable?'Aufstellung korrigieren':'Importieren',()=>open(g),g.editable?'secondary':''));
   else action.append(el('small',g.status==='master'?'Im Master enthalten':g.status==='erfasst'?'Bereits erfasst':'Ergebnis zuerst importieren',g.status==='ergebnis-fehlt'?'rank-pending':'rank-ready'));
-  row.append(action);box.append(row);
+  row.append(action);block.append(row);
+  }
+  box.append(block);
  }
 }
 function resetImages(){
