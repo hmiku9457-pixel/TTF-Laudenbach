@@ -19,3 +19,6 @@ Die editierbare Tabelle nutzt die gesamte Kartenbreite; schmale Displays zeigen 
 
 ## Version 4 – automatische Spieledifferenz
 Das Feld +/- ist schreibgeschützt und wird für alle Zeilen vor jeder Prüfung aus dem Spielverhältnis berechnet. OCR-Differenzen dienen nur als Erkennungshinweis; abweichende Werte werden als Korrekturhinweis angezeigt. Ein beschädigtes Spielverhältnis bleibt prüfpflichtig. Die Validierung zeigt Mannschaft und konkrete problematische Zellen an; die serverseitige Prüfung bleibt streng.
+
+## Version 6 – Spielergebnisse korrigieren
+Bekannte Begegnungen mit unvollständigem OCR-Ergebnis erscheinen im editierbaren Spielentwurf. Romanische Mannschaftsziffern (II/III) werden abgeglichen; zweistellige Ergebniswerte ohne Doppelpunkt werden als prüfpflichtiger Vorschlag getrennt. Einzelne Ziffern werden nicht zu einem Ergebnis ergänzt. Manuelle Korrekturen bleiben beim Prüfen erhalten. Bereits vorhandene abweichende Ergebnisse werden weiterhin nicht überschrieben.

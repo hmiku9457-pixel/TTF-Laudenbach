@@ -15,30 +15,55 @@ function dateMatches(iso,m) {
   const [year,month,day]=iso.split('-');
   return Number(day)===Number(m[1]) && Number(month)===Number(m[2]) && (!m[3] || year.endsWith(m[3]));
 }
+// OCR may lose a colon or confuse the Roman team suffix II/III with l/I.
+export function normalizeGameScore(value){
+  const s=String(value??'').trim().replace(/\s*:\s*/g,':');
+  if(!validScore(s))return '';
+  return s.split(':').map(Number).join(':');
+}
 export function parseGames(text,schedules,scope='auto',now=today()) {
   const fixtures=TEAMS.filter(t=>scope==='auto'||scope===t).flatMap(team=>(schedules[team]||[]).map(g=>({...g,team})));
-  const matches=[], warnings=[];
+  const matches=[],drafts=[],warnings=[];
   let date=null;
   for(const raw of lines(text)){
     const line=norm(raw);
     const explicit=line.match(/(?:^|\s)(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4}|\d{2})?(?=\s|$)/);
-    if(explicit) date=explicit;
-    if(!date || !/\d\s*:\s*\d/.test(line)) continue;
+    if(explicit)date=explicit;
+    if(!date)continue;
+    // Keep digits in the score untouched: normalize Roman suffixes only in team-name matching.
     const candidates=[];
     for(const g of fixtures){
-      if(!dateMatches(isoDate(g.datum),date) || isoDate(g.datum)>now) continue;
-      const pattern=new RegExp('(?:^| )'+esc(norm(g.heim))+' (?:- )?'+esc(norm(g.gast))+' (\\d{1,2})\\s*:\\s*(\\d{1,2})(?=\\s|$)');
+      if(!dateMatches(isoDate(g.datum),date)||isoDate(g.datum)>now)continue;
+      const namePattern=name=>esc(norm(name)).replace(/\b[ivx]+\b/g,m=>m.replace(/i/g,'[il1]'));
+      const pattern=new RegExp('(?:^| )'+namePattern(g.heim)+' (?:- )?'+namePattern(g.gast)+' (\\d{1,2}\\s*:\\s*\\d{1,2}|\\d{1,4}\\s*:|\\d{1,4})(?=\\s|$)');
       const m=line.match(pattern);
-      if(!m) continue;
-      const ergebnis=Number(m[1])+':'+Number(m[2]);
-      if(validScore(ergebnis)) candidates.push({team:g.team,datum:isoDate(g.datum),heim:g.heim,gast:g.gast,ergebnis,old:g.ergebnis||''});
+      if(!m)continue;
+      const rawScore=m[1].replace(/\s/g,'');
+      let ergebnis=normalizeGameScore(rawScore),note='';
+      if(!ergebnis&&/^\d{2}$/.test(rawScore)&&validScore(rawScore[0]+':'+rawScore[1])){
+        ergebnis=rawScore[0]+':'+rawScore[1];note='Fehlender Doppelpunkt ergänzt – Original prüfen';
+      }
+      if(!ergebnis)note='Ergebnis unvollständig – bitte am Screenshot ergänzen';
+      candidates.push({team:g.team,datum:isoDate(g.datum),heim:g.heim,gast:g.gast,ergebnis,rawScore,note,old:g.ergebnis||''});
     }
     const unique=[...new Map(candidates.map(g=>[canonical(g.team)+'|'+matchKey(g),g])).values()];
-    if(unique.length===1) matches.push(unique[0]);
-    else if(unique.length>1) warnings.push('Mehrdeutige Begegnung: '+raw);
-    else if(line.includes('ttf laudenbach') && /\d{1,2}\s*:\s*\d{1,2}\s*$/.test(line)) warnings.push('Nicht sicher zugeordnet: '+raw);
+    if(unique.length===1){const g=unique[0];drafts.push(g);if(g.ergebnis)matches.push(g);}
+    else if(unique.length>1)warnings.push('Mehrdeutige Begegnung: '+raw);
+    else if(explicit&&line.includes('ttf laudenbach')&&/\d\s*(?:[v✓]+)?$/.test(line))warnings.push('Nicht sicher zugeordnet: '+raw);
   }
-  return {matches,warnings};
+  return {matches,drafts,warnings};
+}
+export function applyGameEdits(parsed,edits={}){
+  const matches=[],warnings=[...parsed.warnings],drafts=(parsed.drafts||[]).map(g=>{
+    const id=canonical(g.team)+'|'+matchKey(g),manual=Object.hasOwn(edits,id);
+    const value=manual?String(edits[id]).trim():(g.ergebnis||g.rawScore);
+    const ergebnis=manual?normalizeGameScore(value):g.ergebnis;
+    const issue=!ergebnis?'Ergebnis unvollständig oder ungültig':g.old&&g.old!==ergebnis?'Abweichendes vorhandenes Ergebnis – Original prüfen':'';
+    if(issue)warnings.push(g.heim+' – '+g.gast+' ('+g.datum+'): '+issue);
+    else matches.push({...g,ergebnis});
+    return {...g,id,value,ergebnis,manual,issue};
+  });
+  return {matches,drafts,warnings};
 }
 // Expose row and field diagnostics for the editor; keep the same import constraints.
 export function tableIssues(rows,previous){
