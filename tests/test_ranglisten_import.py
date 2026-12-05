@@ -54,6 +54,11 @@ class RankImport(unittest.TestCase):
         self.assertEqual(out["begegnungen"][0]["status"],"fehlt")
         self.assertNotIn("personId",str(out));self.assertNotIn("ids",out["spieler"][0])
         self.assertNotIn("spieler",out["begegnungen"][0])
+        from config import SPIELPLAENE
+        expected={str(i):next(p["url"] for p in SPIELPLAENE if p["id"]==f"spieleHerren{i}") for i in range(1,6)}
+        self.assertEqual(out["spielplanLinks"],expected)
+        self.assertEqual(len(set(expected.values())),5)
+        self.assertTrue(all(u.startswith("https://www.mytischtennis.de/") for u in expected.values()))
     def test_repository_snapshot(self):
         state=read_state(today="2026-12-05")
         view=public_view(state)

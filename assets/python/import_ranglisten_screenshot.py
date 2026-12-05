@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from ewige_rangliste import ALIASES, key as name_key, norm, load_active, build, write_json, load_json
 from ewige_rangliste_saison import get_season
+from config import SPIELPLAENE
 from import_assistant_data import key as fixture_key
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -105,7 +106,8 @@ def public_view(state):
             editable=event.get("quelle",{}).get("typ")=="nutzer-screenshot" and str(event["id"]).startswith("reviewed-")
             if editable: rev=revision(event)
         rows.append({**g,"key":token(k),"status":status,"editable":editable,"revision":rev})
-    return {"schemaVersion":1,"saison":state["season"],"masterStichtag":state["cutoff"],"begegnungen":rows,
+    links={str(i):next((p["url"] for p in SPIELPLAENE if p["id"]==f"spieleHerren{i}"),None) for i in range(1,6)}
+    return {"schemaVersion":1,"saison":state["season"],"masterStichtag":state["cutoff"],"begegnungen":rows,"spielplanLinks":links,
             "spieler":[{"name":e["name"],"teams":sorted(e["teams"]),"eligible":e["eligible"]}
                        for e in sorted(state["people"].values(),key=lambda e:e["name"].casefold())]}
 

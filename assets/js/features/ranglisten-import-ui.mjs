@@ -20,7 +20,17 @@ function renderFixtures(){
   const pending=group.fixtures.filter(g=>g.status==='fehlt'&&!queue.has(g.key)).length;
   const staged=group.fixtures.filter(g=>queue.has(g.key)).length;
   const label=filter==='fehlt'?pending+' offen'+(staged?' · '+staged+' vorgemerkt':''):group.fixtures.length+' Begegnung'+(group.fixtures.length===1?'':'en')+(pending?' · '+pending+' offen':'');
-  head.append(el('h3','Herren '+roman[group.team]),el('span',label,'fixture-group-count'));block.append(head);
+  const actions=el('div',undefined,'fixture-group-actions');
+  actions.append(el('span',label,'fixture-group-count'));
+  const url=data.spielplanLinks?.[String(group.team)];
+  if(typeof url==='string'&&url.startsWith('https://www.mytischtennis.de/')){
+   const link=el('a','Spielplan ↗','button secondary fixture-plan-link');
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+   link.setAttribute('aria-label','Spielplan Herren '+roman[group.team]+' auf myTischtennis öffnen (neuer Tab)');
+   link.title='Spielplan auf myTischtennis in neuem Tab öffnen';
+   actions.append(link);
+  }
+  head.append(el('h3','Herren '+roman[group.team]),actions);block.append(head);
   for(const g of group.fixtures){
   const row=el('div',undefined,'fixture'),info=el('div');info.append(el('strong',g.heim+' – '+g.gast),el('small',fmt(g.datum)+(g.teams.length>1?' · Vereinsduell Herren '+g.teams.map(n=>roman[n]).join(' / '):'')));row.append(info,el('span',g.ergebnis||'–','score'));
   const action=el('div');

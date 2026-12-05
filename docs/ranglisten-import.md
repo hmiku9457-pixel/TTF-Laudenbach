@@ -12,3 +12,6 @@ Nur Spieler aus Master oder mit bereits belegter eindeutiger Personen-ID werden 
 
 ## Version 3
 Eindeutig zuordenbare OCR-Namen werden vorausgewählt, aber nicht automatisch vorgemerkt. Manuell entfernte oder ergänzte Namen bleiben bei erneutem Erkennen erhalten; automatisch gewählte Namen werden anhand des neuen OCR-Texts neu ermittelt. Die Zugehörigkeit zur TTF-Aufstellung muss weiterhin anhand des Berichts geprüft werden. Der hervorgehobene Bestätigungsbereich zeigt den Prüfstatus und sperrt das Vormerken bis zur gültigen, ausdrücklich bestätigten Auswahl.
+
+## Version 4
+Jede sichtbare Mannschaftsgruppe enthält einen Spielplan-Link in der Überschrift. Die URL stammt aus der zentralen saisonabhängigen SPIELPLAENE-Konfiguration und wird im neuen Tab geöffnet.
