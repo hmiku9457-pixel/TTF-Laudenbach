@@ -1,2 +1,37 @@
 :root{color-scheme:light;--green:#17663d;--line:#d5ded8;--muted:#52635a;font-family:system-ui,-apple-system,sans-serif;background:#f4f7f5;color:#182c22}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:28px 18px 48px}header{margin-bottom:20px}h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.35em 0}h2{font-size:1.2rem;margin:0 0 10px}p{line-height:1.5;margin:8px 0 14px}.eyebrow,small,footer{color:var(--muted)}.eyebrow{font-size:.9rem;font-weight:600}section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}a{color:var(--green)}button,.button{font:inherit;cursor:pointer;background:var(--green);color:white;border:1px solid var(--green);border-radius:7px;padding:10px 15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-weight:600}.secondary{background:white;color:var(--green);border-color:#a9bdb0}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#drop{border:2px dashed #91ae9e;border-radius:9px;background:#f8fbf9;padding:24px;display:grid;justify-items:center;gap:12px;text-align:center}#drop.drag{background:#dcefe1}#files{position:absolute;width:1px;height:1px;opacity:0}label.button:focus-within,:focus-visible{outline:3px solid #228bd1;outline-offset:3px}.image-card{border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:14px}.image-card img{width:100%;max-height:300px;object-fit:contain;background:#f2f5f3}.image-card h3{margin:0 0 8px;overflow-wrap:anywhere;font-size:1rem}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}select,textarea,input[type=text]{font:inherit;border:1px solid #aebfb4;border-radius:5px;padding:8px;color:inherit;background:white}textarea{width:100%;resize:vertical;font-family:ui-monospace,monospace;font-size:.86rem}label{display:block}label select{display:block;margin-top:4px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.9rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#edf4ef}.table-wrap{overflow:auto;margin:10px 0 18px}.warning{color:#8b4a07;background:#fff7e6;padding:10px;border-radius:6px;overflow-wrap:anywhere}.review{display:flex;gap:8px;align-items:start}.review input{margin-top:5px}.metric{font-weight:600;color:var(--green)}footer{font-size:.85rem}@media(max-width:650px){section{padding:14px}.image-card{grid-template-columns:1fr}#drop{padding:16px}main{padding:16px 10px 32px}}
 .draft-box{margin-top:14px}.draft-box:empty{display:none}.draft-box h3{margin:8px 0}.draft-box p{font-size:.9rem}.draft-input{width:3.2em;min-width:3.2em;padding:5px!important}.draft-input[size="7"]{width:6.5em}.draft-review td{background:#fffaf0}.draft-missing{background:#fff0bf!important;border-color:#ad7500!important}.draft-note{display:block;max-width:230px;white-space:normal;color:#805009;font-size:.73rem;margin-top:3px}.image-card>div{min-width:0}.draft-box .table-wrap{max-width:100%}
+
+/* Full-width editable table: compact desktop columns, stacked mobile rows. */
+main{max-width:1440px}
+.image-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.draft-box{grid-column:1/-1;min-width:0;margin-top:0}
+.draft-table-wrap{width:100%;margin:12px 0}
+.draft-table{table-layout:fixed;width:100%;white-space:normal}
+.draft-table th,.draft-table td{padding:6px 5px;text-align:center;vertical-align:middle}
+.draft-table th:nth-child(1){width:6%}
+.draft-table th:nth-child(2){width:31%;text-align:left}
+.draft-table th:nth-child(n+3):nth-child(-n+6){width:7%}
+.draft-table th:nth-child(n+7){width:11.66%}
+.draft-table td[data-field="mannschaft"]{text-align:left;overflow-wrap:anywhere}
+.draft-table .draft-input{display:block;width:100%;min-width:0;max-width:none;text-align:center;padding:6px 3px!important;font-variant-numeric:tabular-nums}
+.draft-table .draft-input.draft-edited{border-color:#198352;background:#edf8ef}
+.draft-table .draft-input.draft-missing{background:#fff0bf!important;border-color:#ad7500!important}
+.draft-team{font-weight:500}
+.draft-note{max-width:none;margin-top:3px}
+.draft-note summary{cursor:pointer;font-size:.73rem}
+.draft-note span{display:block;padding:3px 0}
+@media(max-width:820px){
+ .image-card{grid-template-columns:minmax(0,1fr)}
+ .draft-table,.draft-table tbody{display:block;width:100%}
+ .draft-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .draft-table tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:9px 0;background:#fff}
+ .draft-table tr.draft-review{background:#fffaf0}
+ .draft-table td{display:block;padding:0;border:0;background:transparent!important;text-align:left;min-width:0}
+ .draft-table td::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--muted);margin:0 0 3px}
+ .draft-table td[data-field="rang"]{grid-column:1;grid-row:1}
+ .draft-table td[data-field="mannschaft"]{grid-column:2/-1;grid-row:1}
+ .draft-table td[data-field="spiele"],.draft-table td[data-field="punkte"],.draft-table td[data-field="spieleDifferenz"]{grid-column:span 1}
+ .draft-table td[data-field="mannschaft"]::before{content:none}
+ .draft-table .draft-input{font-size:16px;min-height:36px}
+}
+@media(max-width:360px){.draft-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}}

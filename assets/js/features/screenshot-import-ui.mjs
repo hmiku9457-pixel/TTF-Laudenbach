@@ -1,11 +1,11 @@
-import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch} from './screenshot-import.mjs?v=2';
+import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch,applyDraftEdits} from './screenshot-import.mjs?v=3';
 const $=id=>document.getElementById(id);
 const schedules={},tables={},items=[];
 let ready=false,busy=false,batch=null;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const teamLabel=t=>t.replace(/(\D+)(\d+)/,'$1 $2');
-function invalidate(){batch=null;$('review').checked=false;$('review').disabled=true;$('copy').disabled=true;$('output').value='';$('preview').textContent='Bitte Text erneut auswerten.';$('exportStatus').textContent='';}
-function buttons(){$('recognize').disabled=!ready||busy||!items.length;$('clear').disabled=busy||!items.length;$('parse').disabled=!ready||busy||!items.some(i=>i.text.value.trim());$('files').disabled=busy;items.forEach(i=>{i.remove.disabled=busy;i.text.disabled=busy;i.team.disabled=busy;i.kind.disabled=busy;});}
+function invalidate(){batch=null;$('review').checked=false;$('review').disabled=true;$('copy').disabled=true;$('output').value='';$('preview').textContent='Änderungen noch nicht geprüft. Bitte „Änderungen prüfen“ wählen.';$('exportStatus').textContent='';}
+function buttons(){$('recognize').disabled=!ready||busy||!items.length;$('clear').disabled=busy||!items.length;$('parse').disabled=!ready||busy||!items.some(i=>i.text.value.trim());$('files').disabled=busy;items.forEach(i=>{i.remove.disabled=busy;i.text.disabled=busy;i.team.disabled=busy;i.kind.disabled=busy;i.draftBox.querySelectorAll('input,button').forEach(e=>e.disabled=busy);});}
 function select(label,values){const l=el('label',label),s=el('select');for(const [v,t] of values){const o=el('option',t);o.value=v;s.append(o);}l.append(s);return [l,s];}
 function addFiles(files){
  if(busy)return;
@@ -18,10 +18,10 @@ function addFiles(files){
   const [kindLabel,kind]=select('Inhalt',[['auto','Automatisch'],['games','Spielergebnisse'],['tables','Ligatabelle']]);
   controls.append(teamLabelNode,kindLabel,remove);
   const text=el('textarea');text.rows=7;text.placeholder='Erkannter Text; bei Bedarf korrigierbar';text.setAttribute('aria-label','OCR-Text '+f.name);
-  const message=el('small','Noch nicht analysiert.');const draftBox=el('div',undefined,'draft-box');right.append(title,controls,text,message,draftBox);card.append(left,right);$('images').append(card);
-  const item={file:f,card,url,img,team,kind,text,message,remove,draftBox};items.push(item);
+  const message=el('small','Noch nicht analysiert.');const draftBox=el('div',undefined,'draft-box');right.append(title,controls,text,message);card.append(left,right,draftBox);$('images').append(card);
+  const item={file:f,card,url,img,team,kind,text,message,remove,draftBox,edits:new Map()};items.push(item);
   remove.onclick=()=>{URL.revokeObjectURL(url);items.splice(items.indexOf(item),1);card.remove();invalidate();buttons();};
-  for(const input of [team,kind,text])input.addEventListener('input',()=>{draftBox.replaceChildren();invalidate();buttons();});
+  for(const input of [team,kind,text])input.addEventListener('input',()=>{invalidate();buttons();});
  }
  invalidate();buttons();$('status').textContent=items.length+' Screenshot(s) hinzugefügt.'+(rejected?' '+rejected+' Datei(en) abgelehnt.':'');
 }
@@ -64,7 +64,7 @@ $('recognize').onclick=async()=>{
     const canvas=await prepare(item);const {data}=await worker.recognize(canvas);
     let chosen=data;
     const first=item.kind.value==='games'?null:parseTables(data.text,tables,item.team.value);
-    if(first?.draft?.problem || (item.kind.value==='tables'&&!first?.tables.length)){
+    if(first?.draft?.problem || (item.kind.value==='tables'&&!first?.tables.length) || (item.kind.value==='auto'&&!first?.tables.length&&/mannschaft.*(?:spiele|punkte)/i.test(data.text))){
       const enhanced=await prepare(item,true);
       try{
         const second=(await worker.recognize(enhanced)).data;
@@ -90,51 +90,72 @@ function renderTable(headers,rows){
  for(const h of headers){const th=el('th',h);th.scope='col';tr.append(th);}thead.append(tr);table.append(thead);
  const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row)tr.append(el('td',value));body.append(tr);}table.append(body);wrap.append(table);return wrap;
 }
+const headers=['Rang','Mannschaft','Beg.','S','U','N','Spiele','+/-','Punkte'];
 function renderDraft(item,draft){
  const box=item.draftBox;box.replaceChildren();if(!draft)return;
+ let manual=item.edits.get(draft.team);
+ if(!manual){manual=Object.create(null);item.edits.set(draft.team,manual);}
  box.append(el('h3','Tabellenentwurf · '+teamLabel(draft.team)));
- box.append(el('p',draft.problem?'Gelbe Felder prüfen oder ergänzen. Unlesbare Werte bleiben leer.':'Automatisch reparierte Felder anhand des Originals prüfen. Änderungen sind hier möglich.'));
- const wrap=el('div',undefined,'table-wrap'),table=el('table'),thead=el('thead'),tr=el('tr');
- for(const h of ['Rang','Mannschaft','Beg.','S','U','N','Spiele','+/-','Punkte']){const th=el('th',h);th.scope='col';tr.append(th);}
- thead.append(tr);table.append(thead);const body=el('tbody'),editors=[];
+ box.append(el('p','Eingaben bleiben bei erneutem Prüfen erhalten. Gelbe Felder sind unlesbar oder prüfbedürftig. Die Spieledifferenz wird bei manueller Korrektur des Spielverhältnisses berechnet.'));
+ if(draft.problem)box.append(el('p',draft.problem,'warning'));
+ const wrap=el('div',undefined,'draft-table-wrap'),table=el('table',undefined,'draft-table'),thead=el('thead'),tr=el('tr');
+ for(const h of headers){const th=el('th',h);th.scope='col';tr.append(th);}
+ thead.append(tr);table.append(thead);const body=el('tbody');
  for(const entry of draft.entries){
   const row=entry.row,line=el('tr'),inputs={};
   if(entry.repairs.length)line.classList.add('draft-review');
-  for(const k of FIELDS){
-   const td=el('td');
-   if(k==='mannschaft'){td.textContent=row[k];if(entry.repairs.length){const note=el('small',entry.repairs.join(' · '),'draft-note');td.append(note);if(entry.raw)td.title=entry.raw;}}
-   else {
-    const input=el('input');input.type='text';input.value=row[k]||'';input.setAttribute('aria-label',row.mannschaft+' – '+k);input.className='draft-input';
-    input.size=['spiele','punkte','spieleDifferenz'].includes(k)?7:3;input.maxLength=10;
+  for(const [index,k] of FIELDS.entries()){
+   const td=el('td');td.dataset.label=headers[index];td.dataset.field=k;
+   if(k==='mannschaft'){
+    td.append(el('span',row[k],'draft-team'));
+    if(entry.repairs.length){
+      const note=el('details',undefined,'draft-note');note.append(el('summary','OCR-Hinweise'),el('span',entry.repairs.join(' · ')));
+      td.append(note);if(entry.raw)td.title=entry.raw;
+    }
+   }else {
+    const input=el('input');input.type='text';input.value=row[k]||'';input.setAttribute('aria-label',row.mannschaft+' – '+k);input.className='draft-input';input.maxLength=10;
+    input.autocomplete='off';input.spellcheck=false;input.inputMode=['spiele','punkte','spieleDifferenz'].includes(k)?'text':'numeric';
     if(!row[k])input.classList.add('draft-missing');
-    input.addEventListener('input',()=>{input.classList.toggle('draft-missing',!input.value.trim());invalidate();});
+    if(Object.hasOwn(manual[row.mannschaft]||{},k))input.classList.add('draft-edited');
+    input.addEventListener('input',()=>{
+     const changed=manual[row.mannschaft]||(manual[row.mannschaft]=Object.create(null));
+     changed[k]=input.value;
+     input.classList.toggle('draft-missing',!input.value.trim());input.classList.add('draft-edited');
+     if(k==='spiele'&&!Object.hasOwn(changed,'spieleDifferenz')&&/^\d{1,3}:\d{1,3}$/.test(input.value.trim())){
+      const [a,b]=input.value.trim().split(':').map(Number),n=a-b;
+      inputs.spieleDifferenz.value=n>0?'+'+n:String(n);inputs.spieleDifferenz.classList.remove('draft-missing');
+     }
+     invalidate();
+    });
     inputs[k]=input;td.append(input);
    }
    line.append(td);
   }
-  inputs.spiele.addEventListener('change',()=>{
-   if(!inputs.spieleDifferenz.value.trim()&&/^\d{1,3}:\d{1,3}$/.test(inputs.spiele.value.trim())){
-    const [a,b]=inputs.spiele.value.trim().split(':').map(Number),n=a-b;inputs.spieleDifferenz.value=n>0?'+'+n:String(n);inputs.spieleDifferenz.classList.remove('draft-missing');
-   }
-  });
-  body.append(line);editors.push({name:row.mannschaft,inputs});
+  body.append(line);
  }
  table.append(body);wrap.append(table);box.append(wrap);
- const apply=el('button','Tabellenkorrekturen übernehmen','secondary');apply.type='button';
- apply.onclick=()=>{
-  const edited=editors.map(({name,inputs})=>({...Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,input.value.trim()])),mannschaft:name}));
-  if(edited.some(r=>FIELDS.some(k=>!r[k]))){item.message.textContent='Bitte alle leeren Tabellenfelder ergänzen.';return;}
-  item.team.value=draft.team;item.kind.value='tables';
-  item.text.value=edited.map(r=>FIELDS.map(k=>r[k]).join('  ')).join('\n');
-  parse();
- };
- box.append(apply);
+ const actions=el('div',undefined,'actions'),apply=el('button','Änderungen prüfen','secondary'),reset=el('button','Manuelle Korrekturen zurücksetzen','secondary');
+ apply.type=reset.type='button';apply.onclick=()=>parse();
+ reset.onclick=()=>{if(Object.keys(manual).length&&!window.confirm('Manuelle Korrekturen dieser Tabelle verwerfen?'))return;item.edits.delete(draft.team);parse();};
+ actions.append(apply,reset);box.append(actions);
+}
+function tableWithEdits(item,parsed){
+ const base=parsed.draft || (parsed.tables.length===1 ? {
+   ...parsed.tables[0],entries:parsed.tables[0].rows.map(row=>({row,repairs:[],raw:''})),
+   recognizedCount:parsed.tables[0].rows.length,problem:''
+ } : null);
+ if(!base)return parsed;
+ const draft=applyDraftEdits(base,item.edits.get(base.team)||{});
+ const notes=draft.entries.flatMap(e=>e.repairs.map(msg=>e.row.mannschaft+': '+msg));
+ return {draft,repairs:notes,
+   tables:draft.problem?[]:[{team:draft.team,rows:draft.rows.slice().sort((a,b)=>Number(a.rang)-Number(b.rang)),old:draft.old}],
+   warnings:draft.problem?[draft.team+': '+draft.recognizedCount+'/'+draft.rows.length+' Mannschaften erkannt – '+draft.problem]:[]};
 }
 function parse(){
  if(!ready||busy)return;invalidate();
  const results=items.map(i=>{
   const g=i.kind.value!=='tables'?parseGames(i.text.value,schedules,i.team.value):{matches:[],warnings:[]};
-  const t=i.kind.value!=='games'?parseTables(i.text.value,tables,i.team.value):{tables:[],warnings:[]};
+  const t=i.kind.value!=='games'?tableWithEdits(i,parseTables(i.text.value,tables,i.team.value)):{tables:[],warnings:[]};
   renderDraft(i,t.draft);if(t.draft?.problem)i.message.textContent=t.draft.recognizedCount+'/'+t.draft.rows.length+' Mannschaften erkannt – bitte Tabellenentwurf vervollständigen.';else if(!g.matches.length&&!t.tables.length)i.message.textContent='Keine eindeutig importierbaren Daten. Bitte Text, Typ und Mannschaft kontrollieren.';
   else i.message.textContent=g.matches.length+' Spiel(e), '+t.tables.length+' Tabelle(n) erkannt. Original vergleichen.';
   return {matches:g.matches,tables:t.tables,warnings:[...g.warnings,...t.warnings],repairs:t.repairs||[]};

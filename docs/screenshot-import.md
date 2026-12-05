@@ -13,3 +13,6 @@ Bei Ausfall des OCR-CDN kann Text in den OCR-Textfeldern manuell korrigiert/eing
 
 ## OCR-Nachbearbeitung
 Bei bekannten Ligatabellen können verlorene Doppelpunkte, Minuszeichen, zusammengezogene S/U/N-Spalten und eindeutige Rangfehler erkannt werden. Die Vorschau kennzeichnet die Reparaturen. Unlesbare Spielverhältnisse bleiben leer; ein editierbarer Tabellenentwurf verhindert das erneute Abtippen der gesamten Tabelle. Bei erkennbaren Tabellen mit Restfehlern wird ein kontrastverstärkter OCR-Durchlauf versucht. Berechnete Punkte müssen am Original überprüft werden. Erst nach vollständiger Prüfung und manueller Bestätigung wird der Datenblock exportierbar.
+
+## Tabellenentwurf (Version 3)
+Die editierbare Tabelle nutzt die gesamte Kartenbreite; schmale Displays zeigen jede Mannschaft als kompakte Karte. Jede manuelle Eingabe bleibt beim erneuten Prüfen und OCR-Durchlauf im Speicher, getrennt nach Screenshot, Liga und Mannschaft. „Änderungen prüfen“ verwendet die korrigierten Zellen direkt, auch wenn noch Werte fehlen. Manuelle Korrekturen können ausdrücklich zurückgesetzt werden; beim Entfernen eines Bildes oder Neuladen der Seite gehen sie verloren. Das Exportformat und die serverseitige Prüfung bleiben unverändert.

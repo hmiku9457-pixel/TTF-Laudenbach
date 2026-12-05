@@ -88,16 +88,36 @@ function countOptions(tokens, prior) {
   }
   walk(0,[]);return [...new Map(out.map(a=>[a.join(','),a])).values()];
 }
-function recoverRow(raw,prior,rankHint){
-  const repairs=[], row={rang:'',mannschaft:prior.mannschaft,partien:'',siege:'',unentschieden:'',niederlagen:'',spiele:'',spieleDifferenz:'',punkte:''};
-  const m=raw.match(/^(\d{1,2})[.)]?\s+(.+?)\s+(\d.*)$/);
-  if(!m)return {row,repairs:['Zeile nicht erkannt']};
-  row.rang=String(Number(m[1]));
-  const rawName=m[2];
+// Match a known club name independently of the promotion/relegation icon and rank.
+function splitKnownRow(raw,previous){
+  const words=raw.trim().split(/\s+/), hits=[];
+  for(const prior of previous){
+    const name=teamOCR(prior.mannschaft), n=prior.mannschaft.trim().split(/\s+/).length;
+    for(let i=0;i<=Math.min(4,words.length-n-1);i++){
+      if(teamOCR(words.slice(i,i+n).join(' '))!==name)continue;
+      const tail=words.slice(i+n).join(' ');
+      if(!/^\d/.test(tail))continue;
+      const prefix=words.slice(0,i).join(' ');
+      const rank=prefix.match(/(?:^|\s)(\d{1,2})[.)]?$/);
+      hits.push({prior,rawName:words.slice(i,i+n).join(' '),rank:rank?String(Number(rank[1])):'',tail});
+    }
+  }
+  // Prefer the longest matching team name (e.g. II over the first team).
+  hits.sort((a,b)=>b.rawName.length-a.rawName.length);
+  if(!hits.length||hits[1]?.rawName.length===hits[0].rawName.length)return null;
+  return hits[0];
+}
+function recoverRow(raw,hit,rankHint){
+  const {prior,rawName,rank,tail}=hit;
+  const repairs=[], row={rang:rank,mannschaft:prior.mannschaft,partien:'',siege:'',unentschieden:'',niederlagen:'',spiele:'',spieleDifferenz:'',punkte:''};
+  if(!rank)repairs.push('Rang im OCR-Text unlesbar');
   if(norm(rawName)!==norm(prior.mannschaft))repairs.push('Mannschaftsname abgeglichen');
-  const tokens=m[3].replace(/[–—−]/g,'-').replace(/\s*:\s*/g,':').replace(/([+-])\s+(\d)/g,'$1$2').trim().split(/\s+/);
+  const tokens=tail.replace(/[–—−]/g,'-').replace(/\s*:\s*/g,':').replace(/([+-])\s+(\d)/g,'$1$2').trim().split(/\s+/);
   if(tokens.length<4)return {row,repairs:[...repairs,'Zahlenspalten fehlen']};
-  const points=tokens.pop(),diff=tokens.pop(),score=tokens.pop();
+  const points=tokens.pop(),diffRaw=tokens.pop(),score=tokens.pop();
+  // OCR sometimes attaches an icon-like digit before an otherwise readable signed value.
+  const diff=diffRaw.replace(/^\d([+-]\d{1,3})$/,'$1');
+  if(diff!==diffRaw)repairs.push('Störzeichen vor Differenz entfernt');
   const opts=countOptions(tokens,prior);
   if(opts.length===1){
     ['partien','siege','unentschieden','niederlagen'].forEach((k,i)=>row[k]=opts[0][i]);
@@ -114,24 +134,34 @@ function recoverRow(raw,prior,rankHint){
       if(diff!==row.spieleDifferenz)repairs.push('Vorzeichen der Differenz ergänzt');
     }else if(!diffKnown){row.spieleDifferenz=signed(a-b);repairs.push('Differenz aus lesbarem Spielverhältnis berechnet');}
     else {row.spieleDifferenz=diff;repairs.push('Spielverhältnis und Differenz widersprechen sich');}
-  }else if(/^\d{2,6}$/.test(score)&&diffKnown){
-    const [pa,pb]=prior.spiele.split(':').map(Number), choices=[];
+  }else if(/^\d{2,6}$/.test(score)){
+    const [pa,pb]=prior.spiele.split(':').map(Number), choices=[], plausible=[];
     for(let i=1;i<score.length;i++){
       const a=score.slice(0,i),b=score.slice(i);
       if(a.length>3||b.length>3|| (a.length>1&&a.startsWith('0'))||(b.length>1&&b.startsWith('0')))continue;
       if(Number(a)<pa||Number(b)<pb)continue;
       const delta=Number(a)-Number(b);
-      if(hasSign?delta===Number(diff):Math.abs(delta)===magnitude)choices.push([Number(a),Number(b)]);
+      const games=opts.length===1?Number(opts[0][0]):null;
+      const advance=games===null?null:games-Number(prior.partien);
+      // A maximum of 20 individual games per encounter is a conservative upper bound.
+      if(advance!==null && (Number(a)+Number(b)-pa-pb>20*advance))continue;
+      plausible.push([Number(a),Number(b)]);
+      if(diffKnown&&(hasSign?delta===Number(diff):Math.abs(delta)===magnitude))choices.push([Number(a),Number(b)]);
     }
     if(choices.length===1){
       const [a,b]=choices[0];row.spiele=a+':'+b;row.spieleDifferenz=signed(a-b);repairs.push('Fehlender Doppelpunkt im Spielverhältnis ergänzt');
+    }else if(plausible.length===1 && (!diffKnown||!hasSign)){
+      const [a,b]=plausible[0];row.spiele=a+':'+b;row.spieleDifferenz=signed(a-b);
+      repairs.push('Spielverhältnis aus vorhandenen Ziffern getrennt; Differenz abweichend/unlesbar – Original prüfen');
     }else {row.spieleDifferenz=hasSign?diff:'';repairs.push('Spielverhältnis unlesbar: '+score);}
   }else {row.spieleDifferenz=diffKnown&&hasSign?diff:'';repairs.push('Spielverhältnis unlesbar: '+score);}
   if(pairOK(points))row.punkte=points;
-  else if(opts.length===1 && !/\d/.test(points)){
+  else if(opts.length===1){
     const [g,w,d,l]=opts[0].map(Number),[pw,pl]=prior.punkte.split(':').map(Number);
     if(pw===2*Number(prior.siege)+Number(prior.unentschieden)&&pl===2*Number(prior.niederlagen)+Number(prior.unentschieden)){
-      row.punkte=(2*w+d)+':'+(2*l+d);repairs.push('Punkte nur aus S/U/N berechnet – Original prüfen');
+      const calculated=(2*w+d)+':'+(2*l+d);
+      // Never silently override an intact pair; malformed input remains a reviewed suggestion.
+      row.punkte=calculated;repairs.push('Punkte aus S/U/N berechnet ('+points+') – Original prüfen');
     }else repairs.push('Punkte unlesbar: '+points);
   }else repairs.push('Punkte unlesbar: '+points);
   return {row,repairs,raw,rankHint};
@@ -143,11 +173,9 @@ export function recoverTable(text,tables,scope='auto'){
     if(!previous.length)continue;
     const recognized=[],used=new Set();
     for(const raw of source){
-      const m=raw.match(/^(\d{1,2})[.)]?\s+(.+?)\s+(\d.*)$/);
-      if(!m)continue;
-      const name=teamOCR(m[2]), hits=previous.filter(r=>teamOCR(r.mannschaft)===name);
-      if(hits.length!==1||used.has(hits[0].mannschaft))continue;
-      used.add(hits[0].mannschaft);recognized.push(recoverRow(raw,hits[0],recognized.length+1));
+      const hit=splitKnownRow(raw,previous);
+      if(!hit||used.has(hit.prior.mannschaft))continue;
+      used.add(hit.prior.mannschaft);recognized.push(recoverRow(raw,hit,recognized.length+1));
     }
     if(recognized.length>=Math.min(3,previous.length))candidates.push({team:canonical(team),previous,recognized});
   }
@@ -155,12 +183,15 @@ export function recoverTable(text,tables,scope='auto'){
   const best=unique[0];
   if(!best||unique[1]?.recognized.length===best.recognized.length)return null;
   const {team,previous,recognized}=best;
-  // Repair a truncated rank only for a complete ordered list with exactly one mismatch.
-  const mismatches=recognized.filter((e,i)=>Number(e.row.rang)!==i+1);
-  if(recognized.length===previous.length&&mismatches.length===1){
-    const e=mismatches[0],expected=String(e.rankHint);
-    if(expected.length===2&&e.row.rang.length===1&&expected.includes(e.row.rang)){
-      e.row.rang=expected;e.repairs.push('Abgeschnittenen Rang anhand der vollständigen Reihenfolge ergänzt');
+  // Only infer unreadable ranks when all teams are present in order and the
+  // readable ranks anchor the sequence. Never reorder a partial screenshot.
+  const readable=recognized.filter(e=>e.row.rang);
+  const mismatches=recognized.filter((e,i)=>e.row.rang&&Number(e.row.rang)!==i+1);
+  if(recognized.length===previous.length&&readable.length>=Math.ceil(previous.length/2)){
+    const truncated=mismatches.length===1&&String(mismatches[0].rankHint).length===2&&mismatches[0].row.rang.length===1&&String(mismatches[0].rankHint).includes(mismatches[0].row.rang);
+    if(!mismatches.length||truncated)for(const e of recognized){
+      const expected=String(e.rankHint);
+      if(e.row.rang!==expected){e.row.rang=expected;e.repairs.push('Rang anhand der vollständigen Reihenfolge ergänzt');}
     }
   }
   const missing=previous.filter(r=>!recognized.some(e=>e.row.mannschaft===r.mannschaft));
@@ -202,6 +233,21 @@ function recoveryResult(text,tables,scope,warnings){
   // Even valid automatic repairs are prominently disclosed for manual review.
   if(!draft.problem)return {tables:[{team:draft.team,rows:draft.rows.slice().sort((a,b)=>Number(a.rang)-Number(b.rang)),old:draft.old}],warnings:[],repairs:notes,draft};
   return {tables:[],warnings:[draft.team+': '+draft.recognizedCount+'/'+draft.rows.length+' Mannschaften erkannt – '+draft.problem],repairs:notes,draft};
+}
+// Manual edits are scoped by league and team name, not by display row index.
+export function applyDraftEdits(draft,edits={}){
+  const entries=draft.entries.map(e=>{
+    const manual=edits[e.row.mannschaft]||{}, row={...e.row};
+    for(const k of FIELDS)if(k!=='mannschaft'&&Object.hasOwn(manual,k))row[k]=String(manual[k]).trim();
+    if(Object.hasOwn(manual,'spiele')&&!Object.hasOwn(manual,'spieleDifferenz')&&pairOK(row.spiele)){
+      const [a,b]=row.spiele.split(':').map(Number);row.spieleDifferenz=signed(a-b);
+    }
+    const repairs=[...e.repairs];
+    if(Object.keys(manual).length)repairs.push('Manuell korrigiert');
+    return {...e,row,repairs};
+  });
+  const rows=entries.map(e=>e.row);
+  return {...draft,entries,rows,problem:validateTable(rows,draft.old)};
 }
 export function buildBatch(results){
   const m=new Map(),t=new Map(),badM=new Set(),badT=new Set(),warnings=results.flatMap(r=>r.warnings||[]);
