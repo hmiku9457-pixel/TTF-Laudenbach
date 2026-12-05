@@ -59,8 +59,8 @@
     "spielort": "1",
     "heim": "TSG Kirchberg",
     "gast": "TTF Laudenbach",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "0:9",
+    "status": "gespielt"
   },
   {
     "datum": "So., 29.11.2026",
@@ -77,8 +77,8 @@
     "spielort": "1",
     "heim": "TTF Laudenbach",
     "gast": "SV Tiefenbach",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "9:2",
+    "status": "gespielt"
   },
   {
     "datum": "Sa., 12.12.2026",
