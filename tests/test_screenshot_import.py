@@ -80,6 +80,26 @@ class ScreenshotImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan(self.feed([self.match,{**self.match,"ergebnis":"4:9"}]))
 
+    def test_confirmed_date_move_and_replay(self):
+        item={**self.match,"datum":"2026-11-30","previousDatum":"2026-11-28"}
+        changes=self.plan(self.feed([item]))
+        self.assertEqual(len(changes),3)
+        for path,rows in changes.items():
+            self.assertEqual(rows[0]["datum"],"Mo., 30.11.2026")
+            self.assertEqual(rows[0]["ergebnis"],"3:9")
+            self.write(path.name,rows)
+        self.assertEqual(self.plan(self.feed([item])),{})
+
+    def test_date_move_rejects_existing_result(self):
+        self.write("spieleHerren3.json",[{**self.game,"ergebnis":"3:9"}])
+        with self.assertRaises(ValueError):
+            self.plan(self.feed([{**self.match,"datum":"2026-11-30","previousDatum":"2026-11-28"}]))
+
+    def test_date_move_rejects_collision(self):
+        self.write("spieleHerren2.json",[self.game,{**self.game,"datum":"30.11.2026"}])
+        with self.assertRaises(ValueError):
+            self.plan(self.feed([{**self.match,"datum":"2026-11-30","previousDatum":"2026-11-28"}]))
+
     def test_bad_table_does_not_apply_valid_match(self):
         payload=self.feed([self.match],[{"team":"Herren2","rows":self.rows[:-1]}])
         self.write("input.json",{"payload":json.dumps(payload)})

@@ -31,37 +31,48 @@ export function parseGames(text,schedules,scope='auto',now=today()) {
     if(explicit)date=explicit;
     if(!date)continue;
     // Keep digits in the score untouched: normalize Roman suffixes only in team-name matching.
-    const candidates=[];
+    const candidates=[], shifted=[];
+    const year=date[3]?.length===4?date[3]:date[3]?.length===2?'20'+date[3]:null;
+    const screenshotDate=year?year+'-'+date[2].padStart(2,'0')+'-'+date[1].padStart(2,'0'):null;
     for(const g of fixtures){
-      if(!dateMatches(isoDate(g.datum),date)||isoDate(g.datum)>now)continue;
+      const exact=dateMatches(isoDate(g.datum),date), oldDate=isoDate(g.datum);
+      const days=screenshotDate?Math.abs(Date.parse(screenshotDate)-Date.parse(oldDate))/86400000:Infinity;
+      const canShift=!exact&&!g.ergebnis&&screenshotDate<=now&&days<=30&&days>0;
+      if((!exact&&!canShift)||oldDate>now)continue;
       const namePattern=name=>esc(norm(name)).replace(/\b[ivx]+\b/g,m=>m.replace(/i/g,'[il1]'));
-      const pattern=new RegExp('(?:^| )'+namePattern(g.heim)+' (?:- )?'+namePattern(g.gast)+' (\\d{1,2}\\s*:\\s*\\d{1,2}|\\d{1,4}\\s*:|\\d{1,4})(?=\\s|$)');
+      const pattern=new RegExp('(?:^| )'+namePattern(g.heim)+' (?:- )?'+namePattern(g.gast)+'(?: (.*))?$');
       const m=line.match(pattern);
       if(!m)continue;
-      const rawScore=m[1].replace(/\s/g,'');
+      const tail=(m[1]||'').trim();
+      if(!tail||/^[-–—]+$/.test(tail))continue;
+      const scoreMatch=tail.match(/^(\d{1,2}\s*:\s*\d{1,2}|\d{1,4}\s*:|\d{1,4})(?=\s|$)/);
+      const rawScore=scoreMatch?scoreMatch[1].replace(/\s/g,''):tail;
       let ergebnis=normalizeGameScore(rawScore),note='';
       if(!ergebnis&&/^\d{2}$/.test(rawScore)&&validScore(rawScore[0]+':'+rawScore[1])){
         ergebnis=rawScore[0]+':'+rawScore[1];note='Fehlender Doppelpunkt ergänzt – Original prüfen';
       }
       if(!ergebnis)note='Ergebnis unvollständig – bitte am Screenshot ergänzen';
-      candidates.push({team:g.team,datum:isoDate(g.datum),heim:g.heim,gast:g.gast,ergebnis,rawScore,note,old:g.ergebnis||''});
+      const entry={team:g.team,datum:exact?oldDate:screenshotDate,heim:g.heim,gast:g.gast,ergebnis,rawScore,note,old:g.ergebnis||''};
+      if(exact)candidates.push(entry);else shifted.push({...entry,previousDatum:oldDate});
     }
-    const unique=[...new Map(candidates.map(g=>[canonical(g.team)+'|'+matchKey(g),g])).values()];
-    if(unique.length===1){const g=unique[0];drafts.push(g);if(g.ergebnis)matches.push(g);}
+    const pool=candidates.length?candidates:shifted;
+    const unique=[...new Map(pool.map(g=>[canonical(g.team)+'|'+matchKey(g)+'|'+(g.previousDatum||''),g])).values()];
+    if(unique.length===1){const g=unique[0];drafts.push(g);if(g.ergebnis&&!g.previousDatum)matches.push(g);}
     else if(unique.length>1)warnings.push('Mehrdeutige Begegnung: '+raw);
     else if(explicit&&line.includes('ttf laudenbach')&&/\d\s*(?:[v✓]+)?$/.test(line))warnings.push('Nicht sicher zugeordnet: '+raw);
   }
   return {matches,drafts,warnings};
 }
-export function applyGameEdits(parsed,edits={}){
+export function applyGameEdits(parsed,edits={},confirmedDates={}){
   const matches=[],warnings=[...parsed.warnings],drafts=(parsed.drafts||[]).map(g=>{
     const id=canonical(g.team)+'|'+matchKey(g),manual=Object.hasOwn(edits,id);
     const value=manual?String(edits[id]).trim():(g.ergebnis||g.rawScore);
     const ergebnis=manual?normalizeGameScore(value):g.ergebnis;
-    const issue=!ergebnis?'Ergebnis unvollständig oder ungültig':g.old&&g.old!==ergebnis?'Abweichendes vorhandenes Ergebnis – Original prüfen':'';
+    const dateConfirmed=!g.previousDatum||confirmedDates[id]===g.previousDatum;
+    const issue=[!dateConfirmed?'Terminabweichung bestätigen ('+g.previousDatum+' → '+g.datum+')':'',!ergebnis?'Ergebnis ergänzen (OCR: '+g.rawScore+')':g.old&&g.old!==ergebnis?'Abweichendes vorhandenes Ergebnis – Original prüfen':''].filter(Boolean).join(' · ');
     if(issue)warnings.push(g.heim+' – '+g.gast+' ('+g.datum+'): '+issue);
     else matches.push({...g,ergebnis});
-    return {...g,id,value,ergebnis,manual,issue};
+    return {...g,id,value,ergebnis,manual,issue,dateConfirmed};
   });
   return {matches,drafts,warnings};
 }
@@ -309,7 +320,7 @@ export function buildBatch(results){
     for(const g of result.matches||[]){
       const k=canonical(g.team)+'|'+matchKey(g);
       if(g.old && g.old!==g.ergebnis){badM.add(k);warnings.push('Vorhandenes Ergebnis weicht ab: '+g.heim+' – '+g.gast);continue;}
-      if(m.has(k)&&m.get(k).ergebnis!==g.ergebnis){badM.add(k);warnings.push('Widersprüchliche Screenshots: '+g.heim+' – '+g.gast);}
+      if(m.has(k)&&(m.get(k).ergebnis!==g.ergebnis||(m.get(k).previousDatum||'')!==(g.previousDatum||''))){badM.add(k);warnings.push('Widersprüchliche Screenshots: '+g.heim+' – '+g.gast);}
       m.set(k,g);
     }
     for(const row of result.tables||[]){
@@ -323,5 +334,5 @@ export function buildBatch(results){
   return {matches,tables,warnings:[...new Set(warnings)],unchanged:m.size+t.size-matches.length-tables.length-badM.size-badT.size};
 }
 export function exportBatch(batch){
-  return JSON.stringify({schemaVersion:1,matches:batch.matches.map(({team,datum,heim,gast,ergebnis})=>({team,datum,heim,gast,ergebnis})),tables:batch.tables.map(({team,rows})=>({team,rows}))},null,2);
+  return JSON.stringify({schemaVersion:1,matches:batch.matches.map(({team,datum,heim,gast,ergebnis,previousDatum})=>({team,datum,heim,gast,ergebnis,...(previousDatum?{previousDatum}:{})})),tables:batch.tables.map(({team,rows})=>({team,rows}))},null,2);
 }

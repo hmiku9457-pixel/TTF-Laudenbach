@@ -116,3 +116,18 @@ assert.equal(JSON.parse(exportBatch(gamesBatch)).matches[0].ergebnis,'9:1');
 assert.equal(buildBatch([applyGameEdits(gamesParsed,{[garnberg.id]:'9'})]).matches.length,0);
 assert.equal(gamesParsed.drafts[2].ergebnis,'6:9');
 console.log('Real fixture screenshot and incomplete-score regression passed');
+
+const shiftedFixture={datum:'Fr., 20.11.2026',heim:'TTF Laudenbach II',gast:'SC Buchenbach III',ergebnis:null};
+const shiftedText='Mo. 30.11.26 20:00 (v) 1 TTF Laudenbach II SC Buchenbach III a Z9 vv';
+const shiftedParsed=parseGames(shiftedText,{Herren2:[shiftedFixture]},'auto','2026-12-05');
+assert.equal(shiftedParsed.drafts.length,1);
+assert.equal(shiftedParsed.drafts[0].previousDatum,'2026-11-20');
+assert.equal(shiftedParsed.drafts[0].datum,'2026-11-30');
+const shiftedDraft=applyGameEdits(shiftedParsed).drafts[0];
+assert.equal(shiftedDraft.value,'a z9 vv');
+assert.equal(buildBatch([applyGameEdits(shiftedParsed,{[shiftedDraft.id]:'2:9'})]).matches.length,0);
+const shiftReady=applyGameEdits(shiftedParsed,{[shiftedDraft.id]:'2:9'},{[shiftedDraft.id]:'2026-11-20'});
+assert.equal(shiftReady.matches.length,1);
+assert.equal(JSON.parse(exportBatch(buildBatch([shiftReady]))).matches[0].previousDatum,'2026-11-20');
+assert.equal(parseGames(shiftedText,{Herren2:[{...shiftedFixture,ergebnis:'2:9'}]},'auto','2026-12-05').drafts.length,0);
+assert.equal(parseGames(shiftedText,{Herren2:[{...shiftedFixture,datum:'20.09.2026'}]},'auto','2026-12-05').drafts.length,0);

@@ -88,8 +88,10 @@ def plan(feed, data_dir=DATA, today=None):
             k = key(row)
             index.setdefault(k, {}).setdefault(team, []).append(row)
     approved = {}
+    moves = {}
+    destinations = set()
     for item in matches:
-        require(isinstance(item, dict) and set(item) == {"team","datum","heim","gast","ergebnis"}
+        require(isinstance(item, dict) and set(item) in ({"team","datum","heim","gast","ergebnis"}, {"team","datum","heim","gast","ergebnis","previousDatum"})
                 and all(isinstance(v, str) and v.strip() for v in item.values()), "Ungültige Begegnung")
         team = item["team"]
         require(team in TEAMS, "Unbekannte Mannschaft")
@@ -99,11 +101,36 @@ def plan(feed, data_dir=DATA, today=None):
         a,b = pair(item["ergebnis"], 2)
         require(0 < a+b and max(a,b) <= 20, "Unplausibles Mannschaftsergebnis")
         result = f"{a}:{b}"
-        hits = index.get(k, {})
+        target = k
+        previous = item.get("previousDatum")
+        if previous is not None:
+            require(previous == game_date(previous) and previous != k[0] and
+                    previous <= today and
+                    abs((date.fromisoformat(previous)-date.fromisoformat(k[0])).days) <= 30,
+                    "Unplausible Terminänderung")
+            old_key = (previous, k[1], k[2])
+            if old_key in index:
+                require(k not in index, "Zieltermin existiert bereits")
+                target = old_key
+                require(all(not r.get("ergebnis") for rs in index[target].values() for r in rs),
+                        "Bereits gespielte Begegnung darf nicht verschoben werden")
+                delta_path = data_dir.parent.parent / "content" / "ewige-rangliste" / "delta" / "2026-27.json"
+                if delta_path.exists():
+                    require(not any(key(e) == old_key for e in load(delta_path).get("begegnungen", [])),
+                            "Spielbericht vorhanden: Terminänderung separat prüfen")
+                require(target not in moves or moves[target] == k, "Widersprüchliche Terminänderung")
+                require(k not in destinations or moves.get(target) == k, "Doppelter Zieltermin")
+                moves[target] = k
+                destinations.add(k)
+            else:
+                require(k in index and all(r.get("ergebnis") == result for rs in index[k].values() for r in rs),
+                        "Ursprünglicher Termin nicht gefunden")
+        hits = index.get(target, {})
         require(team in hits and all(len(v) == 1 for v in hits.values()), "Begegnung nicht eindeutig im Spielplan")
         require(len(hits) == 1 or set(hits) == SHARED, "Begegnung in mehreren unterschiedlichen Mannschaften")
-        require(k not in approved or approved[k] == result, "Widersprüchliche Screenshot-Ergebnisse")
-        approved[k] = result
+        require(target not in approved or approved[target] == result, "Widersprüchliche Screenshot-Ergebnisse")
+        approved[target] = result
+    require(not (destinations & set(approved)), "Terminänderung kollidiert mit anderem Ergebnis")
     changes = {}
     for path, rows in originals.items():
         updated = []
@@ -114,10 +141,17 @@ def plan(feed, data_dir=DATA, today=None):
                 candidate = approved[k]
                 old = str(row.get("ergebnis") or "").strip()
                 require(not old or old == candidate, f"Vorhandenes Ergebnis weicht ab: {path.name}: {k}")
+                if k in moves:
+                    require(not old, "Bereits gespielte Begegnung darf nicht verschoben werden")
+                    new_date = date.fromisoformat(moves[k][0])
+                    weekdays = ("Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa.", "So.")
+                    entry["datum"] = weekdays[new_date.weekday()] + ", " + new_date.strftime("%d.%m.%Y")
                 if not old:
                     entry.update(ergebnis=candidate, status="gespielt")
             updated.append(entry)
         if updated != rows:
+            if any(key(row) in moves for row in rows):
+                updated.sort(key=lambda row: (game_date(row['datum']), str(row.get('uhrzeit', ''))))
             changes[path] = updated
     processed = set()
     for item in tables:

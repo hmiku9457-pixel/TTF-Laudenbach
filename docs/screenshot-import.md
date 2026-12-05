@@ -22,3 +22,6 @@ Das Feld +/- ist schreibgeschützt und wird für alle Zeilen vor jeder Prüfung 
 
 ## Version 6 – Spielergebnisse korrigieren
 Bekannte Begegnungen mit unvollständigem OCR-Ergebnis erscheinen im editierbaren Spielentwurf. Romanische Mannschaftsziffern (II/III) werden abgeglichen; zweistellige Ergebniswerte ohne Doppelpunkt werden als prüfpflichtiger Vorschlag getrennt. Einzelne Ziffern werden nicht zu einem Ergebnis ergänzt. Manuelle Korrekturen bleiben beim Prüfen erhalten. Bereits vorhandene abweichende Ergebnisse werden weiterhin nicht überschrieben.
+
+## Version 7 – mehrere Screenshots und Terminabweichungen
+Die Importübersicht zeigt pro Screenshot offene Fehler, gültige Daten und einklappbare OCR-Hinweise. Bei einer eindeutig identifizierbaren, bislang ungespielten Begegnung mit abweichendem Datum (maximal 30 Tage) kann der neue Termin ausdrücklich bestätigt und das Ergebnis ergänzt werden. Der Server prüft Ursprung, Ziel, bisheriges Ergebnis und vorhandene Spielberichte erneut; neue Begegnungen werden nicht angelegt. Uhrzeit und Halle bleiben unverändert. Nur gültige Änderungen werden exportiert.
