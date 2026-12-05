@@ -27,3 +27,28 @@ assert.equal(buildBatch([{matches:[{...got.matches[0],old:'4:9'}]}]).matches.len
 const feed=JSON.parse(exportBatch(batch));
 assert.equal(feed.schemaVersion,1);assert.equal('old' in feed.matches[0],false);
 console.log('Screenshot-Parser: alle Tests bestanden');
+
+// Real OCR transcription from a 1040x587 league-table screenshot.
+const rawOCR="Rang         Mannschaft                                           Beg.      S U N Spiele       +/-      Punkte\n1               SpVgg Groningen-Satteldorf IV                  8          8 0 0 7227        +45 16:0\n2                TTF Laudenbach                                         9           8 01       77:26         +51       16:2\n3             TSV Rossfeld Ill                                    9         6 0 3 718        +20 12:6\n4              TSV Schrozberg                                      9          5 1      3 62:57        +5       11:7\n5                TSV Gerabronn Il                                         9           4 1 4 63:65        2         9:9\n6             TSG Kirchberg                                     9         4 1 4 57:64       7        9:9\n7              TSV Dörzbach                                         10         4 1      5 697        2        om\n8                SV Tiefenbach                                            9           2.1 6 5173         -22        5:13\n9            VFB Bad Mergentheim lI                       8         2 0 6     42:63      -21      4:12\n10             SG Garnberg II                                      9          1     2 6     39:75       -36      4:14\n1              FC Creglingen                                         7           0 1      6 3162        -31       1:13";
+const previousHerren1=[{"rang":"1","mannschaft":"SpVgg Gröningen-Satteldorf IV","partien":"6","siege":"6","unentschieden":"0","niederlagen":"0","spiele":"54:22","spieleDifferenz":"+32","punkte":"12:0"},{"rang":"2","mannschaft":"TTF Laudenbach","partien":"6","siege":"5","unentschieden":"0","niederlagen":"1","spiele":"50:23","spieleDifferenz":"+27","punkte":"10:2"},{"rang":"3","mannschaft":"TSG Kirchberg","partien":"7","siege":"4","unentschieden":"1","niederlagen":"2","spiele":"56:46","spieleDifferenz":"+10","punkte":"9:5"},{"rang":"4","mannschaft":"TSV Schrozberg","partien":"8","siege":"4","unentschieden":"1","niederlagen":"3","spiele":"53:51","spieleDifferenz":"+2","punkte":"9:7"},{"rang":"5","mannschaft":"TSV Rossfeld III","partien":"6","siege":"4","unentschieden":"0","niederlagen":"2","spiele":"47:34","spieleDifferenz":"+13","punkte":"8:4"},{"rang":"6","mannschaft":"TSV Gerabronn II","partien":"7","siege":"3","unentschieden":"1","niederlagen":"3","spiele":"50:52","spieleDifferenz":"-2","punkte":"7:7"},{"rang":"7","mannschaft":"SV Tiefenbach","partien":"7","siege":"2","unentschieden":"1","niederlagen":"4","spiele":"45:55","spieleDifferenz":"-10","punkte":"5:9"},{"rang":"8","mannschaft":"TSV Dörzbach","partien":"8","siege":"2","unentschieden":"1","niederlagen":"5","spiele":"51:65","spieleDifferenz":"-14","punkte":"5:11"},{"rang":"9","mannschaft":"VFB Bad Mergentheim II","partien":"6","siege":"2","unentschieden":"0","niederlagen":"4","spiele":"34:45","spieleDifferenz":"-11","punkte":"4:8"},{"rang":"10","mannschaft":"SG Garnberg II","partien":"7","siege":"1","unentschieden":"2","niederlagen":"4","spiele":"37:57","spieleDifferenz":"-20","punkte":"4:10"},{"rang":"11","mannschaft":"FC Creglingen","partien":"6","siege":"0","unentschieden":"1","niederlagen":"5","spiele":"26:53","spieleDifferenz":"-27","punkte":"1:11"}];
+const recovery=parseTables(rawOCR,{Herren1:previousHerren1});
+assert.equal(recovery.draft.recognizedCount,11);
+assert.equal(recovery.tables.length,0);
+const d=recovery.draft.rows;
+assert.equal(d[0].spiele,'72:27');
+assert.equal(d[1].niederlagen,'1');
+assert.equal(d[2].spiele,'');
+assert.equal(d[4].spieleDifferenz,'-2');
+assert.equal(d[5].spieleDifferenz,'-7');
+assert.equal(d[6].spiele,'');
+assert.equal(d[6].punkte,'9:11');
+assert.equal(d[7].spiele,'51:73');
+assert.equal(d[7].unentschieden,'1');
+assert.equal(d[10].rang,'11');
+assert.equal(d[10].spiele,'31:62');
+const fixed=rawOCR.replace('718        +20','71:51        +20').replace('697        2','69:71        -2');
+const fixedResult=parseTables(fixed,{Herren1:previousHerren1});
+assert.equal(fixedResult.tables.length,1);
+assert.equal(fixedResult.tables[0].rows[2].spiele,'71:51');
+assert.equal(fixedResult.tables[0].rows[6].spiele,'69:71');
+console.log('Real OCR regression passed');

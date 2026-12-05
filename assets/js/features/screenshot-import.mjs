@@ -60,6 +60,115 @@ export function validateTable(rows,previous){
   }
   return '';
 }
+
+// Recovery uses known team names and arithmetic, never guessed missing score digits.
+const teamOCR = s => norm(s).replace(/\b[il1]{1,4}\b/g,m=>'i'.repeat(m.length));
+const signed = n => n>0?'+'+n:String(n);
+const pairOK = s => /^\d{1,3}:\d{1,3}$/.test(s);
+function countOptions(tokens, prior) {
+  const digits=tokens.join('').replace(/[.,]/g,'');
+  if(!/^\d{4,8}$/.test(digits))return [];
+  const out=[];
+  function walk(offset,parts){
+    if(parts.length===4){
+      if(offset!==digits.length)return;
+      const [g,w,d,l]=parts.map(Number);
+      if(g===w+d+l && parts.every((v,i)=>Number(v)>=Number(prior[['partien','siege','unentschieden','niederlagen'][i]])))out.push(parts.map(v=>String(Number(v))));
+      return;
+    }
+    for(let n=1;n<=2;n++){
+      const s=digits.slice(offset,offset+n);
+      if(s.length===n && !(n===2&&s[0]==='0'))walk(offset+n,[...parts,s]);
+    }
+  }
+  // An already separated row must not be reinterpreted if it contradicts the totals.
+  if(tokens.length===4 && tokens.every(t=>/^\d{1,2}$/.test(t))){
+    const [g,w,d,l]=tokens.map(Number);
+    return g===w+d+l&&tokens.every((v,i)=>Number(v)>=Number(prior[['partien','siege','unentschieden','niederlagen'][i]]))?[tokens.map(v=>String(Number(v)))]:[];
+  }
+  walk(0,[]);return [...new Map(out.map(a=>[a.join(','),a])).values()];
+}
+function recoverRow(raw,prior,rankHint){
+  const repairs=[], row={rang:'',mannschaft:prior.mannschaft,partien:'',siege:'',unentschieden:'',niederlagen:'',spiele:'',spieleDifferenz:'',punkte:''};
+  const m=raw.match(/^(\d{1,2})[.)]?\s+(.+?)\s+(\d.*)$/);
+  if(!m)return {row,repairs:['Zeile nicht erkannt']};
+  row.rang=String(Number(m[1]));
+  const rawName=m[2];
+  if(norm(rawName)!==norm(prior.mannschaft))repairs.push('Mannschaftsname abgeglichen');
+  const tokens=m[3].replace(/[–—−]/g,'-').replace(/\s*:\s*/g,':').replace(/([+-])\s+(\d)/g,'$1$2').trim().split(/\s+/);
+  if(tokens.length<4)return {row,repairs:[...repairs,'Zahlenspalten fehlen']};
+  const points=tokens.pop(),diff=tokens.pop(),score=tokens.pop();
+  const opts=countOptions(tokens,prior);
+  if(opts.length===1){
+    ['partien','siege','unentschieden','niederlagen'].forEach((k,i)=>row[k]=opts[0][i]);
+    if(tokens.join(' ')!==opts[0].join(' '))repairs.push('Zusammengezogene S/U/N-Spalten getrennt');
+  }else repairs.push('Partien/S/U/N nicht eindeutig: '+tokens.join(' '));
+  const diffKnown=/^[+-]?\d{1,3}$/.test(diff);
+  const magnitude=diffKnown?Math.abs(Number(diff)):null;
+  const hasSign=/^[+-]/.test(diff);
+  if(pairOK(score)){
+    row.spiele=score;
+    const [a,b]=score.split(':').map(Number);
+    if(diffKnown && (hasSign?Number(diff)===a-b:magnitude===Math.abs(a-b))){
+      row.spieleDifferenz=signed(a-b);
+      if(diff!==row.spieleDifferenz)repairs.push('Vorzeichen der Differenz ergänzt');
+    }else if(!diffKnown){row.spieleDifferenz=signed(a-b);repairs.push('Differenz aus lesbarem Spielverhältnis berechnet');}
+    else {row.spieleDifferenz=diff;repairs.push('Spielverhältnis und Differenz widersprechen sich');}
+  }else if(/^\d{2,6}$/.test(score)&&diffKnown){
+    const [pa,pb]=prior.spiele.split(':').map(Number), choices=[];
+    for(let i=1;i<score.length;i++){
+      const a=score.slice(0,i),b=score.slice(i);
+      if(a.length>3||b.length>3|| (a.length>1&&a.startsWith('0'))||(b.length>1&&b.startsWith('0')))continue;
+      if(Number(a)<pa||Number(b)<pb)continue;
+      const delta=Number(a)-Number(b);
+      if(hasSign?delta===Number(diff):Math.abs(delta)===magnitude)choices.push([Number(a),Number(b)]);
+    }
+    if(choices.length===1){
+      const [a,b]=choices[0];row.spiele=a+':'+b;row.spieleDifferenz=signed(a-b);repairs.push('Fehlender Doppelpunkt im Spielverhältnis ergänzt');
+    }else {row.spieleDifferenz=hasSign?diff:'';repairs.push('Spielverhältnis unlesbar: '+score);}
+  }else {row.spieleDifferenz=diffKnown&&hasSign?diff:'';repairs.push('Spielverhältnis unlesbar: '+score);}
+  if(pairOK(points))row.punkte=points;
+  else if(opts.length===1 && !/\d/.test(points)){
+    const [g,w,d,l]=opts[0].map(Number),[pw,pl]=prior.punkte.split(':').map(Number);
+    if(pw===2*Number(prior.siege)+Number(prior.unentschieden)&&pl===2*Number(prior.niederlagen)+Number(prior.unentschieden)){
+      row.punkte=(2*w+d)+':'+(2*l+d);repairs.push('Punkte nur aus S/U/N berechnet – Original prüfen');
+    }else repairs.push('Punkte unlesbar: '+points);
+  }else repairs.push('Punkte unlesbar: '+points);
+  return {row,repairs,raw,rankHint};
+}
+export function recoverTable(text,tables,scope='auto'){
+  const source=lines(text), candidates=[];
+  for(const team of TEAMS.filter(t=>scope==='auto'||scope===t)){
+    const previous=tables[team]||[];
+    if(!previous.length)continue;
+    const recognized=[],used=new Set();
+    for(const raw of source){
+      const m=raw.match(/^(\d{1,2})[.)]?\s+(.+?)\s+(\d.*)$/);
+      if(!m)continue;
+      const name=teamOCR(m[2]), hits=previous.filter(r=>teamOCR(r.mannschaft)===name);
+      if(hits.length!==1||used.has(hits[0].mannschaft))continue;
+      used.add(hits[0].mannschaft);recognized.push(recoverRow(raw,hits[0],recognized.length+1));
+    }
+    if(recognized.length>=Math.min(3,previous.length))candidates.push({team:canonical(team),previous,recognized});
+  }
+  const unique=[...new Map(candidates.map(c=>[c.team,c])).values()].sort((a,b)=>b.recognized.length-a.recognized.length);
+  const best=unique[0];
+  if(!best||unique[1]?.recognized.length===best.recognized.length)return null;
+  const {team,previous,recognized}=best;
+  // Repair a truncated rank only for a complete ordered list with exactly one mismatch.
+  const mismatches=recognized.filter((e,i)=>Number(e.row.rang)!==i+1);
+  if(recognized.length===previous.length&&mismatches.length===1){
+    const e=mismatches[0],expected=String(e.rankHint);
+    if(expected.length===2&&e.row.rang.length===1&&expected.includes(e.row.rang)){
+      e.row.rang=expected;e.repairs.push('Abgeschnittenen Rang anhand der vollständigen Reihenfolge ergänzt');
+    }
+  }
+  const missing=previous.filter(r=>!recognized.some(e=>e.row.mannschaft===r.mannschaft));
+  for(const p of missing)recognized.push({row:{rang:'',mannschaft:p.mannschaft,partien:'',siege:'',unentschieden:'',niederlagen:'',spiele:'',spieleDifferenz:'',punkte:''},repairs:['Zeile nicht erkannt'],raw:''});
+  const rows=recognized.map(e=>e.row);
+  return {team,rows,old:previous,entries:recognized,problem:validateTable(rows,previous),recognizedCount:rows.length-missing.length};
+}
+
 export function parseTables(text,tables,scope='auto'){
   const rawRows=[];
   for(const raw of lines(text)){
@@ -70,7 +179,7 @@ export function parseTables(text,tables,scope='auto'){
     const n=Number(diff.replace(/\s/g,''));
     rawRows.push({rang,mannschaft,partien,siege,unentschieden,niederlagen,spiele,spieleDifferenz:n>0?'+'+n:String(n),punkte});
   }
-  if(!rawRows.length) return {tables:[],warnings:[]};
+  if(!rawRows.length) return recoveryResult(text,tables,scope,[]);
   const candidates=[], problems=[];
   for(const team of TEAMS.filter(t=>scope==='auto'||scope===t)){
     const previous=tables[team]||[];
@@ -84,7 +193,15 @@ export function parseTables(text,tables,scope='auto'){
   const unique=[...new Map(candidates.map(t=>[t.team,t])).values()];
   if(unique.length===1) return {tables:unique,warnings:[]};
   const best=problems.sort((a,b)=>b.count-a.count)[0];
-  return {tables:[],warnings:[unique.length>1?'Tabellenzuordnung mehrdeutig':best?best.team+': '+best.count+'/'+best.total+' Zeilen – '+best.problem:'Keine Tabelle zu den bekannten Mannschaften passend']};
+  return recoveryResult(text,tables,scope,[unique.length>1?'Tabellenzuordnung mehrdeutig':best?best.team+': '+best.count+'/'+best.total+' Zeilen – '+best.problem:'Keine Tabelle zu den bekannten Mannschaften passend']);
+}
+function recoveryResult(text,tables,scope,warnings){
+  const draft=recoverTable(text,tables,scope);
+  if(!draft)return {tables:[],warnings};
+  const notes=draft.entries.flatMap(e=>e.repairs.map(msg=>e.row.mannschaft+': '+msg));
+  // Even valid automatic repairs are prominently disclosed for manual review.
+  if(!draft.problem)return {tables:[{team:draft.team,rows:draft.rows.slice().sort((a,b)=>Number(a.rang)-Number(b.rang)),old:draft.old}],warnings:[],repairs:notes,draft};
+  return {tables:[],warnings:[draft.team+': '+draft.recognizedCount+'/'+draft.rows.length+' Mannschaften erkannt – '+draft.problem],repairs:notes,draft};
 }
 export function buildBatch(results){
   const m=new Map(),t=new Map(),badM=new Set(),badT=new Set(),warnings=results.flatMap(r=>r.warnings||[]);
