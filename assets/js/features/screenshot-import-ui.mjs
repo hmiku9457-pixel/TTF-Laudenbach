@@ -1,4 +1,4 @@
-import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch,applyDraftEdits} from './screenshot-import.mjs?v=3';
+import {TEAMS,FIELDS,parseGames,parseTables,buildBatch,exportBatch,applyDraftEdits,scoreDifference} from './screenshot-import.mjs?v=4';
 const $=id=>document.getElementById(id);
 const schedules={},tables={},items=[];
 let ready=false,busy=false,batch=null;
@@ -21,7 +21,7 @@ function addFiles(files){
   const message=el('small','Noch nicht analysiert.');const draftBox=el('div',undefined,'draft-box');right.append(title,controls,text,message);card.append(left,right,draftBox);$('images').append(card);
   const item={file:f,card,url,img,team,kind,text,message,remove,draftBox,edits:new Map()};items.push(item);
   remove.onclick=()=>{URL.revokeObjectURL(url);items.splice(items.indexOf(item),1);card.remove();invalidate();buttons();};
-  for(const input of [team,kind,text])input.addEventListener('input',()=>{invalidate();buttons();});
+  for(const input of [team,kind,text])if(k!=='spieleDifferenz')input.addEventListener('input',()=>{invalidate();buttons();});
  }
  invalidate();buttons();$('status').textContent=items.length+' Screenshot(s) hinzugefügt.'+(rejected?' '+rejected+' Datei(en) abgelehnt.':'');
 }
@@ -96,8 +96,11 @@ function renderDraft(item,draft){
  let manual=item.edits.get(draft.team);
  if(!manual){manual=Object.create(null);item.edits.set(draft.team,manual);}
  box.append(el('h3','Tabellenentwurf · '+teamLabel(draft.team)));
- box.append(el('p','Eingaben bleiben bei erneutem Prüfen erhalten. Gelbe Felder sind unlesbar oder prüfbedürftig. Die Spieledifferenz wird bei manueller Korrektur des Spielverhältnisses berechnet.'));
- if(draft.problem)box.append(el('p',draft.problem,'warning'));
+ box.append(el('p','Eingaben bleiben bei erneutem Prüfen erhalten. Gelbe Felder sind unlesbar, rote Felder müssen korrigiert werden. Die Spieledifferenz wird immer automatisch aus dem Spielverhältnis berechnet.'));
+ if(draft.issues?.length){
+  const notice=el('div',undefined,'warning');notice.append(el('strong','Bitte korrigieren:'));
+  const ul=el('ul');for(const issue of draft.issues)ul.append(el('li',(issue.team?issue.team+': ':'')+issue.message));notice.append(ul);box.append(notice);
+ }
  const wrap=el('div',undefined,'draft-table-wrap'),table=el('table',undefined,'draft-table'),thead=el('thead'),tr=el('tr');
  for(const h of headers){const th=el('th',h);th.scope='col';tr.append(th);}
  thead.append(tr);table.append(thead);const body=el('tbody');
@@ -116,14 +119,19 @@ function renderDraft(item,draft){
     const input=el('input');input.type='text';input.value=row[k]||'';input.setAttribute('aria-label',row.mannschaft+' – '+k);input.className='draft-input';input.maxLength=10;
     input.autocomplete='off';input.spellcheck=false;input.inputMode=['spiele','punkte','spieleDifferenz'].includes(k)?'text':'numeric';
     if(!row[k])input.classList.add('draft-missing');
-    if(Object.hasOwn(manual[row.mannschaft]||{},k))input.classList.add('draft-edited');
+    const problems=(draft.issues||[]).filter(issue=>issue.team===row.mannschaft&&issue.fields.includes(k));
+    if(problems.length){input.classList.add('draft-invalid');input.setAttribute('aria-invalid','true');input.title=problems.map(issue=>issue.message).join(' · ');}
+    if(k==='spieleDifferenz'){input.readOnly=true;input.tabIndex=-1;input.classList.add('draft-derived');input.title='Automatisch berechnet: gewonnene minus verlorene Spiele';}
+    if(k!=='spieleDifferenz'&&Object.hasOwn(manual[row.mannschaft]||{},k))input.classList.add('draft-edited');
     input.addEventListener('input',()=>{
      const changed=manual[row.mannschaft]||(manual[row.mannschaft]=Object.create(null));
      changed[k]=input.value;
      input.classList.toggle('draft-missing',!input.value.trim());input.classList.add('draft-edited');
-     if(k==='spiele'&&!Object.hasOwn(changed,'spieleDifferenz')&&/^\d{1,3}:\d{1,3}$/.test(input.value.trim())){
-      const [a,b]=input.value.trim().split(':').map(Number),n=a-b;
-      inputs.spieleDifferenz.value=n>0?'+'+n:String(n);inputs.spieleDifferenz.classList.remove('draft-missing');
+     input.classList.remove('draft-invalid');input.removeAttribute('aria-invalid');
+     if(k==='spiele'){
+      const value=scoreDifference(input.value),field=inputs.spieleDifferenz;
+      field.value=value;field.classList.toggle('draft-missing',!value);
+      field.classList.remove('draft-invalid');field.removeAttribute('aria-invalid');
      }
      invalidate();
     });

@@ -40,27 +40,49 @@ export function parseGames(text,schedules,scope='auto',now=today()) {
   }
   return {matches,warnings};
 }
-export function validateTable(rows,previous){
-  if(!previous?.length || rows.length!==previous.length || signature(rows)!==signature(previous)) return 'Unvollständige oder abweichende Mannschaftsliste';
-  const ranks=new Set(), names=new Set(), old=new Map(previous.map(r=>[norm(r.mannschaft),r]));
-  for(const r of rows){
-    if(!FIELDS.every(k=>typeof r[k]==='string'&&r[k].trim())) return 'Fehlende Tabellenwerte';
-    const rank=Number(r.rang), name=norm(r.mannschaft);
-    if(!/^\d+$/.test(r.rang)||rank<1||rank>rows.length||ranks.has(rank)||names.has(name)) return 'Doppelte oder ungültige Platzierung';
-    ranks.add(rank);names.add(name);
-    if(!['partien','siege','unentschieden','niederlagen'].every(k=>/^\d{1,2}$/.test(r[k]))) return 'Ungültige Anzahl Partien';
-    if(Number(r.partien)!==Number(r.siege)+Number(r.unentschieden)+Number(r.niederlagen)) return 'Partien stimmen nicht mit S/U/N überein';
-    if(!/^\d{1,3}:\d{1,3}$/.test(r.spiele)||!/^\d{1,3}:\d{1,3}$/.test(r.punkte)||!(/^[+-]?\d{1,3}$/).test(r.spieleDifferenz)) return 'Ungültige Spiele, Differenz oder Punkte';
-    const [a,b]=r.spiele.split(':').map(Number);
-    if(a-b!==Number(r.spieleDifferenz)) return 'Spieledifferenz stimmt nicht';
-    const p=old.get(name);
-    if(['partien','siege','unentschieden','niederlagen'].some(k=>Number(r[k])<Number(p[k]))) return 'Älterer oder widersprüchlicher Tabellenstand';
-    const [pa,pb]=p.spiele.split(':').map(Number);
-    if(a<pa||b<pb) return 'Älterer oder widersprüchlicher Spielestand';
+// Expose row and field diagnostics for the editor; keep the same import constraints.
+export function tableIssues(rows,previous){
+  const issues=[], add=(row,fields,message)=>issues.push({team:row?.mannschaft||'',fields,message});
+  if(!previous?.length || rows.length!==previous.length || signature(rows)!==signature(previous)){
+    add(null,[],'Unvollständige oder abweichende Mannschaftsliste');return issues;
   }
-  return '';
+  const ranks=new Map(),old=new Map(previous.map(r=>[norm(r.mannschaft),r]));
+  const counts=['partien','siege','unentschieden','niederlagen'];
+  for(const r of rows){
+    const missing=FIELDS.filter(k=>typeof r[k]!=='string'||!r[k].trim());
+    if(missing.length)add(r,missing,'Fehlende Tabellenwerte');
+    const rank=Number(r.rang),name=norm(r.mannschaft);
+    if(!/^\d+$/.test(r.rang)||rank<1||rank>rows.length){
+      add(r,['rang'],'Ungültiger Rang');
+    }else if(ranks.has(rank)){
+      add(r,['rang'],'Doppelte Platzierung');add(ranks.get(rank),['rang'],'Doppelte Platzierung');
+    }else ranks.set(rank,r);
+    const badCounts=counts.filter(k=>!/^\d{1,2}$/.test(r[k]));
+    if(badCounts.length)add(r,badCounts,'Ungültige Anzahl Partien/S/U/N');
+    else if(Number(r.partien)!==Number(r.siege)+Number(r.unentschieden)+Number(r.niederlagen))add(r,counts,'Partien stimmen nicht mit S/U/N überein');
+    const validGames=/^\d{1,3}:\d{1,3}$/.test(r.spiele);
+    if(!validGames)add(r,['spiele'],'Ungültiges Spielverhältnis (Format z. B. 71:51)');
+    if(!/^\d{1,3}:\d{1,3}$/.test(r.punkte))add(r,['punkte'],'Ungültige Punkte');
+    if(!/^[+-]?\d{1,3}$/.test(r.spieleDifferenz))add(r,['spieleDifferenz'],'Spieledifferenz fehlt oder ist ungültig');
+    else if(validGames){
+      const [a,b]=r.spiele.split(':').map(Number);
+      if(a-b!==Number(r.spieleDifferenz))add(r,['spiele','spieleDifferenz'],'Spieledifferenz stimmt nicht');
+    }
+    const prior=old.get(name);
+    if(!prior)continue;
+    const regressed=counts.filter(k=>/^\d{1,2}$/.test(r[k])&&Number(r[k])<Number(prior[k]));
+    if(regressed.length)add(r,regressed,'Älterer oder widersprüchlicher Tabellenstand');
+    if(validGames){
+      const [a,b]=r.spiele.split(':').map(Number),[pa,pb]=prior.spiele.split(':').map(Number);
+      if(a<pa||b<pb)add(r,['spiele'],'Älterer oder widersprüchlicher Spielestand (bisher '+prior.spiele+')');
+    }
+  }
+  return issues;
 }
-
+export function validateTable(rows,previous){
+  const issue=tableIssues(rows,previous)[0];
+  return issue?(issue.team?issue.team+': ':'')+issue.message:'';
+}
 // Recovery uses known team names and arithmetic, never guessed missing score digits.
 const teamOCR = s => norm(s).replace(/\b[il1]{1,4}\b/g,m=>'i'.repeat(m.length));
 const signed = n => n>0?'+'+n:String(n);
@@ -234,20 +256,27 @@ function recoveryResult(text,tables,scope,warnings){
   if(!draft.problem)return {tables:[{team:draft.team,rows:draft.rows.slice().sort((a,b)=>Number(a.rang)-Number(b.rang)),old:draft.old}],warnings:[],repairs:notes,draft};
   return {tables:[],warnings:[draft.team+': '+draft.recognizedCount+'/'+draft.rows.length+' Mannschaften erkannt – '+draft.problem],repairs:notes,draft};
 }
-// Manual edits are scoped by league and team name, not by display row index.
+// Spieledifferenz is always derived, never a manually editable source value.
+// Keep the original OCR disagreement visible so the user can check the score.
+export function scoreDifference(value){
+  const s=String(value??'').trim().replace(/\s*:\s*/g,':');
+  if(!pairOK(s))return '';
+  const [a,b]=s.split(':').map(Number);
+  return signed(a-b);
+}
 export function applyDraftEdits(draft,edits={}){
   const entries=draft.entries.map(e=>{
-    const manual=edits[e.row.mannschaft]||{}, row={...e.row};
-    for(const k of FIELDS)if(k!=='mannschaft'&&Object.hasOwn(manual,k))row[k]=String(manual[k]).trim();
-    if(Object.hasOwn(manual,'spiele')&&!Object.hasOwn(manual,'spieleDifferenz')&&pairOK(row.spiele)){
-      const [a,b]=row.spiele.split(':').map(Number);row.spieleDifferenz=signed(a-b);
-    }
-    const repairs=[...e.repairs];
-    if(Object.keys(manual).length)repairs.push('Manuell korrigiert');
+    const manual=edits[e.row.mannschaft]||{},row={...e.row};
+    for(const k of FIELDS)if(k!=='mannschaft'&&k!=='spieleDifferenz'&&Object.hasOwn(manual,k))row[k]=String(manual[k]).trim();
+    row.spiele=String(row.spiele??'').trim().replace(/\s*:\s*/g,':');
+    const repairs=[...e.repairs],derived=scoreDifference(row.spiele);
+    if(derived&&row.spieleDifferenz!==derived)repairs.push('Spieledifferenz aus '+row.spiele+' neu berechnet ('+derived+') – Spielverhältnis am Original prüfen');
+    row.spieleDifferenz=derived;
+    if(Object.keys(manual).some(k=>k!=='spieleDifferenz'))repairs.push('Manuell korrigiert');
     return {...e,row,repairs};
   });
-  const rows=entries.map(e=>e.row);
-  return {...draft,entries,rows,problem:validateTable(rows,draft.old)};
+  const rows=entries.map(e=>e.row),issues=tableIssues(rows,draft.old);
+  return {...draft,entries,rows,issues,problem:validateTable(rows,draft.old)};
 }
 export function buildBatch(results){
   const m=new Map(),t=new Map(),badM=new Set(),badT=new Set(),warnings=results.flatMap(r=>r.warnings||[]);

@@ -16,3 +16,6 @@ Bei bekannten Ligatabellen können verlorene Doppelpunkte, Minuszeichen, zusamme
 
 ## Tabellenentwurf (Version 3)
 Die editierbare Tabelle nutzt die gesamte Kartenbreite; schmale Displays zeigen jede Mannschaft als kompakte Karte. Jede manuelle Eingabe bleibt beim erneuten Prüfen und OCR-Durchlauf im Speicher, getrennt nach Screenshot, Liga und Mannschaft. „Änderungen prüfen“ verwendet die korrigierten Zellen direkt, auch wenn noch Werte fehlen. Manuelle Korrekturen können ausdrücklich zurückgesetzt werden; beim Entfernen eines Bildes oder Neuladen der Seite gehen sie verloren. Das Exportformat und die serverseitige Prüfung bleiben unverändert.
+
+## Version 4 – automatische Spieledifferenz
+Das Feld +/- ist schreibgeschützt und wird für alle Zeilen vor jeder Prüfung aus dem Spielverhältnis berechnet. OCR-Differenzen dienen nur als Erkennungshinweis; abweichende Werte werden als Korrekturhinweis angezeigt. Ein beschädigtes Spielverhältnis bleibt prüfpflichtig. Die Validierung zeigt Mannschaft und konkrete problematische Zellen an; die serverseitige Prüfung bleibt streng.
