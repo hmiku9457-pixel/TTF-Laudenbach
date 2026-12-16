@@ -26,7 +26,7 @@ sections:
       J-KL-A:TTF Laudenbach -TSG Kirchberg 5 : 5
 
 
-      Laudenbacher Erste hielt dem Druck im Spitzenspiel stand
+      Laudenbacher Erste hielt dem Druck im Spitzenspiel stand.
 
 
       Den Anfang macht dabei natürlich die erste Mannschaft, die im letzten
