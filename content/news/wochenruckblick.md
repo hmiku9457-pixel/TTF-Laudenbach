@@ -11,19 +11,19 @@ sections:
       Woche ist, präsentiert werden.
 
 
-      BK: SpVgg Satteldorf IV-TTF Laudenbach 8 : 8
+      **BK: SpVgg Satteldorf IV-TTF Laudenbach 8 : 8**
 
 
-      KL-A:TTF Laudenbach II-VfB Bad Mergentheim III 9 : 4
+      **KL-A:TTF Laudenbach II-VfB Bad Mergentheim III 9 : 4**
 
 
-      TTF Laudenbach III-VfB Bad Mergentheim III 4 : 9
+      **TTF Laudenbach III-VfB Bad Mergentheim III 4 : 9**
 
 
-      KL-B:SV Bieberehren-TTF Laudenbach IV 9 : 5
+      **KL-B:SV Bieberehren-TTF Laudenbach IV 9 : 5**
 
 
-      J-KL-A:TTF Laudenbach -TSG Kirchberg 5 : 5
+      **J-KL-A:TTF Laudenbach -TSG Kirchberg 5 : 5**
 
 
       Laudenbacher Erste hielt dem Druck im Spitzenspiel stand.
