@@ -1,6 +1,6 @@
 ---
 title: Wochenrückblick
-publish_at: 2026-12-16T09:42
+publish_at: 2026-12-16T09:52
 image: /assets/images/news/20261115-115720.jpg
 image_alt: "Impression Heimspiel "
 sections:
