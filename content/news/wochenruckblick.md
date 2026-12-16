@@ -8,7 +8,7 @@ sections:
     body: >-
       Zukünftig sollen hier die Ergebnisse der letzten Woche von der TTF
       Laudenbach und auch ein Bericht eines Spiels, das unser Highlight der
-      Woche ist, präsentiert werden …
+      Woche ist, präsentiert werden.
 
 
       BK: SpVgg Satteldorf IV-TTF Laudenbach 8 : 8
