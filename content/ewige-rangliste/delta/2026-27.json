@@ -1216,6 +1216,12 @@
     },
     {
       "typ": "bericht",
+      "datum": "2026-12-18",
+      "mannschaft": "spieleHerren3",
+      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
+    },
+    {
+      "typ": "bericht",
       "datum": "2026-12-05",
       "mannschaft": "spieleHerren4",
       "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
