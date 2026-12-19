@@ -10,6 +10,8 @@ from pathlib import Path
 
 from import_assistant_data import key, normalized, game_date, TABLE_FIELDS
 
+from cms_sport_protection import assert_manual_corrections
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "assets" / "data"
 INPUT = ROOT / "content" / "screenshot-import" / "aktuell.json"
@@ -179,6 +181,7 @@ def apply(input_path=INPUT, data_dir=DATA):
         print("Kein Screenshot-Datenblock vorhanden.")
         return
     changes = plan(json.loads(payload), data_dir)
+    assert_manual_corrections(changes, data_dir.parent.parent)
     for path, rows in changes.items():
         path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Screenshot-Import: {len(changes)} Datendatei(en) geändert.")

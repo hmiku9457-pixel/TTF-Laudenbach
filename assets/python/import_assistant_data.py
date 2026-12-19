@@ -17,6 +17,8 @@ from urllib.parse import urlparse
 
 from ewige_rangliste import DELTA_DIR, build, load_active, write_json, ALIASES, key as player_name_key
 
+from cms_sport_protection import assert_manual_corrections
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "assets" / "data"
 INPUT = ROOT / "content" / "assistant-import" / "aktuell.json"
@@ -313,6 +315,7 @@ def apply():
         "sourceUrls": sorted({m["sourceUrl"] for m in matches.values()} |
                              {item["sourceUrl"] for item in feed.get("tables", [])}),
     }
+    assert_manual_corrections(changed, ROOT)
     for path, rows in changed.items():
         write_json(path, rows)
     build()

@@ -4,13 +4,6 @@ on:
     branches: [main]
     paths:
       - "content/screenshot-import/aktuell.json"
-      - ".github/workflows/screenshot-import.yml"
-      - "assets/python/import_screenshot_data.py"
-      - "assets/js/features/screenshot-import*.mjs"
-      - "tests/test_screenshot_import*"
-      - "assets/js/features/cms-import-*.mjs"
-      - "assets/js/features/cms-save-*.mjs"
-      - "tests/test_cms_import_api.mjs"
   workflow_dispatch:
 permissions:
   contents: write
