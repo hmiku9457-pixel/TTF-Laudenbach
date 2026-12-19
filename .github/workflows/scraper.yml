@@ -21,6 +21,7 @@ env:
 
 jobs:
   run-scraper:
+    if: ${{ false }} # Stillgelegt; nur als technische Reserve erhalten.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:

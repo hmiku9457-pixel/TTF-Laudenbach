@@ -1,14 +1,7 @@
 name: ChatGPT-Datenimport – Quellen prüfen und veröffentlichen
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "content/assistant-import/aktuell.json"
-      - ".github/workflows/assistant-import.yml"
-  schedule:
-    # Fallback: nach der 07:00-Uhr-Recherche; Cron verwendet UTC.
-    - cron: "45 7 * * *"
+  # Pausiert: keine automatische Wiederverarbeitung veralteter Daten.
   workflow_dispatch:
 
 permissions:
@@ -20,6 +13,7 @@ concurrency:
 
 jobs:
   import:
+    if: ${{ false }} # Altimport stillgelegt; Quellcode bleibt erhalten.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
