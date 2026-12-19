@@ -560,6 +560,83 @@
       "key": "SC Buchenbach IV",
       "field": "niederlagen",
       "value": "8"
+    },
+    {
+      "ident": "assets/data/spieleHerren1.json|[\"Sa., 12.12.2026\",\"SpVgg Gröningen-Satteldorf IV\",\"TTF Laudenbach\"]|ergebnis",
+      "path": "assets/data/spieleHerren1.json",
+      "key": "[\"Sa., 12.12.2026\",\"SpVgg Gröningen-Satteldorf IV\",\"TTF Laudenbach\"]",
+      "field": "ergebnis",
+      "value": "8:8"
+    },
+    {
+      "ident": "assets/data/spieleHerren2.json|[\"Fr., 11.12.2026\",\"TTF Laudenbach II\",\"VFB Bad Mergentheim III\"]|ergebnis",
+      "path": "assets/data/spieleHerren2.json",
+      "key": "[\"Fr., 11.12.2026\",\"TTF Laudenbach II\",\"VFB Bad Mergentheim III\"]",
+      "field": "ergebnis",
+      "value": "9:4"
+    },
+    {
+      "ident": "assets/data/spieleHerren3.json|[\"Sa., 12.12.2026\",\"TTF Laudenbach III\",\"VFB Bad Mergentheim III\"]|ergebnis",
+      "path": "assets/data/spieleHerren3.json",
+      "key": "[\"Sa., 12.12.2026\",\"TTF Laudenbach III\",\"VFB Bad Mergentheim III\"]",
+      "field": "ergebnis",
+      "value": "4:9"
+    },
+    {
+      "ident": "assets/data/spieleHerren3.json|[\"Fr., 18.12.2026\",\"TTF Laudenbach III\",\"SC Buchenbach III\"]|ergebnis",
+      "path": "assets/data/spieleHerren3.json",
+      "key": "[\"Fr., 18.12.2026\",\"TTF Laudenbach III\",\"SC Buchenbach III\"]",
+      "field": "ergebnis",
+      "value": "3:9"
+    },
+    {
+      "ident": "assets/data/spieleHerren4.json|[\"Sa., 05.12.2026\",\"TTF Laudenbach IV\",\"FC Langenburg II\"]|ergebnis",
+      "path": "assets/data/spieleHerren4.json",
+      "key": "[\"Sa., 05.12.2026\",\"TTF Laudenbach IV\",\"FC Langenburg II\"]",
+      "field": "ergebnis",
+      "value": "7:9"
+    },
+    {
+      "ident": "assets/data/spieleHerren4.json|[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]|ergebnis",
+      "path": "assets/data/spieleHerren4.json",
+      "key": "[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]",
+      "field": "ergebnis",
+      "value": "9:4"
+    },
+    {
+      "ident": "assets/data/spieleJugend1.json|[\"Sa., 05.12.2026\",\"SV Onolzheim II\",\"TTF Laudenbach\"]|ergebnis",
+      "path": "assets/data/spieleJugend1.json",
+      "key": "[\"Sa., 05.12.2026\",\"SV Onolzheim II\",\"TTF Laudenbach\"]",
+      "field": "ergebnis",
+      "value": "5:5"
+    },
+    {
+      "ident": "assets/data/spieleJugend1.json|[\"Sa., 05.12.2026\",\"SV Onolzheim III\",\"TTF Laudenbach\"]|ergebnis",
+      "path": "assets/data/spieleJugend1.json",
+      "key": "[\"Sa., 05.12.2026\",\"SV Onolzheim III\",\"TTF Laudenbach\"]",
+      "field": "ergebnis",
+      "value": "6:4"
+    },
+    {
+      "ident": "assets/data/spieleJugend1.json|[\"Sa., 12.12.2026\",\"TTF Laudenbach\",\"TSG Kirchberg\"]|ergebnis",
+      "path": "assets/data/spieleJugend1.json",
+      "key": "[\"Sa., 12.12.2026\",\"TTF Laudenbach\",\"TSG Kirchberg\"]",
+      "field": "ergebnis",
+      "value": "5:5"
+    },
+    {
+      "ident": "assets/data/spieleHerren3.json|[\"Sa., 30.01.2027\",\"SV Elpersheim II\",\"TTF Laudenbach III\"]|uhrzeit",
+      "path": "assets/data/spieleHerren3.json",
+      "key": "[\"Sa., 30.01.2027\",\"SV Elpersheim II\",\"TTF Laudenbach III\"]",
+      "field": "uhrzeit",
+      "value": "19:30"
+    },
+    {
+      "ident": "assets/data/spieleHerren4.json|[\"Fr., 12.03.2027\",\"TTF Laudenbach IV\",\"SV Bieberehren\"]|uhrzeit",
+      "path": "assets/data/spieleHerren4.json",
+      "key": "[\"Fr., 12.03.2027\",\"TTF Laudenbach IV\",\"SV Bieberehren\"]",
+      "field": "uhrzeit",
+      "value": "20:00"
     }
   ]
 }

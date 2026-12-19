@@ -68,8 +68,8 @@
     "spielort": "1",
     "heim": "TTF Laudenbach IV",
     "gast": "FC Langenburg II",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "7:9",
+    "status": "gespielt"
   },
   {
     "datum": "Fr., 11.12.2026",
@@ -77,8 +77,8 @@
     "spielort": "1",
     "heim": "SV Bieberehren",
     "gast": "TTF Laudenbach IV",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "9:4",
+    "status": "gespielt"
   },
   {
     "datum": "Sa., 13.02.2027",
@@ -109,7 +109,7 @@
   },
   {
     "datum": "Fr., 12.03.2027",
-    "uhrzeit": "20:00\nt",
+    "uhrzeit": "20:00",
     "spielort": "1",
     "heim": "TTF Laudenbach IV",
     "gast": "SV Bieberehren",

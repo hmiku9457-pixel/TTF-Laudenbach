@@ -32,8 +32,8 @@
     "spielort": "1",
     "heim": "SV Onolzheim II",
     "gast": "TTF Laudenbach",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "5:5",
+    "status": "gespielt"
   },
   {
     "datum": "Sa., 05.12.2026",
@@ -41,8 +41,8 @@
     "spielort": "1",
     "heim": "SV Onolzheim III",
     "gast": "TTF Laudenbach",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "6:4",
+    "status": "gespielt"
   },
   {
     "datum": "Sa., 12.12.2026",
@@ -50,7 +50,7 @@
     "spielort": "1",
     "heim": "TTF Laudenbach",
     "gast": "TSG Kirchberg",
-    "ergebnis": null,
-    "status": "geplant"
+    "ergebnis": "5:5",
+    "status": "gespielt"
   }
 ]
