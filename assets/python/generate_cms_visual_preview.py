@@ -77,7 +77,7 @@ def render_report(root, output, sha, ref, run_url):
                         page.locator("#header-container[data-component-loaded=true]").wait_for(timeout=10000)
                     if page.locator("#footer-container").count():
                         page.locator("#footer-container[data-component-loaded=true]").wait_for(timeout=10000)
-                    page.add_style_tag(content="*,*::before,*::after { animation-duration:0s!important; animation-delay:0s!important; transition:none!important; }")
+                    # Respect the site CSP: reduced_motion and screenshot(animations="disabled")\n                    # avoid inline CSS injection and keep preview captures deterministic.
                     page.evaluate("""async () => {
                         document.querySelectorAll('img[loading=lazy]').forEach(img => img.loading='eager');
                         await Promise.race([Promise.all([...document.images].map(img => img.decode().catch(() => {}))),new Promise(resolve=>setTimeout(resolve,3000))]);
