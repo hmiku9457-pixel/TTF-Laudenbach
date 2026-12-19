@@ -1,6 +1,17 @@
 [
   {
     "rang": "1",
+    "mannschaft": "FC Igersheim",
+    "partien": "9",
+    "siege": "8",
+    "unentschieden": "1",
+    "niederlagen": "0",
+    "spiele": "80:33",
+    "spieleDifferenz": "+47",
+    "punkte": "17:1"
+  },
+  {
+    "rang": "2",
     "mannschaft": "SpVgg Gröningen-Satteldorf VI",
     "partien": "9",
     "siege": "7",
@@ -11,73 +22,73 @@
     "punkte": "16:2"
   },
   {
-    "rang": "2",
-    "mannschaft": "FC Igersheim",
-    "partien": "8",
-    "siege": "7",
-    "unentschieden": "1",
-    "niederlagen": "0",
-    "spiele": "71:32",
-    "spieleDifferenz": "+39",
-    "punkte": "15:1"
-  },
-  {
     "rang": "3",
     "mannschaft": "SC Buchenbach III",
-    "partien": "7",
-    "siege": "5",
+    "partien": "8",
+    "siege": "6",
     "unentschieden": "0",
     "niederlagen": "2",
-    "spiele": "58:40",
-    "spieleDifferenz": "+18",
-    "punkte": "10:4"
+    "spiele": "67:43",
+    "spieleDifferenz": "+24",
+    "punkte": "12:4"
   },
   {
     "rang": "4",
     "mannschaft": "TTF Laudenbach II",
-    "partien": "8",
-    "siege": "4",
+    "partien": "9",
+    "siege": "5",
     "unentschieden": "2",
     "niederlagen": "2",
-    "spiele": "65:46",
-    "spieleDifferenz": "+19",
-    "punkte": "10:6"
+    "spiele": "74:50",
+    "spieleDifferenz": "+24",
+    "punkte": "12:6"
   },
   {
     "rang": "5",
-    "mannschaft": "TSG Kirchberg II",
-    "partien": "7",
+    "mannschaft": "SV Elpersheim II",
+    "partien": "9",
     "siege": "3",
-    "unentschieden": "1",
-    "niederlagen": "3",
-    "spiele": "45:44",
-    "spieleDifferenz": "+1",
-    "punkte": "7:7"
+    "unentschieden": "2",
+    "niederlagen": "4",
+    "spiele": "60:66",
+    "spieleDifferenz": "-6",
+    "punkte": "8:10"
   },
   {
     "rang": "6",
-    "mannschaft": "TTF Laudenbach III",
-    "partien": "7",
+    "mannschaft": "TSG Kirchberg II",
+    "partien": "9",
     "siege": "3",
-    "unentschieden": "0",
+    "unentschieden": "2",
     "niederlagen": "4",
-    "spiele": "41:50",
-    "spieleDifferenz": "-9",
-    "punkte": "6:8"
+    "spiele": "54:61",
+    "spieleDifferenz": "-7",
+    "punkte": "8:10"
   },
   {
     "rang": "7",
-    "mannschaft": "SV Elpersheim II",
-    "partien": "8",
-    "siege": "2",
-    "unentschieden": "2",
-    "niederlagen": "4",
-    "spiele": "51:64",
-    "spieleDifferenz": "-13",
-    "punkte": "6:10"
+    "mannschaft": "TTF Laudenbach III",
+    "partien": "9",
+    "siege": "3",
+    "unentschieden": "0",
+    "niederlagen": "6",
+    "spiele": "48:68",
+    "spieleDifferenz": "-20",
+    "punkte": "6:12"
   },
   {
     "rang": "8",
+    "mannschaft": "VFB Bad Mergentheim III",
+    "partien": "9",
+    "siege": "2",
+    "unentschieden": "1",
+    "niederlagen": "6",
+    "spiele": "43:69",
+    "spieleDifferenz": "-26",
+    "punkte": "5:13"
+  },
+  {
+    "rang": "9",
     "mannschaft": "SV Tiefenbach II",
     "partien": "9",
     "siege": "2",
@@ -88,25 +99,14 @@
     "punkte": "4:14"
   },
   {
-    "rang": "9",
-    "mannschaft": "VFB Bad Mergentheim III",
-    "partien": "6",
-    "siege": "1",
-    "unentschieden": "0",
-    "niederlagen": "5",
-    "spiele": "22:48",
-    "spieleDifferenz": "-26",
-    "punkte": "2:10"
-  },
-  {
     "rang": "10",
     "mannschaft": "TSV Schrozberg II",
-    "partien": "7",
+    "partien": "8",
     "siege": "0",
     "unentschieden": "0",
-    "niederlagen": "7",
-    "spiele": "14:68",
-    "spieleDifferenz": "-54",
-    "punkte": "0:14"
+    "niederlagen": "8",
+    "spiele": "16:72",
+    "spieleDifferenz": "-56",
+    "punkte": "0:16"
   }
 ]

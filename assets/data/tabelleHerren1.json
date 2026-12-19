@@ -2,68 +2,68 @@
   {
     "rang": "1",
     "mannschaft": "SpVgg Gröningen-Satteldorf IV",
-    "partien": "8",
-    "siege": "8",
-    "unentschieden": "0",
+    "partien": "10",
+    "siege": "9",
+    "unentschieden": "1",
     "niederlagen": "0",
-    "spiele": "72:27",
-    "spieleDifferenz": "+45",
-    "punkte": "16:0"
+    "spiele": "89:41",
+    "spieleDifferenz": "+48",
+    "punkte": "19:1"
   },
   {
     "rang": "2",
     "mannschaft": "TTF Laudenbach",
-    "partien": "9",
+    "partien": "10",
     "siege": "8",
-    "unentschieden": "0",
+    "unentschieden": "1",
     "niederlagen": "1",
-    "spiele": "77:26",
+    "spiele": "85:34",
     "spieleDifferenz": "+51",
-    "punkte": "16:2"
+    "punkte": "17:3"
   },
   {
     "rang": "3",
     "mannschaft": "TSV Rossfeld III",
-    "partien": "9",
+    "partien": "10",
     "siege": "6",
     "unentschieden": "0",
-    "niederlagen": "3",
-    "spiele": "71:51",
-    "spieleDifferenz": "+20",
-    "punkte": "12:6"
+    "niederlagen": "4",
+    "spiele": "76:60",
+    "spieleDifferenz": "+16",
+    "punkte": "12:8"
   },
   {
     "rang": "4",
     "mannschaft": "TSV Schrozberg",
-    "partien": "9",
+    "partien": "10",
     "siege": "5",
     "unentschieden": "1",
-    "niederlagen": "3",
-    "spiele": "62:57",
-    "spieleDifferenz": "+5",
-    "punkte": "11:7"
+    "niederlagen": "4",
+    "spiele": "68:66",
+    "spieleDifferenz": "+2",
+    "punkte": "11:9"
   },
   {
     "rang": "5",
-    "mannschaft": "TSV Gerabronn II",
-    "partien": "9",
-    "siege": "4",
+    "mannschaft": "TSG Kirchberg",
+    "partien": "10",
+    "siege": "5",
     "unentschieden": "1",
     "niederlagen": "4",
-    "spiele": "63:65",
-    "spieleDifferenz": "-2",
-    "punkte": "9:9"
+    "spiele": "66:69",
+    "spieleDifferenz": "-3",
+    "punkte": "11:9"
   },
   {
     "rang": "6",
-    "mannschaft": "TSG Kirchberg",
-    "partien": "9",
+    "mannschaft": "TSV Gerabronn II",
+    "partien": "10",
     "siege": "4",
-    "unentschieden": "1",
+    "unentschieden": "2",
     "niederlagen": "4",
-    "spiele": "57:64",
-    "spieleDifferenz": "-7",
-    "punkte": "9:9"
+    "spiele": "71:73",
+    "spieleDifferenz": "-2",
+    "punkte": "10:10"
   },
   {
     "rang": "7",
@@ -79,45 +79,45 @@
   {
     "rang": "8",
     "mannschaft": "SV Tiefenbach",
-    "partien": "9",
-    "siege": "2",
+    "partien": "10",
+    "siege": "3",
     "unentschieden": "1",
     "niederlagen": "6",
-    "spiele": "51:73",
-    "spieleDifferenz": "-22",
-    "punkte": "5:13"
+    "spiele": "60:73",
+    "spieleDifferenz": "-13",
+    "punkte": "7:13"
   },
   {
     "rang": "9",
     "mannschaft": "VFB Bad Mergentheim II",
-    "partien": "8",
-    "siege": "2",
-    "unentschieden": "0",
+    "partien": "10",
+    "siege": "3",
+    "unentschieden": "1",
     "niederlagen": "6",
-    "spiele": "42:63",
-    "spieleDifferenz": "-21",
-    "punkte": "4:12"
+    "spiele": "59:76",
+    "spieleDifferenz": "-17",
+    "punkte": "7:13"
   },
   {
     "rang": "10",
     "mannschaft": "SG Garnberg II",
-    "partien": "9",
-    "siege": "1",
+    "partien": "10",
+    "siege": "2",
     "unentschieden": "2",
     "niederlagen": "6",
-    "spiele": "39:75",
-    "spieleDifferenz": "-36",
-    "punkte": "4:14"
+    "spiele": "48:79",
+    "spieleDifferenz": "-31",
+    "punkte": "6:14"
   },
   {
     "rang": "11",
     "mannschaft": "FC Creglingen",
-    "partien": "7",
+    "partien": "10",
     "siege": "0",
     "unentschieden": "1",
-    "niederlagen": "6",
-    "spiele": "31:62",
-    "spieleDifferenz": "-31",
-    "punkte": "1:13"
+    "niederlagen": "9",
+    "spiele": "40:89",
+    "spieleDifferenz": "-49",
+    "punkte": "1:19"
   }
 ]

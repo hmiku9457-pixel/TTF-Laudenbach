@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "overrides": [
+    {
+      "ident": "assets/data/tabelleHerren1.json|SpVgg Gröningen-Satteldorf IV|siege",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SpVgg Gröningen-Satteldorf IV",
+      "field": "siege",
+      "value": "9"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SpVgg Gröningen-Satteldorf IV|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SpVgg Gröningen-Satteldorf IV",
+      "field": "spiele",
+      "value": "89:41"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SpVgg Gröningen-Satteldorf IV|unentschieden",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SpVgg Gröningen-Satteldorf IV",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TTF Laudenbach|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TTF Laudenbach",
+      "field": "spiele",
+      "value": "85:34"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TTF Laudenbach|unentschieden",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TTF Laudenbach",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Rossfeld III|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Rossfeld III",
+      "field": "spiele",
+      "value": "76:60"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Rossfeld III|niederlagen",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Rossfeld III",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Schrozberg|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Schrozberg",
+      "field": "spiele",
+      "value": "68:66"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Schrozberg|niederlagen",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Schrozberg",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Gerabronn II|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Gerabronn II",
+      "field": "spiele",
+      "value": "71:73"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSV Gerabronn II|unentschieden",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSV Gerabronn II",
+      "field": "unentschieden",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSG Kirchberg|siege",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSG Kirchberg",
+      "field": "siege",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|TSG Kirchberg|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "TSG Kirchberg",
+      "field": "spiele",
+      "value": "66:69"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SV Tiefenbach|siege",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SV Tiefenbach",
+      "field": "siege",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SV Tiefenbach|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SV Tiefenbach",
+      "field": "spiele",
+      "value": "60:73"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|VFB Bad Mergentheim II|siege",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "VFB Bad Mergentheim II",
+      "field": "siege",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|VFB Bad Mergentheim II|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "VFB Bad Mergentheim II",
+      "field": "spiele",
+      "value": "59:76"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|VFB Bad Mergentheim II|unentschieden",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "VFB Bad Mergentheim II",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SG Garnberg II|siege",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SG Garnberg II",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|SG Garnberg II|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "SG Garnberg II",
+      "field": "spiele",
+      "value": "48:79"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|FC Creglingen|spiele",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "FC Creglingen",
+      "field": "spiele",
+      "value": "40:89"
+    },
+    {
+      "ident": "assets/data/tabelleHerren1.json|FC Creglingen|niederlagen",
+      "path": "assets/data/tabelleHerren1.json",
+      "key": "FC Creglingen",
+      "field": "niederlagen",
+      "value": "9"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|FC Igersheim|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "FC Igersheim",
+      "field": "siege",
+      "value": "8"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|FC Igersheim|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "FC Igersheim",
+      "field": "spiele",
+      "value": "80:33"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|FC Igersheim|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "FC Igersheim",
+      "field": "siege",
+      "value": "8"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|FC Igersheim|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "FC Igersheim",
+      "field": "spiele",
+      "value": "80:33"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SC Buchenbach III",
+      "field": "siege",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SC Buchenbach III",
+      "field": "spiele",
+      "value": "67:43"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SC Buchenbach III",
+      "field": "siege",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SC Buchenbach III",
+      "field": "spiele",
+      "value": "67:43"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TTF Laudenbach II|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TTF Laudenbach II",
+      "field": "siege",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TTF Laudenbach II|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TTF Laudenbach II",
+      "field": "spiele",
+      "value": "74:50"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TTF Laudenbach II|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TTF Laudenbach II",
+      "field": "siege",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TTF Laudenbach II|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TTF Laudenbach II",
+      "field": "spiele",
+      "value": "74:50"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSG Kirchberg II|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSG Kirchberg II",
+      "field": "spiele",
+      "value": "54:61"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSG Kirchberg II|niederlagen",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSG Kirchberg II",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSG Kirchberg II|unentschieden",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSG Kirchberg II",
+      "field": "unentschieden",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSG Kirchberg II|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSG Kirchberg II",
+      "field": "spiele",
+      "value": "54:61"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSG Kirchberg II|niederlagen",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSG Kirchberg II",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSG Kirchberg II|unentschieden",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSG Kirchberg II",
+      "field": "unentschieden",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TTF Laudenbach III|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TTF Laudenbach III",
+      "field": "spiele",
+      "value": "48:68"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TTF Laudenbach III|niederlagen",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TTF Laudenbach III",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TTF Laudenbach III|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TTF Laudenbach III",
+      "field": "spiele",
+      "value": "48:68"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TTF Laudenbach III|niederlagen",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TTF Laudenbach III",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SV Elpersheim II|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SV Elpersheim II",
+      "field": "siege",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SV Elpersheim II|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SV Elpersheim II",
+      "field": "spiele",
+      "value": "60:66"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SV Elpersheim II|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SV Elpersheim II",
+      "field": "siege",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SV Elpersheim II|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SV Elpersheim II",
+      "field": "spiele",
+      "value": "60:66"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|VFB Bad Mergentheim III|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|VFB Bad Mergentheim III|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "spiele",
+      "value": "43:69"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|VFB Bad Mergentheim III|niederlagen",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|VFB Bad Mergentheim III|unentschieden",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|VFB Bad Mergentheim III|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|VFB Bad Mergentheim III|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "spiele",
+      "value": "43:69"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|VFB Bad Mergentheim III|niederlagen",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|VFB Bad Mergentheim III|unentschieden",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "VFB Bad Mergentheim III",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSV Schrozberg II",
+      "field": "spiele",
+      "value": "16:72"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|niederlagen",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSV Schrozberg II",
+      "field": "niederlagen",
+      "value": "8"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSV Schrozberg II",
+      "field": "spiele",
+      "value": "16:72"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|niederlagen",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSV Schrozberg II",
+      "field": "niederlagen",
+      "value": "8"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SV Elpersheim III|siege",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SV Elpersheim III",
+      "field": "siege",
+      "value": "8"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SV Elpersheim III|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SV Elpersheim III",
+      "field": "spiele",
+      "value": "78:27"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|FC Langenburg II|siege",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "FC Langenburg II",
+      "field": "siege",
+      "value": "7"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|FC Langenburg II|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "FC Langenburg II",
+      "field": "spiele",
+      "value": "70:59"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TSV Rossfeld V|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TSV Rossfeld V",
+      "field": "spiele",
+      "value": "60:60"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TSV Rossfeld V|niederlagen",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TSV Rossfeld V",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TSV Gerabronn III|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TSV Gerabronn III",
+      "field": "spiele",
+      "value": "57:52"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TSV Gerabronn III|niederlagen",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TSV Gerabronn III",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TV Niederstetten|siege",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TV Niederstetten",
+      "field": "siege",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TV Niederstetten|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TV Niederstetten",
+      "field": "spiele",
+      "value": "71:42"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|FC Igersheim II|siege",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "FC Igersheim II",
+      "field": "siege",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|FC Igersheim II|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "FC Igersheim II",
+      "field": "spiele",
+      "value": "68:57"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SV Bieberehren|siege",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SV Bieberehren",
+      "field": "siege",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SV Bieberehren|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SV Bieberehren",
+      "field": "spiele",
+      "value": "56:61"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|KSG Ellrichshausen III|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "KSG Ellrichshausen III",
+      "field": "spiele",
+      "value": "44:77"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|KSG Ellrichshausen III|niederlagen",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "KSG Ellrichshausen III",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TTF Laudenbach IV|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TTF Laudenbach IV",
+      "field": "spiele",
+      "value": "45:76"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|TTF Laudenbach IV|niederlagen",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "TTF Laudenbach IV",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SC Buchenbach IV|spiele",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SC Buchenbach IV",
+      "field": "spiele",
+      "value": "37:75"
+    },
+    {
+      "ident": "assets/data/tabelleHerren4.json|SC Buchenbach IV|niederlagen",
+      "path": "assets/data/tabelleHerren4.json",
+      "key": "SC Buchenbach IV",
+      "field": "niederlagen",
+      "value": "8"
+    }
+  ]
+}
