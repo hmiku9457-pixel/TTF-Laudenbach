@@ -17,6 +17,28 @@ from generate_site_legal import imprint_html
 from generate_site_navigation import render_custom_pages, render_menu, render_footer, sync_sitemap
 
 
+class NewsExpirationTests(unittest.TestCase):
+    def test_expiration_in_berlin(self):
+        from datetime import date
+        from dataclasses import replace
+        from generate_news import Article, resolve_now, article_visible, parse_expires_at
+        source = Path("test.md")
+        start = resolve_now("2026-12-19T10:00")
+        article = Article(source, "test", "Test", start, "Teaser", "test.jpg", "Test", "")
+        self.assertTrue(article_visible(article, resolve_now("2026-12-21T00:00")))
+        self.assertFalse(article_visible(article, resolve_now("2026-12-19T09:59")))
+        self.assertIsNone(parse_expires_at("", source, start))
+        expiry = parse_expires_at("2026-12-20", source, start)
+        self.assertEqual(expiry, date(2026, 12, 20))
+        article = replace(article, expires_at=expiry)
+        self.assertTrue(article_visible(article, resolve_now("2026-12-20T23:59")))
+        self.assertFalse(article_visible(article, resolve_now("2026-12-21T00:00")))
+        self.assertFalse(article_visible(article, resolve_now("2026-12-20T23:00+00:00")))
+        for invalid in ("2026-12-18", "2026-02-30", "2026-12-20T12:00"):
+            with self.assertRaises(ValueError):
+                parse_expires_at(invalid, source, start)
+
+
 class CmsSiteTests(unittest.TestCase):
     def test_unsafe_url(self):
         for value in ("javascript:alert(1)", "https://user@example.com", "https://a.example/\n"):

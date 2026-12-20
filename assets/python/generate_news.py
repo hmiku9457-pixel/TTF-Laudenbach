@@ -67,6 +67,7 @@ class Article:
     image: str
     image_alt: str
     body_html: str
+    expires_at: date | None = None
 
     @property
     def relative_url(self) -> str:
@@ -193,6 +194,29 @@ def parse_publish_at(value: Any, source: Path) -> datetime:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=LOCAL_TIMEZONE)
     return parsed.astimezone(LOCAL_TIMEZONE)
+
+
+def parse_expires_at(value: Any, source: Path, publish_at: datetime) -> date | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, date) and not isinstance(value, datetime):
+        parsed = value
+    elif isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            parsed = date.fromisoformat(value)
+        except ValueError as exc:
+            raise ValueError(f"{source.name}: Ungültiges Enddatum.") from exc
+    else:
+        raise ValueError(f"{source.name}: 'expires_at' muss YYYY-MM-DD sein.")
+    if parsed < publish_at.astimezone(LOCAL_TIMEZONE).date():
+        raise ValueError(f"{source.name}: Enddatum darf nicht vor der Veröffentlichung liegen.")
+    return parsed
+
+
+def article_visible(article: Article, now: datetime) -> bool:
+    return article.publish_at <= now and (
+        article.expires_at is None or now.astimezone(LOCAL_TIMEZONE).date() <= article.expires_at
+    )
 
 
 def parse_event_date(value: Any, source: Path, block_number: int) -> date:
@@ -572,6 +596,7 @@ def load_article(source: Path) -> Article:
     image = required_text(data, "image", source)
     image_alt = required_text(data, "image_alt", source)
     publish_at = parse_publish_at(data.get("publish_at"), source)
+    expires_at = parse_expires_at(data.get("expires_at"), source, publish_at)
 
     validate_image_path(image, source)
     body_html = render_article_content(data, legacy_body, source)
@@ -598,6 +623,7 @@ def load_article(source: Path) -> Article:
         image=image,
         image_alt=image_alt,
         body_html=body_html,
+        expires_at=expires_at,
     )
 
 
@@ -765,7 +791,7 @@ def generate(now: datetime) -> None:
         (
             article
             for article in all_articles
-            if article.publish_at <= now
+            if article_visible(article, now)
         ),
         key=lambda article: (article.publish_at, article.slug),
         reverse=True,
@@ -794,7 +820,7 @@ def generate(now: datetime) -> None:
 
     print(
         f"News generiert: {len(published)} veröffentlicht, "
-        f"{len(all_articles) - len(published)} geplant, "
+        f"{len(all_articles) - len(published)} geplant oder abgelaufen, "
         f"{min(len(published), SLIDER_LIMIT)} im Slider."
     )
 
