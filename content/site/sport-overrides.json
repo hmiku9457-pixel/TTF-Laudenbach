@@ -184,34 +184,6 @@
       "value": "80:33"
     },
     {
-      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|siege",
-      "path": "assets/data/tabelleHerren2.json",
-      "key": "SC Buchenbach III",
-      "field": "siege",
-      "value": "6"
-    },
-    {
-      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|spiele",
-      "path": "assets/data/tabelleHerren2.json",
-      "key": "SC Buchenbach III",
-      "field": "spiele",
-      "value": "67:43"
-    },
-    {
-      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|siege",
-      "path": "assets/data/tabelleHerren3.json",
-      "key": "SC Buchenbach III",
-      "field": "siege",
-      "value": "6"
-    },
-    {
-      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|spiele",
-      "path": "assets/data/tabelleHerren3.json",
-      "key": "SC Buchenbach III",
-      "field": "spiele",
-      "value": "67:43"
-    },
-    {
       "ident": "assets/data/tabelleHerren2.json|TTF Laudenbach II|siege",
       "path": "assets/data/tabelleHerren2.json",
       "key": "TTF Laudenbach II",
@@ -392,34 +364,6 @@
       "key": "VFB Bad Mergentheim III",
       "field": "unentschieden",
       "value": "1"
-    },
-    {
-      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|spiele",
-      "path": "assets/data/tabelleHerren2.json",
-      "key": "TSV Schrozberg II",
-      "field": "spiele",
-      "value": "16:72"
-    },
-    {
-      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|niederlagen",
-      "path": "assets/data/tabelleHerren2.json",
-      "key": "TSV Schrozberg II",
-      "field": "niederlagen",
-      "value": "8"
-    },
-    {
-      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|spiele",
-      "path": "assets/data/tabelleHerren3.json",
-      "key": "TSV Schrozberg II",
-      "field": "spiele",
-      "value": "16:72"
-    },
-    {
-      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|niederlagen",
-      "path": "assets/data/tabelleHerren3.json",
-      "key": "TSV Schrozberg II",
-      "field": "niederlagen",
-      "value": "8"
     },
     {
       "ident": "assets/data/tabelleHerren4.json|SV Elpersheim III|siege",
@@ -637,6 +581,62 @@
       "key": "[\"Fr., 12.03.2027\",\"TTF Laudenbach IV\",\"SV Bieberehren\"]",
       "field": "uhrzeit",
       "value": "20:00"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|siege",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SC Buchenbach III",
+      "field": "siege",
+      "value": "7"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|SC Buchenbach III|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "SC Buchenbach III",
+      "field": "spiele",
+      "value": "76:43"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|siege",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SC Buchenbach III",
+      "field": "siege",
+      "value": "7"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|SC Buchenbach III|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "SC Buchenbach III",
+      "field": "spiele",
+      "value": "76:43"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|spiele",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSV Schrozberg II",
+      "field": "spiele",
+      "value": "16:81"
+    },
+    {
+      "ident": "assets/data/tabelleHerren2.json|TSV Schrozberg II|niederlagen",
+      "path": "assets/data/tabelleHerren2.json",
+      "key": "TSV Schrozberg II",
+      "field": "niederlagen",
+      "value": "9"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|spiele",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSV Schrozberg II",
+      "field": "spiele",
+      "value": "16:81"
+    },
+    {
+      "ident": "assets/data/tabelleHerren3.json|TSV Schrozberg II|niederlagen",
+      "path": "assets/data/tabelleHerren3.json",
+      "key": "TSV Schrozberg II",
+      "field": "niederlagen",
+      "value": "9"
     }
   ]
 }

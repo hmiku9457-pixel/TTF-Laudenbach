@@ -24,13 +24,13 @@
   {
     "rang": "3",
     "mannschaft": "SC Buchenbach III",
-    "partien": "8",
-    "siege": "6",
+    "partien": "9",
+    "siege": "7",
     "unentschieden": "0",
     "niederlagen": "2",
-    "spiele": "67:43",
-    "spieleDifferenz": "+24",
-    "punkte": "12:4"
+    "spiele": "76:43",
+    "spieleDifferenz": "+33",
+    "punkte": "14:4"
   },
   {
     "rang": "4",
@@ -101,12 +101,12 @@
   {
     "rang": "10",
     "mannschaft": "TSV Schrozberg II",
-    "partien": "8",
+    "partien": "9",
     "siege": "0",
     "unentschieden": "0",
-    "niederlagen": "8",
-    "spiele": "16:72",
-    "spieleDifferenz": "-56",
-    "punkte": "0:16"
+    "niederlagen": "9",
+    "spiele": "16:81",
+    "spieleDifferenz": "-65",
+    "punkte": "0:18"
   }
 ]
