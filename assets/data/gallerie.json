@@ -92,6 +92,26 @@
           "alt": "49. TTF Hauptversammlung: 49TTFHauptVersammlung9"
         }
       ]
+    },
+    {
+      "id": "album-e98a10ea",
+      "title": "Test Album",
+      "date": "",
+      "description": "Ein reines Test Album",
+      "images": [
+        {
+          "src": "/assets/images/gallery/cms/6e85a155-14e1-49fa-bc1c-fa8a4f0918ec-3im0apb.jpg",
+          "alt": "Test Album – Foto 1"
+        },
+        {
+          "src": "/assets/images/gallery/general/TTF-Laudenbach_Logo.png",
+          "alt": "Test Album – Foto 2"
+        },
+        {
+          "src": "/assets/images/gallery/general/LustAufTischtennis.png",
+          "alt": "Test Album – Foto 3"
+        }
+      ]
     }
   ]
 }
