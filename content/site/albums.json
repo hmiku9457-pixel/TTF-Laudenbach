@@ -114,9 +114,7 @@
           "src": "/assets/images/gallery/49-ttf-hauptversammlung/49TTFHauptVersammlung9.jpg"
         }
       ]
-    }
-  ],
-  "inactive_albums": [
+    },
     {
       "id": "album-e98a10ea",
       "date": "",
@@ -129,5 +127,6 @@
       "description": "Ein reines Test Album",
       "image_descriptions": []
     }
-  ]
+  ],
+  "inactive_albums": []
 }
