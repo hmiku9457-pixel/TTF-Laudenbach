@@ -13,5 +13,958 @@
   },
   "herren5": {
     "captain": "Steffen Wolfert"
+  },
+  "jugend1": {
+    "captain": ""
+  },
+  "jugend2": {
+    "captain": ""
+  },
+  "roster": {
+    "teams": [
+      {
+        "id": "herren1",
+        "name": "Herren 1",
+        "youth": false,
+        "captain": "Hubert Kraft",
+        "captainId": "legacy-hubert%20kraft",
+        "memberOrder": [
+          "legacy-peter%20pfl%C3%BCger",
+          "legacy-oleksandr%20pochereniuk",
+          "legacy-thomas%20ruske",
+          "legacy-manuel%20ilzh%C3%B6fer",
+          "legacy-hubert%20kraft",
+          "legacy-ludwig%20moll"
+        ]
+      },
+      {
+        "id": "herren2",
+        "name": "Herren 2",
+        "youth": false,
+        "captain": "Erik Stiefel",
+        "captainId": "legacy-erik%20stiefel",
+        "memberOrder": [
+          "legacy-stefan%20g%C3%B6lz",
+          "legacy-j%C3%B6rg%20hever",
+          "legacy-gerhard%20wolfert",
+          "legacy-christian%20heer",
+          "legacy-g%C3%BCnter%20friedel",
+          "legacy-erik%20stiefel",
+          "legacy-andre%20metzger"
+        ]
+      },
+      {
+        "id": "herren3",
+        "name": "Herren 3",
+        "youth": false,
+        "captain": "Martin Schneider",
+        "captainId": "legacy-martin%20schneider",
+        "memberOrder": [
+          "legacy-florian%20wolfert",
+          "legacy-paul%20stumpp",
+          "legacy-melanie%20wolfert",
+          "legacy-stefan%20wolfert",
+          "legacy-johannes%20scherrer",
+          "legacy-martin%20schneider",
+          "legacy-manfred%20litwitz"
+        ]
+      },
+      {
+        "id": "herren4",
+        "name": "Herren 4",
+        "youth": false,
+        "captain": "Frank Repovs",
+        "captainId": "legacy-frank%20repovs",
+        "memberOrder": [
+          "legacy-dietrich%20kruth",
+          "legacy-erwin%20mezger",
+          "legacy-frank%20repovs",
+          "legacy-christopher%20wolfert",
+          "legacy-dominik%20huber",
+          "legacy-adrian%20bach"
+        ]
+      },
+      {
+        "id": "herren5",
+        "name": "Herren 5",
+        "youth": false,
+        "captain": "Steffen Wolfert",
+        "captainId": "legacy-steffen%20wolfert",
+        "memberOrder": [
+          "legacy-armin%20ulsh%C3%B6fer",
+          "legacy-carl%20kl%C3%A4rle",
+          "legacy-linda%20ilzh%C3%B6fer",
+          "legacy-steffen%20wolfert",
+          "legacy-sascha%20warth",
+          "legacy-tobias%20kimmelmann",
+          "legacy-svea%20t%C3%A4ubert",
+          "legacy-christian%20b%C3%A4tzel",
+          "legacy-tobias%20sturm",
+          "legacy-markus%20rahn",
+          "legacy-tim%20tippl",
+          "legacy-jona%20schammann",
+          "legacy-bastian%20schwallach",
+          "legacy-lukas%20oswald"
+        ]
+      },
+      {
+        "id": "jugend1",
+        "name": "Jugend 1",
+        "youth": true,
+        "captain": "",
+        "captainId": null,
+        "memberOrder": [
+          "legacy-adrian%20bach",
+          "legacy-nico%20wolfert",
+          "legacy-mateo%20euring"
+        ]
+      },
+      {
+        "id": "jugend2",
+        "name": "Jugend 2",
+        "youth": true,
+        "captain": "",
+        "captainId": null,
+        "memberOrder": [
+          "legacy-lukas%20rahn",
+          "legacy-tim%20tippl",
+          "legacy-oskar%20metzger",
+          "legacy-xaver%20kirchberger",
+          "legacy-emil%20metzger",
+          "legacy-lina%20huber",
+          "legacy-emma%20gra%C3%9Fer"
+        ]
+      }
+    ],
+    "players": [
+      {
+        "id": "legacy-peter%20pfl%C3%BCger",
+        "jes": false,
+        "qttr": 1529,
+        "legacy": {
+          "a": null,
+          "name": "Peter Pflüger",
+          "qttr": "1512",
+          "rang": "1.1",
+          "status": null,
+          "position": "1"
+        },
+        "teamId": "herren1",
+        "lastName": "Pflüger",
+        "firstName": "Peter",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-oleksandr%20pochereniuk",
+        "jes": false,
+        "qttr": 1539,
+        "legacy": {
+          "a": null,
+          "name": "Oleksandr Pochereniuk",
+          "qttr": "1486",
+          "rang": "1.2",
+          "status": null,
+          "position": "2"
+        },
+        "teamId": "herren1",
+        "lastName": "Pochereniuk",
+        "firstName": "Oleksandr",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-thomas%20ruske",
+        "jes": false,
+        "qttr": 1499,
+        "legacy": {
+          "a": null,
+          "name": "Thomas Ruske",
+          "qttr": "1488",
+          "rang": "1.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "herren1",
+        "lastName": "Ruske",
+        "firstName": "Thomas",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-manuel%20ilzh%C3%B6fer",
+        "jes": false,
+        "qttr": 1457,
+        "legacy": {
+          "a": null,
+          "name": "Manuel Ilzhöfer",
+          "qttr": "1450",
+          "rang": "1.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "herren1",
+        "lastName": "Ilzhöfer",
+        "firstName": "Manuel",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-hubert%20kraft",
+        "jes": false,
+        "qttr": 1424,
+        "legacy": {
+          "a": null,
+          "name": "Hubert Kraft",
+          "qttr": "1424",
+          "rang": "1.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "herren1",
+        "lastName": "Kraft",
+        "firstName": "Hubert",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-ludwig%20moll",
+        "jes": false,
+        "qttr": 1432,
+        "legacy": {
+          "a": null,
+          "name": "Ludwig Moll",
+          "qttr": "1405",
+          "rang": "1.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "herren1",
+        "lastName": "Moll",
+        "firstName": "Ludwig",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-stefan%20g%C3%B6lz",
+        "jes": false,
+        "qttr": 1338,
+        "legacy": {
+          "a": null,
+          "name": "Stefan Gölz",
+          "qttr": "1418",
+          "rang": "2.1",
+          "status": "RES",
+          "position": "1"
+        },
+        "teamId": "herren2",
+        "inactive": true,
+        "lastName": "Gölz",
+        "firstName": "Stefan",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-j%C3%B6rg%20hever",
+        "jes": false,
+        "qttr": 1386,
+        "legacy": {
+          "a": null,
+          "name": "Jörg Hever",
+          "qttr": "1397",
+          "rang": "2.2",
+          "status": null,
+          "position": "2"
+        },
+        "teamId": "herren2",
+        "lastName": "Hever",
+        "firstName": "Jörg",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-gerhard%20wolfert",
+        "jes": false,
+        "qttr": 1342,
+        "legacy": {
+          "a": null,
+          "name": "Gerhard Wolfert",
+          "qttr": "1318",
+          "rang": "2.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "herren2",
+        "lastName": "Wolfert",
+        "firstName": "Gerhard",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-christian%20heer",
+        "jes": false,
+        "qttr": 1318,
+        "legacy": {
+          "a": null,
+          "name": "Christian Heer",
+          "qttr": "1315",
+          "rang": "2.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "herren2",
+        "lastName": "Heer",
+        "firstName": "Christian",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-g%C3%BCnter%20friedel",
+        "jes": false,
+        "qttr": 1215,
+        "legacy": {
+          "a": null,
+          "name": "Günter Friedel",
+          "qttr": "1306",
+          "rang": "2.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "herren2",
+        "lastName": "Friedel",
+        "firstName": "Günter",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-erik%20stiefel",
+        "jes": false,
+        "qttr": 1283,
+        "legacy": {
+          "a": null,
+          "name": "Erik Stiefel",
+          "qttr": "1283",
+          "rang": "2.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "herren2",
+        "lastName": "Stiefel",
+        "firstName": "Erik",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-andre%20metzger",
+        "jes": false,
+        "qttr": null,
+        "legacy": {
+          "a": null,
+          "name": "Andre Metzger",
+          "qttr": null,
+          "rang": "2.7",
+          "status": null,
+          "position": "7"
+        },
+        "teamId": "herren2",
+        "inactive": true,
+        "lastName": "Metzger",
+        "firstName": "Andre",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-florian%20wolfert",
+        "jes": false,
+        "qttr": 1265,
+        "legacy": {
+          "a": null,
+          "name": "Florian Wolfert",
+          "qttr": "1215",
+          "rang": "3.1",
+          "status": null,
+          "position": "1"
+        },
+        "teamId": "herren3",
+        "lastName": "Wolfert",
+        "firstName": "Florian",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-paul%20stumpp",
+        "jes": false,
+        "qttr": 1246,
+        "legacy": {
+          "a": null,
+          "name": "Paul Stumpp",
+          "qttr": "1246",
+          "rang": "3.2",
+          "status": "RES",
+          "position": "2"
+        },
+        "teamId": "herren3",
+        "inactive": true,
+        "lastName": "Stumpp",
+        "firstName": "Paul",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-melanie%20wolfert",
+        "jes": false,
+        "qttr": 1201,
+        "legacy": {
+          "a": null,
+          "name": "Melanie Wolfert",
+          "qttr": "1197",
+          "rang": "3.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "herren3",
+        "lastName": "Wolfert",
+        "firstName": "Melanie",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-stefan%20wolfert",
+        "jes": false,
+        "qttr": 1162,
+        "legacy": {
+          "a": null,
+          "name": "Stefan Wolfert",
+          "qttr": "1139",
+          "rang": "3.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "herren3",
+        "lastName": "Wolfert",
+        "firstName": "Stefan",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-johannes%20scherrer",
+        "jes": false,
+        "qttr": 1143,
+        "legacy": {
+          "a": null,
+          "name": "Johannes Scherrer",
+          "qttr": "1143",
+          "rang": "3.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "herren3",
+        "lastName": "Scherrer",
+        "firstName": "Johannes",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-martin%20schneider",
+        "jes": false,
+        "qttr": 1114,
+        "legacy": {
+          "a": null,
+          "name": "Martin Schneider",
+          "qttr": "1106",
+          "rang": "3.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "herren3",
+        "lastName": "Schneider",
+        "firstName": "Martin",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-manfred%20litwitz",
+        "jes": false,
+        "qttr": 1105,
+        "legacy": {
+          "a": null,
+          "name": "Manfred Litwitz",
+          "qttr": "1105",
+          "rang": "3.7",
+          "status": null,
+          "position": "7"
+        },
+        "teamId": "herren3",
+        "inactive": true,
+        "lastName": "Litwitz",
+        "firstName": "Manfred",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-dietrich%20kruth",
+        "jes": false,
+        "qttr": 1281,
+        "legacy": {
+          "a": null,
+          "name": "Dietrich Kruth",
+          "qttr": "1058*",
+          "rang": "4.1",
+          "status": null,
+          "position": "1"
+        },
+        "teamId": "herren4",
+        "lastName": "Kruth",
+        "firstName": "Dietrich",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-erwin%20mezger",
+        "jes": false,
+        "qttr": 1048,
+        "legacy": {
+          "a": null,
+          "name": "Erwin Mezger",
+          "qttr": "1055",
+          "rang": "4.2",
+          "status": null,
+          "position": "2"
+        },
+        "teamId": "herren4",
+        "lastName": "Mezger",
+        "firstName": "Erwin",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-frank%20repovs",
+        "jes": false,
+        "qttr": 1137,
+        "legacy": {
+          "a": null,
+          "name": "Frank Repovs",
+          "qttr": "1054",
+          "rang": "4.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "herren4",
+        "lastName": "Repovs",
+        "firstName": "Frank",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-christopher%20wolfert",
+        "jes": false,
+        "qttr": 1031,
+        "legacy": {
+          "a": null,
+          "name": "Christopher Wolfert",
+          "qttr": "1034",
+          "rang": "4.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "herren4",
+        "lastName": "Wolfert",
+        "firstName": "Christopher",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-dominik%20huber",
+        "jes": false,
+        "qttr": 1035,
+        "legacy": {
+          "a": null,
+          "name": "Dominik Huber",
+          "qttr": "1029",
+          "rang": "4.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "herren4",
+        "lastName": "Huber",
+        "firstName": "Dominik",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-armin%20ulsh%C3%B6fer",
+        "jes": false,
+        "qttr": 963,
+        "legacy": {
+          "a": null,
+          "name": "Armin Ulshöfer",
+          "qttr": "983*",
+          "rang": "5.1",
+          "status": null,
+          "position": "1"
+        },
+        "teamId": "herren5",
+        "lastName": "Ulshöfer",
+        "firstName": "Armin",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-carl%20kl%C3%A4rle",
+        "jes": false,
+        "qttr": 985,
+        "legacy": {
+          "a": null,
+          "name": "Carl Klärle",
+          "qttr": "985",
+          "rang": "5.2",
+          "status": null,
+          "position": "2"
+        },
+        "teamId": "herren5",
+        "lastName": "Klärle",
+        "firstName": "Carl",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-linda%20ilzh%C3%B6fer",
+        "jes": false,
+        "qttr": 958,
+        "legacy": {
+          "a": null,
+          "name": "Linda Ilzhöfer",
+          "qttr": "960",
+          "rang": "5.3",
+          "status": "RES",
+          "position": "3"
+        },
+        "teamId": "herren5",
+        "lastName": "Ilzhöfer",
+        "firstName": "Linda",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-steffen%20wolfert",
+        "jes": false,
+        "qttr": 924,
+        "legacy": {
+          "a": null,
+          "name": "Steffen Wolfert",
+          "qttr": "922",
+          "rang": "5.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "herren5",
+        "lastName": "Wolfert",
+        "firstName": "Steffen",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-sascha%20warth",
+        "jes": false,
+        "qttr": 901,
+        "legacy": {
+          "a": null,
+          "name": "Sascha Warth",
+          "qttr": "886",
+          "rang": "5.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "herren5",
+        "lastName": "Warth",
+        "firstName": "Sascha",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-tobias%20kimmelmann",
+        "jes": false,
+        "qttr": 952,
+        "legacy": {
+          "a": null,
+          "name": "Tobias Kimmelmann",
+          "qttr": "1008*",
+          "rang": "5.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "herren5",
+        "lastName": "Kimmelmann",
+        "firstName": "Tobias",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-svea%20t%C3%A4ubert",
+        "jes": false,
+        "qttr": 881,
+        "legacy": {
+          "a": null,
+          "name": "Svea Täubert",
+          "qttr": "881",
+          "rang": "5.7",
+          "status": null,
+          "position": "7"
+        },
+        "teamId": "herren5",
+        "lastName": "Täubert",
+        "firstName": "Svea",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-christian%20b%C3%A4tzel",
+        "jes": false,
+        "qttr": 1023,
+        "legacy": {
+          "a": null,
+          "name": "Christian Bätzel",
+          "qttr": null,
+          "rang": "5.8",
+          "status": null,
+          "position": "8"
+        },
+        "teamId": "herren5",
+        "lastName": "Bätzel",
+        "firstName": "Christian",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-tobias%20sturm",
+        "jes": false,
+        "qttr": 1038,
+        "legacy": {
+          "a": null,
+          "name": "Tobias Sturm",
+          "qttr": null,
+          "rang": "5.9",
+          "status": null,
+          "position": "9"
+        },
+        "teamId": "herren5",
+        "lastName": "Sturm",
+        "firstName": "Tobias",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-markus%20rahn",
+        "jes": false,
+        "qttr": 1024,
+        "legacy": {
+          "a": null,
+          "name": "Markus Rahn",
+          "qttr": null,
+          "rang": "5.10",
+          "status": null,
+          "position": "10"
+        },
+        "teamId": "herren5",
+        "lastName": "Rahn",
+        "firstName": "Markus",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-tim%20tippl",
+        "jes": true,
+        "qttr": 833,
+        "legacy": {
+          "a": null,
+          "name": "Tim Tippl",
+          "qttr": "809",
+          "rang": "5.11",
+          "status": "SBEM",
+          "position": "11"
+        },
+        "teamId": "herren5",
+        "lastName": "Tippl",
+        "firstName": "Tim",
+        "secondaryTeamId": "jugend2"
+      },
+      {
+        "id": "legacy-jona%20schammann",
+        "jes": false,
+        "qttr": 814,
+        "legacy": {
+          "a": null,
+          "name": "Jona Schammann",
+          "qttr": "814",
+          "rang": "5.12",
+          "status": null,
+          "position": "12"
+        },
+        "teamId": "herren5",
+        "inactive": true,
+        "lastName": "Schammann",
+        "firstName": "Jona",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-bastian%20schwallach",
+        "jes": false,
+        "qttr": 707,
+        "legacy": {
+          "a": null,
+          "name": "Bastian Schwallach",
+          "qttr": "707",
+          "rang": "5.13",
+          "status": null,
+          "position": "13"
+        },
+        "teamId": "herren5",
+        "inactive": true,
+        "lastName": "Schwallach",
+        "firstName": "Bastian",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-lukas%20oswald",
+        "jes": false,
+        "qttr": 686,
+        "legacy": {
+          "a": null,
+          "name": "Lukas Oswald",
+          "qttr": "686",
+          "rang": "5.14",
+          "status": null,
+          "position": "14"
+        },
+        "teamId": "herren5",
+        "inactive": true,
+        "lastName": "Oswald",
+        "firstName": "Lukas",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-adrian%20bach",
+        "jes": true,
+        "qttr": 1056,
+        "legacy": {
+          "a": null,
+          "name": "Adrian Bach",
+          "qttr": "1026",
+          "rang": "4.6",
+          "status": "SBEM",
+          "position": "6"
+        },
+        "teamId": "herren4",
+        "lastName": "Bach",
+        "firstName": "Adrian",
+        "secondaryTeamId": "jugend1"
+      },
+      {
+        "id": "legacy-nico%20wolfert",
+        "jes": false,
+        "qttr": 940,
+        "legacy": {
+          "a": null,
+          "name": "Nico Wolfert",
+          "qttr": "915",
+          "rang": "1.2",
+          "status": null,
+          "position": "2"
+        },
+        "teamId": "jugend1",
+        "lastName": "Wolfert",
+        "firstName": "Nico",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-mateo%20euring",
+        "jes": false,
+        "qttr": 848,
+        "legacy": {
+          "a": null,
+          "name": "Mateo Euring",
+          "qttr": null,
+          "rang": "1.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "jugend1",
+        "lastName": "Euring",
+        "firstName": "Mateo",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-lukas%20rahn",
+        "jes": false,
+        "qttr": 918,
+        "legacy": {
+          "a": null,
+          "name": "Lukas Rahn",
+          "qttr": "877",
+          "rang": "2.1",
+          "status": null,
+          "position": "1"
+        },
+        "teamId": "jugend2",
+        "lastName": "Rahn",
+        "firstName": "Lukas",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-oskar%20metzger",
+        "jes": false,
+        "qttr": 805,
+        "legacy": {
+          "a": null,
+          "name": "Oskar Metzger",
+          "qttr": "705",
+          "rang": "2.3",
+          "status": null,
+          "position": "3"
+        },
+        "teamId": "jugend2",
+        "lastName": "Metzger",
+        "firstName": "Oskar",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-xaver%20kirchberger",
+        "jes": false,
+        "qttr": 715,
+        "legacy": {
+          "a": null,
+          "name": "Xaver Kirchberger",
+          "qttr": "696",
+          "rang": "2.4",
+          "status": null,
+          "position": "4"
+        },
+        "teamId": "jugend2",
+        "lastName": "Kirchberger",
+        "firstName": "Xaver",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-emil%20metzger",
+        "jes": false,
+        "qttr": 767,
+        "legacy": {
+          "a": null,
+          "name": "Emil Metzger",
+          "qttr": null,
+          "rang": "2.5",
+          "status": null,
+          "position": "5"
+        },
+        "teamId": "jugend2",
+        "lastName": "Metzger",
+        "firstName": "Emil",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-lina%20huber",
+        "jes": false,
+        "qttr": 754,
+        "legacy": {
+          "a": null,
+          "name": "Lina Huber",
+          "qttr": "693",
+          "rang": "2.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "jugend2",
+        "lastName": "Huber",
+        "firstName": "Lina",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-emma%20gra%C3%9Fer",
+        "jes": false,
+        "qttr": 618,
+        "legacy": {
+          "a": null,
+          "name": "Emma Graßer",
+          "qttr": "614",
+          "rang": "2.7",
+          "status": null,
+          "position": "7"
+        },
+        "teamId": "jugend2",
+        "lastName": "Graßer",
+        "firstName": "Emma",
+        "secondaryTeamId": null
+      }
+    ],
+    "version": 1,
+    "sourceRevisions": {
+      "adult": "c2fce4df9889af562a13ba623a4596fb6b6bc1d1",
+      "youth": "6b990ff2877c51c5cd52807a5f1452f4fc42b083"
+    }
   }
 }
