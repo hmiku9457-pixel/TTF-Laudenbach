@@ -114,15 +114,17 @@
           "src": "/assets/images/gallery/49-ttf-hauptversammlung/49TTFHauptVersammlung9.jpg"
         }
       ]
-    },
+    }
+  ],
+  "inactive_albums": [
     {
       "id": "album-e98a10ea",
       "date": "",
       "title": "Test Album",
       "images": [
-        "/assets/images/gallery/cms/6e85a155-14e1-49fa-bc1c-fa8a4f0918ec-3im0apb.jpg",
         "/assets/images/gallery/general/TTF-Laudenbach_Logo.png",
-        "/assets/images/gallery/general/LustAufTischtennis.png"
+        "/assets/images/gallery/general/LustAufTischtennis.png",
+        "/assets/images/gallery/cms/6e85a155-14e1-49fa-bc1c-fa8a4f0918ec-3im0apb.jpg"
       ],
       "description": "Ein reines Test Album",
       "image_descriptions": []
