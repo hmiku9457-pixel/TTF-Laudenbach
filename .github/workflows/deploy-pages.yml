@@ -20,8 +20,7 @@ on:
       - "assets/python/generate_site_media.py"
       - "assets/python/generate_news.py"
       - "assets/python/news_requirements.txt"
-      - "assets/images/site/**"
-      - "assets/images/gallery/**"
+      - "assets/images/**"
       - ".github/workflows/deploy-pages.yml"
       - "index.html"
       - "404.html"
@@ -36,7 +35,6 @@ on:
       - "content/ewige-rangliste/delta/**"
       - "content/ewige-rangliste/saison-archiv/**"
       - "content/ewige-rangliste/aktiver-master.json"
-      - "assets/images/seo/**"
   workflow_call:
   workflow_dispatch:
 
