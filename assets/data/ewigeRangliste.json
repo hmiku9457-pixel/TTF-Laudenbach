@@ -2,48 +2,11 @@
   "schemaVersion": 1,
   "masterStichtag": "2026-09-18",
   "exportStichtag": "2026-11-15",
-  "zuletztGeprueft": "2026-11-29T05:58:54+00:00",
-  "unvollstaendig": true,
-  "hinweise": [
-    {
-      "typ": "bericht",
-      "datum": "2026-12-12",
-      "mannschaft": "spieleHerren1",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-11",
-      "mannschaft": "spieleHerren2",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-12",
-      "mannschaft": "spieleHerren3",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-18",
-      "mannschaft": "spieleHerren3",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-05",
-      "mannschaft": "spieleHerren4",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    },
-    {
-      "typ": "bericht",
-      "datum": "2026-12-11",
-      "mannschaft": "spieleHerren4",
-      "meldung": "Ergebnis oder TTF-Aufstellung noch nicht verifiziert."
-    }
-  ],
-  "anzahlFehler": 6,
-  "anzahlBegegnungen": 36,
+  "zuletztGeprueft": "2026-12-20T14:49:27+00:00",
+  "unvollstaendig": false,
+  "hinweise": [],
+  "anzahlFehler": 0,
+  "anzahlBegegnungen": 42,
   "saisons": [
     "2026-27.json"
   ],
@@ -68,8 +31,8 @@
       "rang": 3,
       "name": "Gerhard Wolfert",
       "master": 814,
-      "delta": 10,
-      "spiele": 824,
+      "delta": 11,
+      "spiele": 825,
       "exportSpiele": 822
     },
     {
@@ -84,16 +47,16 @@
       "rang": 5,
       "name": "Ludwig Moll",
       "master": 777,
-      "delta": 7,
-      "spiele": 784,
+      "delta": 8,
+      "spiele": 785,
       "exportSpiele": 781
     },
     {
       "rang": 6,
       "name": "Hubert Kraft",
       "master": 767,
-      "delta": 9,
-      "spiele": 776,
+      "delta": 10,
+      "spiele": 777,
       "exportSpiele": 773
     },
     {
@@ -132,8 +95,8 @@
       "rang": 11,
       "name": "Stefan Wolfert",
       "master": 297,
-      "delta": 10,
-      "spiele": 307,
+      "delta": 11,
+      "spiele": 308,
       "exportSpiele": 305
     },
     {
@@ -156,16 +119,16 @@
       "rang": 14,
       "name": "Manuel Ilzhöfer",
       "master": 240,
-      "delta": 8,
-      "spiele": 248,
+      "delta": 9,
+      "spiele": 249,
       "exportSpiele": 245
     },
     {
       "rang": 15,
       "name": "Christian Heer",
       "master": 235,
-      "delta": 9,
-      "spiele": 244,
+      "delta": 10,
+      "spiele": 245,
       "exportSpiele": 242
     },
     {
@@ -196,8 +159,8 @@
       "rang": 19,
       "name": "Melanie Wolfert",
       "master": 194,
-      "delta": 11,
-      "spiele": 205,
+      "delta": 14,
+      "spiele": 208,
       "exportSpiele": 203
     },
     {
@@ -218,19 +181,19 @@
     },
     {
       "rang": 22,
+      "name": "Jörg Hever",
+      "master": 133,
+      "delta": 6,
+      "spiele": 139,
+      "exportSpiele": 136
+    },
+    {
+      "rang": 23,
       "name": "Klaus Arndt",
       "master": 138,
       "delta": 0,
       "spiele": 138,
       "exportSpiele": 138
-    },
-    {
-      "rang": 23,
-      "name": "Jörg Hever",
-      "master": 133,
-      "delta": 4,
-      "spiele": 137,
-      "exportSpiele": 136
     },
     {
       "rang": 24,
@@ -258,19 +221,19 @@
     },
     {
       "rang": 27,
+      "name": "Martin Schneider",
+      "master": 90,
+      "delta": 11,
+      "spiele": 101,
+      "exportSpiele": 97
+    },
+    {
+      "rang": 28,
       "name": "Arnold Krämer",
       "master": 99,
       "delta": 0,
       "spiele": 99,
       "exportSpiele": 99
-    },
-    {
-      "rang": 28,
-      "name": "Martin Schneider",
-      "master": 90,
-      "delta": 8,
-      "spiele": 98,
-      "exportSpiele": 97
     },
     {
       "rang": 29,
@@ -292,8 +255,8 @@
       "rang": 31,
       "name": "Günter Friedel",
       "master": 77,
-      "delta": 9,
-      "spiele": 86,
+      "delta": 10,
+      "spiele": 87,
       "exportSpiele": 84
     },
     {
@@ -441,7 +404,15 @@
       "exportSpiele": 45
     },
     {
-      "rang": 50,
+      "rang": 49,
+      "name": "Dominik Huber",
+      "master": 31,
+      "delta": 14,
+      "spiele": 45,
+      "exportSpiele": 39
+    },
+    {
+      "rang": 51,
       "name": "Franz Schweizer",
       "master": 44,
       "delta": 0,
@@ -449,7 +420,7 @@
       "exportSpiele": 44
     },
     {
-      "rang": 51,
+      "rang": 52,
       "name": "Sujeevan Thavabalasingam",
       "master": 42,
       "delta": 0,
@@ -457,31 +428,31 @@
       "exportSpiele": 42
     },
     {
-      "rang": 52,
-      "name": "Dominik Huber",
-      "master": 31,
-      "delta": 10,
-      "spiele": 41,
-      "exportSpiele": 39
-    },
-    {
       "rang": 53,
-      "name": "Christopher Wolfert",
-      "master": 34,
+      "name": "Sascha Warth",
+      "master": 36,
       "delta": 5,
-      "spiele": 39,
-      "exportSpiele": 37
-    },
-    {
-      "rang": 53,
-      "name": "Frank Repovs",
-      "master": 25,
-      "delta": 14,
-      "spiele": 39,
+      "spiele": 41,
       "exportSpiele": 36
     },
     {
-      "rang": 53,
+      "rang": 54,
+      "name": "Christopher Wolfert",
+      "master": 34,
+      "delta": 6,
+      "spiele": 40,
+      "exportSpiele": 37
+    },
+    {
+      "rang": 54,
+      "name": "Frank Repovs",
+      "master": 25,
+      "delta": 15,
+      "spiele": 40,
+      "exportSpiele": 36
+    },
+    {
+      "rang": 56,
       "name": "Wolfgang Heer, gest. 2015",
       "master": 39,
       "delta": 0,
@@ -489,15 +460,7 @@
       "exportSpiele": 39
     },
     {
-      "rang": 56,
-      "name": "Sascha Warth",
-      "master": 36,
-      "delta": 2,
-      "spiele": 38,
-      "exportSpiele": 36
-    },
-    {
-      "rang": 56,
+      "rang": 57,
       "name": "Wolfgang Silberzahn",
       "master": 38,
       "delta": 0,
@@ -514,6 +477,14 @@
     },
     {
       "rang": 59,
+      "name": "Florian Wolfert",
+      "master": 26,
+      "delta": 10,
+      "spiele": 36,
+      "exportSpiele": 33
+    },
+    {
+      "rang": 59,
       "name": "Wolfgang Schneider",
       "master": 36,
       "delta": 0,
@@ -521,15 +492,7 @@
       "exportSpiele": 36
     },
     {
-      "rang": 60,
-      "name": "Florian Wolfert",
-      "master": 26,
-      "delta": 9,
-      "spiele": 35,
-      "exportSpiele": 33
-    },
-    {
-      "rang": 60,
+      "rang": 61,
       "name": "Günter Vetter",
       "master": 35,
       "delta": 0,
@@ -602,6 +565,14 @@
     },
     {
       "rang": 70,
+      "name": "Dietrich Kruth",
+      "master": 5,
+      "delta": 21,
+      "spiele": 26,
+      "exportSpiele": 18
+    },
+    {
+      "rang": 71,
       "name": "Florian Piepenburg",
       "master": 24,
       "delta": 0,
@@ -609,7 +580,7 @@
       "exportSpiele": 24
     },
     {
-      "rang": 71,
+      "rang": 72,
       "name": "Christine Michel",
       "master": 23,
       "delta": 0,
@@ -617,7 +588,7 @@
       "exportSpiele": 23
     },
     {
-      "rang": 71,
+      "rang": 72,
       "name": "Christoph Popp",
       "master": 23,
       "delta": 0,
@@ -625,20 +596,12 @@
       "exportSpiele": 23
     },
     {
-      "rang": 73,
+      "rang": 74,
       "name": "Christoph Wehr",
       "master": 22,
       "delta": 0,
       "spiele": 22,
       "exportSpiele": 22
-    },
-    {
-      "rang": 73,
-      "name": "Dietrich Kruth",
-      "master": 5,
-      "delta": 17,
-      "spiele": 22,
-      "exportSpiele": 18
     },
     {
       "rang": 75,
@@ -652,12 +615,12 @@
       "rang": 76,
       "name": "Erwin Mezger",
       "master": 10,
-      "delta": 7,
-      "spiele": 17,
+      "delta": 9,
+      "spiele": 19,
       "exportSpiele": 15
     },
     {
-      "rang": 76,
+      "rang": 77,
       "name": "Roland Eifert",
       "master": 17,
       "delta": 0,
@@ -698,6 +661,14 @@
     },
     {
       "rang": 81,
+      "name": "Armin Ulshöfer",
+      "master": 4,
+      "delta": 10,
+      "spiele": 14,
+      "exportSpiele": 9
+    },
+    {
+      "rang": 81,
       "name": "Bernd Juche",
       "master": 14,
       "delta": 0,
@@ -721,15 +692,7 @@
       "exportSpiele": 14
     },
     {
-      "rang": 85,
-      "name": "Armin Ulshöfer",
-      "master": 4,
-      "delta": 9,
-      "spiele": 13,
-      "exportSpiele": 9
-    },
-    {
-      "rang": 85,
+      "rang": 86,
       "name": "Carl Klärle",
       "master": 13,
       "delta": 0,
@@ -737,11 +700,11 @@
       "exportSpiele": 13
     },
     {
-      "rang": 87,
+      "rang": 86,
       "name": "Peter Pflüger",
       "master": 3,
-      "delta": 9,
-      "spiele": 12,
+      "delta": 10,
+      "spiele": 13,
       "exportSpiele": 9
     },
     {
@@ -769,7 +732,15 @@
       "exportSpiele": 9
     },
     {
-      "rang": 91,
+      "rang": 89,
+      "name": "Oleksandr Pochereniuk",
+      "master": 0,
+      "delta": 9,
+      "spiele": 9,
+      "exportSpiele": 5
+    },
+    {
+      "rang": 92,
       "name": "Achim Popp",
       "master": 8,
       "delta": 0,
@@ -777,7 +748,15 @@
       "exportSpiele": 8
     },
     {
-      "rang": 91,
+      "rang": 92,
+      "name": "Adrian Bach",
+      "master": 2,
+      "delta": 6,
+      "spiele": 8,
+      "exportSpiele": 5
+    },
+    {
+      "rang": 92,
       "name": "Markus Rahn",
       "master": 0,
       "delta": 8,
@@ -785,15 +764,7 @@
       "exportSpiele": 5
     },
     {
-      "rang": 91,
-      "name": "Oleksandr Pochereniuk",
-      "master": 0,
-      "delta": 8,
-      "spiele": 8,
-      "exportSpiele": 5
-    },
-    {
-      "rang": 91,
+      "rang": 92,
       "name": "Silvia Mangold",
       "master": 8,
       "delta": 0,
@@ -801,7 +772,7 @@
       "exportSpiele": 8
     },
     {
-      "rang": 91,
+      "rang": 92,
       "name": "Simone Warth",
       "master": 8,
       "delta": 0,
@@ -809,7 +780,7 @@
       "exportSpiele": 8
     },
     {
-      "rang": 91,
+      "rang": 92,
       "name": "Sonja Thürauf",
       "master": 8,
       "delta": 0,
@@ -817,7 +788,7 @@
       "exportSpiele": 8
     },
     {
-      "rang": 91,
+      "rang": 92,
       "name": "Svea Täubert",
       "master": 8,
       "delta": 0,
@@ -825,7 +796,7 @@
       "exportSpiele": 8
     },
     {
-      "rang": 98,
+      "rang": 99,
       "name": "Adriane Wetzel",
       "master": 7,
       "delta": 0,
@@ -833,7 +804,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 98,
+      "rang": 99,
       "name": "Andrea Hofmann",
       "master": 7,
       "delta": 0,
@@ -841,7 +812,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 98,
+      "rang": 99,
       "name": "Kerstin Wildermuth",
       "master": 7,
       "delta": 0,
@@ -849,7 +820,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 98,
+      "rang": 99,
       "name": "Max Maureira",
       "master": 7,
       "delta": 0,
@@ -857,15 +828,7 @@
       "exportSpiele": 7
     },
     {
-      "rang": 102,
-      "name": "Adrian Bach",
-      "master": 2,
-      "delta": 4,
-      "spiele": 6,
-      "exportSpiele": 5
-    },
-    {
-      "rang": 102,
+      "rang": 103,
       "name": "Christina Denninger",
       "master": 6,
       "delta": 0,
