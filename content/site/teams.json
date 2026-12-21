@@ -1,18 +1,23 @@
 {
   "herren1": {
-    "captain": "Hubert Kraft"
+    "captain": "Hubert Kraft",
+    "lineupProvisional": true
   },
   "herren2": {
-    "captain": "Günter Friedel"
+    "captain": "Günter Friedel",
+    "lineupProvisional": true
   },
   "herren3": {
-    "captain": "Martin Schneider"
+    "captain": "Martin Schneider",
+    "lineupProvisional": true
   },
   "herren4": {
-    "captain": "Christopher Wolfert"
+    "captain": "Christopher Wolfert",
+    "lineupProvisional": true
   },
   "herren5": {
-    "captain": "Steffen Wolfert"
+    "captain": "Steffen Wolfert",
+    "lineupProvisional": true
   },
   "jugend1": {
     "captain": ""
@@ -32,10 +37,11 @@
           "legacy-peter%20pfl%C3%BCger",
           "legacy-oleksandr%20pochereniuk",
           "legacy-thomas%20ruske",
-          "legacy-manuel%20ilzh%C3%B6fer",
           "legacy-ludwig%20moll",
+          "legacy-manuel%20ilzh%C3%B6fer",
           "legacy-hubert%20kraft"
-        ]
+        ],
+        "lineupProvisional": true
       },
       {
         "id": "herren2",
@@ -51,7 +57,8 @@
           "legacy-dietrich%20kruth",
           "legacy-erik%20stiefel",
           "legacy-g%C3%BCnter%20friedel"
-        ]
+        ],
+        "lineupProvisional": true
       },
       {
         "id": "herren3",
@@ -69,7 +76,8 @@
           "71c6ff9b-9556-4ce2-a9b0-00c583eaf315",
           "legacy-manfred%20litwitz",
           "legacy-johannes%20scherrer"
-        ]
+        ],
+        "lineupProvisional": true
       },
       {
         "id": "herren4",
@@ -84,7 +92,8 @@
           "legacy-dominik%20huber",
           "legacy-markus%20rahn",
           "legacy-carl%20kl%C3%A4rle"
-        ]
+        ],
+        "lineupProvisional": true
       },
       {
         "id": "herren5",
@@ -106,7 +115,8 @@
           "legacy-jona%20schammann",
           "legacy-bastian%20schwallach",
           "legacy-lukas%20oswald"
-        ]
+        ],
+        "lineupProvisional": true
       },
       {
         "id": "jugend1",
@@ -187,6 +197,23 @@
         "teamId": "herren1",
         "lastName": "Ruske",
         "firstName": "Thomas",
+        "secondaryTeamId": null
+      },
+      {
+        "id": "legacy-ludwig%20moll",
+        "jes": false,
+        "qttr": 1432,
+        "legacy": {
+          "a": null,
+          "name": "Ludwig Moll",
+          "qttr": "1405",
+          "rang": "1.6",
+          "status": null,
+          "position": "6"
+        },
+        "teamId": "herren1",
+        "lastName": "Moll",
+        "firstName": "Ludwig",
         "secondaryTeamId": null
       },
       {
@@ -920,23 +947,6 @@
         "secondaryTeamId": null
       },
       {
-        "id": "legacy-ludwig%20moll",
-        "jes": false,
-        "qttr": 1432,
-        "legacy": {
-          "a": null,
-          "name": "Ludwig Moll",
-          "qttr": "1405",
-          "rang": "1.6",
-          "status": null,
-          "position": "6"
-        },
-        "teamId": "herren1",
-        "lastName": "Moll",
-        "firstName": "Ludwig",
-        "secondaryTeamId": null
-      },
-      {
         "id": "legacy-hubert%20kraft",
         "jes": false,
         "qttr": 1424,
@@ -973,7 +983,7 @@
     ],
     "version": 1,
     "sourceRevisions": {
-      "adult": "83cdbe1f6af3adb24a297fd4ec24987663633a02",
+      "adult": "bd358b4cdee0d523d3519f14b92a0784a0540755",
       "youth": "ee5a29bf1d345bc4ba9fbc1ba87831736f3d4f04"
     }
   }
