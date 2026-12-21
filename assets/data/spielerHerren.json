@@ -34,16 +34,16 @@
     },
     {
       "a": null,
-      "name": "Hubert Kraft",
-      "qttr": "1424",
+      "name": "Ludwig Moll",
+      "qttr": "1432",
       "rang": "1.5",
       "status": null,
       "position": "5"
     },
     {
       "a": null,
-      "name": "Ludwig Moll",
-      "qttr": "1432",
+      "name": "Hubert Kraft",
+      "qttr": "1424",
       "rang": "1.6",
       "status": null,
       "position": "6"
@@ -52,40 +52,40 @@
   "Herren 2": [
     {
       "a": null,
-      "name": "Stefan Gölz",
-      "qttr": "1338",
+      "name": "Jörg Hever",
+      "qttr": "1386",
       "rang": "2.1",
-      "status": "RES",
+      "status": null,
       "position": "1"
     },
     {
       "a": null,
-      "name": "Jörg Hever",
-      "qttr": "1386",
+      "name": "Gerhard Wolfert",
+      "qttr": "1342",
       "rang": "2.2",
       "status": null,
       "position": "2"
     },
     {
       "a": null,
-      "name": "Gerhard Wolfert",
-      "qttr": "1342",
+      "name": "Christian Heer",
+      "qttr": "1318",
       "rang": "2.3",
       "status": null,
       "position": "3"
     },
     {
       "a": null,
-      "name": "Christian Heer",
-      "qttr": "1318",
+      "name": "Stefan Gölz",
+      "qttr": "1338",
       "rang": "2.4",
-      "status": null,
+      "status": "RES",
       "position": "4"
     },
     {
       "a": null,
-      "name": "Günter Friedel",
-      "qttr": "1215",
+      "name": "Dietrich Kruth",
+      "qttr": "1281",
       "rang": "2.5",
       "status": null,
       "position": "5"
@@ -100,8 +100,8 @@
     },
     {
       "a": null,
-      "name": "Andre Metzger",
-      "qttr": null,
+      "name": "Günter Friedel",
+      "qttr": "1215",
       "rang": "2.7",
       "status": null,
       "position": "7"
@@ -142,8 +142,8 @@
     },
     {
       "a": null,
-      "name": "Johannes Scherrer",
-      "qttr": "1143",
+      "name": "Frank Repovs",
+      "qttr": "1137",
       "rang": "3.5",
       "status": null,
       "position": "5"
@@ -157,21 +157,35 @@
       "position": "6"
     },
     {
+      "rang": "3.7",
+      "position": "7",
+      "name": "Andreas Lausecker",
+      "qttr": null
+    },
+    {
       "a": null,
       "name": "Manfred Litwitz",
       "qttr": "1105",
-      "rang": "3.7",
+      "rang": "3.8",
       "status": null,
-      "position": "7"
+      "position": "8"
+    },
+    {
+      "a": null,
+      "name": "Johannes Scherrer",
+      "qttr": "1143",
+      "rang": "3.9",
+      "status": null,
+      "position": "9"
     }
   ],
   "Herren 4": [
     {
       "a": null,
-      "name": "Dietrich Kruth",
-      "qttr": "1281",
+      "name": "Adrian Bach",
+      "qttr": "1056",
       "rang": "4.1",
-      "status": null,
+      "status": "JES",
       "position": "1"
     },
     {
@@ -184,34 +198,34 @@
     },
     {
       "a": null,
-      "name": "Frank Repovs",
-      "qttr": "1137",
+      "name": "Christopher Wolfert",
+      "qttr": "1031",
       "rang": "4.3",
       "status": null,
       "position": "3"
     },
     {
       "a": null,
-      "name": "Christopher Wolfert",
-      "qttr": "1031",
+      "name": "Dominik Huber",
+      "qttr": "1035",
       "rang": "4.4",
       "status": null,
       "position": "4"
     },
     {
       "a": null,
-      "name": "Dominik Huber",
-      "qttr": "1035",
+      "name": "Markus Rahn",
+      "qttr": "1024",
       "rang": "4.5",
       "status": null,
       "position": "5"
     },
     {
       "a": null,
-      "name": "Adrian Bach",
-      "qttr": "1056",
+      "name": "Carl Klärle",
+      "qttr": "985",
       "rang": "4.6",
-      "status": "JES",
+      "status": null,
       "position": "6"
     }
   ],
@@ -226,18 +240,18 @@
     },
     {
       "a": null,
-      "name": "Carl Klärle",
-      "qttr": "985",
+      "name": "Linda Ilzhöfer",
+      "qttr": "958",
       "rang": "5.2",
-      "status": null,
+      "status": "RES",
       "position": "2"
     },
     {
       "a": null,
-      "name": "Linda Ilzhöfer",
-      "qttr": "958",
+      "name": "Sascha Warth",
+      "qttr": "901",
       "rang": "5.3",
-      "status": "RES",
+      "status": null,
       "position": "3"
     },
     {
@@ -250,83 +264,75 @@
     },
     {
       "a": null,
-      "name": "Sascha Warth",
-      "qttr": "901",
+      "name": "Tobias Sturm",
+      "qttr": "1038",
       "rang": "5.5",
       "status": null,
       "position": "5"
     },
     {
       "a": null,
-      "name": "Tobias Kimmelmann",
-      "qttr": "952",
+      "name": "Christian Bätzel",
+      "qttr": "1023",
       "rang": "5.6",
       "status": null,
       "position": "6"
     },
     {
       "a": null,
-      "name": "Svea Täubert",
-      "qttr": "881",
+      "name": "Tobias Kimmelmann",
+      "qttr": "952",
       "rang": "5.7",
       "status": null,
       "position": "7"
     },
     {
       "a": null,
-      "name": "Christian Bätzel",
-      "qttr": "1023",
+      "name": "Tim Tippl",
+      "qttr": "833",
       "rang": "5.8",
-      "status": null,
+      "status": "JES",
       "position": "8"
     },
     {
       "a": null,
-      "name": "Tobias Sturm",
-      "qttr": "1038",
+      "name": "Andre Metzger",
+      "qttr": null,
       "rang": "5.9",
       "status": null,
       "position": "9"
     },
     {
       "a": null,
-      "name": "Markus Rahn",
-      "qttr": "1024",
+      "name": "Svea Täubert",
+      "qttr": "881",
       "rang": "5.10",
       "status": null,
       "position": "10"
     },
     {
       "a": null,
-      "name": "Tim Tippl",
-      "qttr": "833",
+      "name": "Jona Schammann",
+      "qttr": "814",
       "rang": "5.11",
-      "status": "JES",
+      "status": null,
       "position": "11"
     },
     {
       "a": null,
-      "name": "Jona Schammann",
-      "qttr": "814",
+      "name": "Bastian Schwallach",
+      "qttr": "707",
       "rang": "5.12",
       "status": null,
       "position": "12"
     },
     {
       "a": null,
-      "name": "Bastian Schwallach",
-      "qttr": "707",
+      "name": "Lukas Oswald",
+      "qttr": "686",
       "rang": "5.13",
       "status": null,
       "position": "13"
-    },
-    {
-      "a": null,
-      "name": "Lukas Oswald",
-      "qttr": "686",
-      "rang": "5.14",
-      "status": null,
-      "position": "14"
     }
   ]
 }
