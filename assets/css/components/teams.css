@@ -18,3 +18,17 @@
         padding-right: var(--space-m);
     }
 }
+
+.lineup-badge {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0.15em 0.55em;
+    border: 1px solid #e5c27e;
+    border-radius: 0.4em;
+    background: #fff0d3;
+    color: #774600;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: none;
+}

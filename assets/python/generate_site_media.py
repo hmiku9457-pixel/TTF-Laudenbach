@@ -29,8 +29,15 @@ def render_team_info(team):
 def build(output):
     teams = load("teams")
     for key in TEAMS:
-        info = render_team_info(teams.get(key))
-        if render_page(output, f"pages/aktiverSpielbetrieb/{key}.html", {"team_info": info}) != {"team_info"}:
+        team = teams.get(key)
+        info = render_team_info(team)
+        provisional = (team or {}).get("lineupProvisional") is True
+        values = {
+            "team_info": info,
+            "lineup_badge": ' <span class="lineup-badge">Vorläufig</span>' if provisional else "",
+            "lineup_status": " Vorläufig" if provisional else "",
+        }
+        if render_page(output, f"pages/aktiverSpielbetrieb/{key}.html", values) != set(values):
             raise ValueError(f"Mannschaft {key}: Platzhalter fehlt")
     gallery = build_gallery_data()
     (output / "assets/data/gallerie.json").write_text(json.dumps(gallery, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

@@ -222,5 +222,26 @@ class CmsSiteTests(unittest.TestCase):
             imprint_html(invalid)
 
 
+class LineupStatusTests(unittest.TestCase):
+    def test_provisional_status_on_all_team_pages(self):
+        from generate_site_media import TEAMS, build
+        with tempfile.TemporaryDirectory() as tmp, patch("generate_site_media.build_gallery_data", return_value={}):
+            output = Path(tmp)
+            (output / "assets/data").mkdir(parents=True)
+            pages = output / "pages/aktiverSpielbetrieb"
+            pages.mkdir(parents=True)
+            for marked in (TEAMS, ("herren2", "jugend1"), ()):
+                teams = {key: {"lineupProvisional": key in marked} for key in TEAMS}
+                if not marked:
+                    teams.pop("herren1")
+                with patch("generate_site_media.load", return_value=teams):
+                    build(output)
+                for key in TEAMS:
+                    html = (pages / f"{key}.html").read_text(encoding="utf-8")
+                    self.assertEqual('class="lineup-badge">Vorläufig</span>' in html, key in marked)
+                    self.assertEqual("Aufstellung: Vorläufig</caption>" in html, key in marked)
+                    self.assertNotIn("<!-- CMS:", html)
+
+
 if __name__ == "__main__":
     unittest.main()
