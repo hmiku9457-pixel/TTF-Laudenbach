@@ -637,6 +637,55 @@
       "key": "TSV Schrozberg II",
       "field": "niederlagen",
       "value": "9"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|TSV Dörzbach II|siege",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "TSV Dörzbach II",
+      "field": "siege",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|TSV Dörzbach II|spiele",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "TSV Dörzbach II",
+      "field": "spiele",
+      "value": "51:9"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|SV Elpersheim IV|spiele",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "SV Elpersheim IV",
+      "field": "spiele",
+      "value": "28:32"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|SV Elpersheim IV|niederlagen",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "SV Elpersheim IV",
+      "field": "niederlagen",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|VFB Bad Mergentheim IV|siege",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "VFB Bad Mergentheim IV",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|VFB Bad Mergentheim IV|spiele",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "VFB Bad Mergentheim IV",
+      "field": "spiele",
+      "value": "30:30"
+    },
+    {
+      "ident": "assets/data/tabelleHerren5.json|VFB Bad Mergentheim IV|niederlagen",
+      "path": "assets/data/tabelleHerren5.json",
+      "key": "VFB Bad Mergentheim IV",
+      "field": "niederlagen",
+      "value": "1"
     }
   ]
 }

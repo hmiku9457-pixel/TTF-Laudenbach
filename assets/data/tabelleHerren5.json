@@ -2,13 +2,13 @@
   {
     "rang": "1",
     "mannschaft": "TSV Dörzbach II",
-    "partien": "5",
-    "siege": "5",
+    "partien": "6",
+    "siege": "6",
     "unentschieden": "0",
     "niederlagen": "0",
-    "spiele": "41:9",
-    "spieleDifferenz": "+32",
-    "punkte": "10:0"
+    "spiele": "51:9",
+    "spieleDifferenz": "+42",
+    "punkte": "12:0"
   },
   {
     "rang": "2",
@@ -23,14 +23,14 @@
   },
   {
     "rang": "3",
-    "mannschaft": "SV Elpersheim IV",
-    "partien": "5",
-    "siege": "3",
-    "unentschieden": "0",
-    "niederlagen": "2",
-    "spiele": "25:25",
+    "mannschaft": "VFB Bad Mergentheim IV",
+    "partien": "6",
+    "siege": "2",
+    "unentschieden": "3",
+    "niederlagen": "1",
+    "spiele": "30:30",
     "spieleDifferenz": "0",
-    "punkte": "6:4"
+    "punkte": "7:5"
   },
   {
     "rang": "4",
@@ -45,14 +45,14 @@
   },
   {
     "rang": "5",
-    "mannschaft": "VFB Bad Mergentheim IV",
-    "partien": "4",
-    "siege": "1",
-    "unentschieden": "3",
-    "niederlagen": "0",
-    "spiele": "23:17",
-    "spieleDifferenz": "+6",
-    "punkte": "5:3"
+    "mannschaft": "SV Elpersheim IV",
+    "partien": "6",
+    "siege": "3",
+    "unentschieden": "0",
+    "niederlagen": "3",
+    "spiele": "28:32",
+    "spieleDifferenz": "-4",
+    "punkte": "6:6"
   },
   {
     "rang": "6",
