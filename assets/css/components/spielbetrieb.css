@@ -1,0 +1,100 @@
+.metrics { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 36px; margin:16px 0 2px }
+.metrics div { display:grid; gap:1px; text-align:center; font-size:13px; color:var(--copy) }
+.metrics strong { font-size:21px; color:var(--link); letter-spacing:-.03em }
+.team { display:grid; background:var(--panel); border:var(--border); border-radius:10px; padding:16px; margin-top:12px; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px }
+.team p,.team h3 { margin:0 }
+.team .metrics { grid-column:2; grid-row:1/4; gap:14px; margin:0; align-self:center }
+.team .metrics strong { color:var(--text-main); font-size:18px }
+.lineup-badge { display:inline-block; font-size:12px; background:#3a3123; color:#ffda8b; padding:3px 7px; border-radius:6px; margin-left:6px; vertical-align:middle; font-weight:600 }
+.form { display:flex; align-items:center; gap:6px; color:var(--copy); font-size:13px; margin-top:6px }
+.form span { font-weight:700; padding:2px 6px; border-radius:5px; background:var(--bg-main) }
+.team-grid { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+.table-league { min-width:575px }
+.table-league td:not(:nth-child(2)),.table-league th:not(:nth-child(2)),td.result,.table-schedule th:last-child,.fixtures th:last-child { text-align:center; white-space:nowrap }
+.own-team { background:#143a53; color:#bceaff; box-shadow:inset 3px 0 var(--accent); font-weight:650 }
+.result { font-weight:650; font-variant-numeric:tabular-nums }
+.game-result--win { color:#4ade80 }
+.game-result--loss { color:#f87171 }
+.game-result--draw { color:#60a5fa }
+.toolbar { margin-bottom:16px }
+.tabs { gap:8px; flex-wrap:nowrap }
+.calendar-bar { margin-bottom:15px }
+.month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px }
+.month > strong { text-align:center; color:var(--text-muted) }
+.month > div { background:#0e1929; border-radius:8px; padding:10px; border:var(--border); min-height:74px }
+.month time { color:#aabed2; font-size:13px }
+.month .match-day { background:var(--panel); border-color:#346688 }
+.month article { display:grid; gap:4px; font-size:14px; margin-top:6px; padding-top:6px; border-top:var(--border) }
+.month .match-day time { color:var(--text-main); font-weight:600 }
+#rangliste-stand,.ranking-explanation,.ranking-legend { color:#aabed2; font-size:13px }
+#podium { display:flex; justify-content:center; flex-wrap:wrap; align-items:end; gap:10px }
+.place { flex:1 1 125px; background:var(--panel); border:var(--border); border-radius:10px; text-align:center; display:grid; gap:6px; padding:18px 8px; border-top:3px solid var(--metal) }
+.place strong { font-size:24px; border:2px solid; border-radius:50%; margin:auto auto 6px; width:46px; line-height:42px; color:var(--metal) }
+.place-1 { --metal:#ffdb78; padding-block:34px; background:linear-gradient(#3c3528,var(--panel)) }
+.place-2 { --metal:#cedbe7; order:-1 }
+.place-3 { --metal:#eba87e }
+#season-bars div { display:flex; justify-content:space-between; gap:12px; font-size:14px }
+progress { display:block; width:100%; height:10px; accent-color:var(--accent); margin:4px 0 10px }
+.table-ewigeRangliste { min-width:480px }
+.table-ewigeRangliste th button { background:transparent; color:inherit; border:none; font-weight:600; padding:6px 0 }
+.table-ewigeRangliste th button::after { content:" ↕"; margin-left:4px }
+.table-ewigeRangliste th[aria-sort=ascending] button::after { content:" ↑" }
+.table-ewigeRangliste th[aria-sort=descending] button::after { content:" ↓" }
+.ranking-cell-number,.table-ewigeRangliste thead th:nth-child(n+3) { text-align:right }
+.ranking-player--registered { background:#132c43; box-shadow:inset 3px 0 var(--accent) }
+.ranking-player--registered .ranking-player-name { color:var(--link); font-weight:650 }
+.ranking-mobile-details { display:none }
+@media(max-width:1100px) {
+    .team-grid { grid-template-columns:minmax(0,1fr) }
+    .team { grid-template-columns:1fr }
+    .team .metrics { grid-area:auto; justify-content:flex-start; margin:6px 0 }
+    .month { grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)) }
+    .month > strong,.month .empty { display:none }
+    .month .match-day { grid-column:auto !important }
+}
+@media(max-width:540px) {
+    .metrics { gap:12px 20px }
+    .place { flex-basis:100%; padding:12px; grid-template-columns:46px 1fr; text-align:left; gap:4px 12px }
+    .place strong { grid-row:1/4; text-align:center; margin:auto }
+    .place-2 { order:0 }
+    .calendar-bar { gap:5px }
+    .calendar-bar select { max-width:calc(100% - 85px); padding:8px }
+}
+table tbody td.result,table thead tr th:last-child:is(.table-schedule th,.fixtures th,#home-games-past th) { text-align:center }
+.form-status.error { color:var(--error) }
+.form-status.success { color:var(--success) }
+.table-scroll { container-type:inline-size }
+@container (max-width: 555px) {
+    table.stackable:where(:not(.training):not(#teamcard table)) { min-width:0; display:block }
+    .stackable:where(:not(.training):not(#teamcard table)) thead {
+        position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+    }
+    .stackable:where(:not(.training):not(#teamcard table)) tbody { display:block }
+    .stackable:where(:not(.training):not(#teamcard table)) tr {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 12px;
+        padding:12px 0; border-bottom:var(--border)
+    }
+    .stackable:where(:not(.training):not(#teamcard table)) td {
+        padding:0; border:0; text-align:left; font-size:14px; white-space:normal; overflow-wrap:anywhere;
+    }
+    .stackable:where(:not(.training):not(#teamcard table)) td:not([colspan])::before {
+        display:block; content:attr(data-label); color:#aabed2; font-size:11px; font-weight:500;
+    }
+    table.stackable td.result:last-child { text-align:center }
+    .table-schedule td:last-child,.stackable td[colspan] { grid-column:1/-1 }
+}
+@container (max-width: 410px) {
+    #teamcard table,.training { min-width:0; font-size:12px }
+    #teamcard th,#teamcard td,.training th,.training td { font-size:12px; padding:9px 3px; white-space:normal }
+    #teamcard td:first-child { white-space:normal }
+}
+@container (max-width: 335px) {
+    #teamcard table,.training,.training tbody,#teamcard tbody { display:block }
+    #teamcard thead,.training thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    #teamcard tr,.training tr { display:flex; flex-wrap:wrap; gap:5px 14px; border-bottom:var(--border); padding:10px 0 }
+    #teamcard td,.training td { border:0; padding:0; font-size:13px; overflow-wrap:anywhere; text-align:left }
+    #teamcard td::before,.training td::before { content:attr(data-label); font-size:11px; color:#aabed2; display:block }
+    .training td:last-child { flex-basis:100%; max-width:none }
+}
+.result a { color:inherit; text-decoration:underline; text-decoration-thickness:1px }
+.result a:hover { text-decoration-thickness:2px }

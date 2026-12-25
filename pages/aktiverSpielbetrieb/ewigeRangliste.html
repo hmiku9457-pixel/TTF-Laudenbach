@@ -30,23 +30,27 @@
 </head>
 <body><a class="skip-link" href="#main-content">Direkt zum Inhalt</a>
 <div id="header-container">
-</div><main id="main-content" tabindex="-1"><h1 class="visually-hidden">Ewige Rangliste</h1><div class="box">
-<h2 class="u-text-center">Ewige Rangliste</h2>
+</div><main id="main-content" tabindex="-1"><div class="grid"><section class="box full-width"><h1>Ewige Rangliste</h1>
 <p class="u-text-center">Hier finden sich alle Aktiven, die jemals für die TTF Laudenbach ein Verbandsspiel bestritten haben.</p>
 <p class="u-text-center" id="rangliste-stand">Lade Datenstand …</p>
-<div class="ranking-toolbar">
+<p id="rangliste-status" class="ranking-status" role="status" aria-live="polite">Rangliste wird geladen …</p>
+<div id="rank-kpis" class="metrics"></div></section>
+<section class="box"><h2>Die Top 3</h2><div id="podium"></div></section>
+<section class="box"><h2>Saisonstatistik</h2><div id="season-bars"></div></section>
+<section class="box full-width"><h2>Alle Einsätze</h2><div class="ranking-toolbar toolbar">
 <label class="visually-hidden" for="searchInput">Spieler suchen</label>
 <input class="table-search" id="searchInput" placeholder="Name suchen..." type="search"/>
+<label><input id="registered" type="checkbox"> Nur aktuell Gemeldete</label>
 <button class="ranking-export" id="rangliste-export" type="button" disabled>CSV exportieren</button>
 </div>
-<p id="rangliste-status" class="ranking-status" role="status" aria-live="polite">Rangliste wird geladen …</p>
+
 <p id="rangliste-saisoninfo" class="ranking-legend" aria-live="polite">Saisoninformationen werden geladen …</p>
 <table class="table-ewigeRangliste"><caption class="visually-hidden">Ewige Rangliste der Erwachsenen-Mannschaftseinsätze</caption>
 <thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col" class="ranking-cell-total">Gesamt</th><th scope="col" class="ranking-cell-season">Saison</th><th scope="col" class="ranking-cell-gap" title="Differenz der Gesamteinsätze zum unmittelbar darüberstehenden Spieler">Abstand</th></tr></thead>
 <tbody id="rangliste-body"><tr><td colspan="5">Rangliste wird geladen …</td></tr></tbody>
 </table>
 <p class="ranking-explanation">Abstand = Differenz der Gesamteinsätze zum unmittelbar darüberstehenden Spieler. Bei Gleichstand und auf Platz 1 steht „–“. Ein „–“ bei Saison bedeutet: bisher kein erfasster Einsatz und aktuell nicht gemeldet.</p>
-</div><!-- externes JS --></main><div id="footer-container">
+</section></div><!-- externes JS --></main><div id="footer-container">
 </div>
 <script src="/assets/js/main.js" type="module"></script>
 </body>

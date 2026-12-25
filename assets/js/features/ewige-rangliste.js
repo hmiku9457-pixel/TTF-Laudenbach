@@ -1,3 +1,4 @@
+import { el, metrics } from "./sport.js";
 import { fetchJson } from "../core/http.js";
 
 const DATA_URL = "/assets/data/ewigeRangliste.json";
@@ -76,6 +77,58 @@ function showSeasonDetails(seasonData, gapLabel, available) {
     return { registered, seasonLabel, gapLabel };
 }
 
+function renderStats(data, season) {
+    metrics(document.getElementById("rank-kpis"), {
+        Spieler:data.spieler.length, "Einsätze gesamt":data.spieler.reduce((sum,p)=>sum+p.spiele,0).toLocaleString("de-DE"),
+        "Erfasste Saisonpartien":season?.erfassteBegegnungen, Saison:season?.saison
+    });
+    const podium = document.getElementById("podium");
+    for (const player of data.spieler.filter(p=>p.rang<=3)) {
+        const card = el("div",null,"place place-"+player.rang);
+        const info = season?.podium?.[player.name];
+        const since = info ? (info.mindestens ? "Mindestens seit Saison " : "Seit Saison ")+info.saison : "Beginn nicht belegt";
+        card.append(el("strong",player.rang),el("b",player.name),
+            el("span",player.spiele+" Einsätze"),el("small",since));
+        podium.append(card);
+    }
+    const bars = document.getElementById("season-bars");
+    const leaders = (season?.spieler || []).filter(p=>p.einsätze>0)
+        .sort((a,b)=>b.einsätze-a.einsätze || a.name.localeCompare(b.name,"de")).slice(0,5);
+    bars.append(el("p",leaders.length ? "Meiste Einsätze in der Saison "+season.saison :
+        (season ? "Noch keine Einsätze erfasst." : "Saisondaten derzeit nicht verfügbar.")));
+    for (const player of leaders) {
+        const label = el("div",player.name);
+        label.append(el("b",player.einsätze));
+        const bar = el("progress");
+        bar.setAttribute("aria-label",player.name+" · Einsätze");
+        bar.max = leaders[0].einsätze;
+        bar.value = player.einsätze;
+        bars.append(label,bar);
+    }
+}
+
+function sortable(tbody) {
+    const headers = [...tbody.closest("table").tHead.rows[0].cells];
+    headers.forEach((head,index) => {
+        const button = el("button",head.textContent);
+        head.replaceChildren(button);
+        button.onclick = () => {
+            const desc = head.getAttribute("aria-sort")==="ascending";
+            headers.forEach(h=>h.removeAttribute("aria-sort"));
+            head.setAttribute("aria-sort",desc?"descending":"ascending");
+            const value = row => index===1 ? row.querySelector(".ranking-player-name").textContent :
+                Number(row.cells[index].textContent.replaceAll(".",""));
+            const rows = [...tbody.rows].sort((a,b)=>{
+                const x=value(a), y=value(b);
+                if (Number.isNaN(x) || Number.isNaN(y)) return Number(Number.isNaN(x))-Number(Number.isNaN(y));
+                const delta = index===1 ? x.localeCompare(y,"de") : x-y;
+                return (desc ? -1 : 1)*delta;
+            });
+            tbody.replaceChildren(...rows);
+        };
+    });
+}
+
 export async function initEwigeRangliste() {
     const tbody = document.getElementById("rangliste-body");
     const status = document.getElementById("rangliste-status");
@@ -138,6 +191,11 @@ export async function initEwigeRangliste() {
             fragment.append(row);
         }
         tbody.append(fragment);
+        renderStats(data,seasonData);
+        sortable(tbody);
+        const filter = document.getElementById("registered");
+        filter.disabled = !available;
+        filter.onchange = () => search.dispatchEvent(new Event("input"));
         if (seasonInfo) {
             if (seasonData) {
                 seasonInfo.textContent = "Saison " + seasonData.saison + " · " +

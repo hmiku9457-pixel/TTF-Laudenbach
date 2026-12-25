@@ -1,35 +1,21 @@
-import {
-    formatErgebnis,
-    formatUhrzeit,
-    getSpielort,
-    highlightGameResult
-} from "../utils/game-formatters.js";
+import { fixture, resultCell, venueCell, sportData } from "../features/sport.js";
 
 const text = value => value == null ? "" : String(value);
 
+async function context(targetId) {
+    const data = await sportData();
+    return {team:data.teams.find(team => team.id === targetId.split("-")[1]), halls:data.halls};
+}
+
 function createGameConfig(targetId, url) {
     return {
-        targetId,
-        url,
+        targetId, url,
         responsiveType: "schedule",
-        decorateRow: (game, row) => highlightGameResult(
-            row.lastElementChild,
-            game?.heim,
-            game?.gast,
-            game?.ergebnis
-        ),
-        cells: row => {
-            const heim = text(row?.heim);
-            const gast = text(row?.gast);
-            const istHeimspiel = heim.includes("Laudenbach");
-            const gegner = istHeimspiel ? gast : heim;
-            return [
-                text(row?.datum),
-                formatUhrzeit(text(row?.uhrzeit)),
-                getSpielort(text(row?.spielort), istHeimspiel),
-                gegner,
-                formatErgebnis(heim, gast, text(row?.ergebnis))
-            ];
+        context: () => context(targetId),
+        cells: (game, {team,halls}) => {
+            const item = fixture(game,team,halls);
+            const meta = team.games.find(g => g.datum===game.datum && g.heim===game.heim && g.gast===game.gast);
+            return [game.datum,item.time,venueCell(item),item.opponent,resultCell({...item,game:meta||game})];
         },
         emptyMessage: "Für diese Mannschaft sind aktuell keine Spiele eingetragen.",
         errorMessage: "Der Spielplan konnte nicht geladen werden."
@@ -41,6 +27,10 @@ function createLeagueTableConfig(targetId, url) {
         targetId,
         url,
         responsiveType: "league",
+        context: () => context(targetId),
+        decorateRow: (item,row,{team}) => {
+            if (item.mannschaft.trim() === team.own) row.classList.add("own-team");
+        },
         cells: row => [
             text(row?.rang),
             text(row?.mannschaft),

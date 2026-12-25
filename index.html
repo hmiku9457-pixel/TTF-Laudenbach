@@ -76,18 +76,15 @@
 </div><main id="main-content" tabindex="-1">
 <h1 class="visually-hidden page-heading">Tischtennis-Freunde Laudenbach</h1>
 <div class="grid-home-wrapper">
-<!-- LAYOUT:start:news_training --><div class="grid-home-firstLine">
-<section class="home-news" aria-label="Neuigkeiten">
-<div class="news-slider"></div>
-<a class="button home-news__all" href="/pages/neuigkeiten.html">Alle Neuigkeiten</a>
-</section>
-<div class="box">
-<!-- CMS:training -->
-</div>
-</div><!-- LAYOUT:end:news_training -->
-<!--hr --> <!-- Erstmal rausgenommen -->
-<!-- LAYOUT:start:games_contact --><div class="grid-home-secondLine">
-<div class="box">
+<!-- LAYOUT:start:news_training -->
+<div class="home-row">
+  <div class="column home-left">
+    <section class="box home-news">
+      <div class="headline"><h2 class="paper">Aktuelle Neuigkeiten</h2><a href="/pages/neuigkeiten.html">Alle Neuigkeiten →</a></div>
+      <div class="news-slider"></div>
+    </section>
+    <section class="box gamecard">
+      <h2 class="calendar">Aktuelles Spielgeschehen</h2>
 <div class="next-games home-games">
 <h3 class="home-games-tabs" id="home-games-tabs">
 <button aria-controls="home-games-upcoming" aria-pressed="true" class="home-games-tab is-active" data-home-games-view="upcoming" type="button">Nächste Spiele</button>
@@ -128,8 +125,16 @@
 </table>
 </div>
 </div>
-</div>
-<div class="box">
+      <div class="more"><a href="/pages/spielplaene.html">Alle Spielpläne →</a><a href="/pages/aktiverSpielbetrieb.html">Zum Spielbetrieb →</a></div>
+    </section>
+  </div>
+  <div class="column home-right">
+    <section class="box"><!-- CMS:training --></section>
+    <section class="box"><!-- CMS:venues --></section>
+  </div>
+</div><!-- LAYOUT:end:news_training -->
+<!-- LAYOUT:start:games_contact --><div class="home-row">
+<div class="box" id="kontakt">
 <section class="contact-section full-width">
 <form action="https://formspree.io/f/xdavygne" class="contact-form" id="contactForm" method="POST">
 <h2>Kontakt</h2>
@@ -160,6 +165,11 @@
 </form>
 </section>
 </div>
+<section class="box" id="teamcard"><h2 class="people">Unsere Mannschaften</h2>
+<table><thead><tr><th>Mannschaft</th><th>Liga</th><th>Partien</th><th>Platz</th><th>Punkte</th></tr></thead>
+<tbody id="home-teams"></tbody></table>
+<a href="/pages/aktiverSpielbetrieb.html">Alle Mannschaften →</a>
+</section>
 </div><!-- LAYOUT:end:games_contact -->
 </div><!-- externes JS --></main><div id="footer-container">
 </div>

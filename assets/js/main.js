@@ -44,6 +44,9 @@ async function initializePage() {
     if (has(".news-slider")) {
         tasks.push(loadFeature("./features/news-slider.js", "initNewsSlider"));
     }
+    if (has("#sports-kpis,#fixtures,.team-grid")) {
+        tasks.push(loadFeature("./features/sport.js", "initSport"));
+    }
     if (has("#home-games-tabs")) {
         tasks.push(loadFeature("./features/home-games.js", "initHomeGames"));
     }

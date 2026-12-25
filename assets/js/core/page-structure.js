@@ -86,6 +86,31 @@ export function initHeaderAccessibility() {
     });
 
     initDropdownNavigation(navigation);
+    const toggle = document.querySelector(".nav-toggle");
+    if (!toggle) return;
+    navigation.id = toggle.getAttribute("aria-controls");
+    function expand(open) {
+        navigation.classList.toggle("expanded", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "× Schließen" : "☰ Navigation";
+    }
+    toggle.addEventListener("click", () => expand(!navigation.classList.contains("expanded")));
+    navigation.parentElement.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !event.defaultPrevented && navigation.classList.contains("expanded")) {
+            expand(false);
+            toggle.focus();
+        }
+    });
+    // Bei zusätzlichen CMS-Links oder vergrößerter Schrift früher umschalten.
+    const bar = navigation.parentElement;
+    const menu = navigation.querySelector(".menu");
+    function fitNavigation() {
+        bar.classList.remove("compact");
+        if (window.innerWidth <= 850 || menu.scrollWidth > bar.clientWidth) bar.classList.add("compact");
+    }
+    fitNavigation();
+    window.addEventListener("resize", fitNavigation);
+    document.fonts.ready.then(fitNavigation);
 }
 
 /**
@@ -162,7 +187,7 @@ export function initDropdownNavigation(navigation = document) {
         });
 
         dropdown.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
                 event.preventDefault();
                 closeDropdown(dropdown, { focus: true });
             }

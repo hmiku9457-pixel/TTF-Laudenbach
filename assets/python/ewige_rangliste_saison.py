@@ -41,6 +41,48 @@ def canonical(name):
     return ALIASES.get(key(clean), clean)
 
 
+def podium_history(root, season):
+    """Undo each match day until the current rank changes or the archive stops."""
+    path = root / "assets/data/ewigeRangliste.json"
+    if not path.exists():
+        return {}
+    players = load_json(path)["spieler"]
+    totals = {key(canonical(p["name"])): p["spiele"] for p in players}
+    podium = {p["name"]: p["rang"] for p in players if p["rang"] <= 3}
+    result = {}
+    year = int(season[:4])
+    while podium and year > 1900:
+        label = f"{year}/{(year+1)%100:02d}"
+        folder = root / "content/ewige-rangliste"
+        files = [folder / part / (label.replace("/", "-")+".json")
+                 for part in ("delta", "saison-archiv")]
+        events = {}
+        for file in files:
+            if file.exists():
+                for event in load_json(file)["begegnungen"]:
+                    events[event["id"]] = event
+        if not events:
+            break
+        days = {}
+        for event in events.values():
+            day = days.setdefault(event["datum"], Counter())
+            day.update({key(canonical(p if isinstance(p,str) else p["name"]))
+                        for p in event["spieler"]})
+        for day in sorted(days, reverse=True):
+            for player, count in days[day].items():
+                if totals.get(player, 0) < count:
+                    return result
+                totals[player] -= count
+            for name, rank in list(podium.items()):
+                score = totals[key(canonical(name))]
+                changed = 1 + sum(n > score for n in totals.values()) != rank
+                result[name] = {"saison": label, "mindestens": not changed}
+                if changed:
+                    del podium[name]
+        year -= 1
+    return result
+
+
 def generate(root=ROOT, season=SAISON):
     slug, display_season, start, end = get_season(season)
     roster = load_json(root / "assets/data/spielerHerren.json")
@@ -127,6 +169,7 @@ def generate(root=ROOT, season=SAISON):
         "fehlendeGespielteBegegnungen": len(played - covered_fixtures),
         "vollstaendigBis": delta.get("vollstaendigBis"),
         "unvollstaendig": bool(delta.get("fehler", [])) or delta.get("zuletztGeprueft") is None,
+        "podium": podium_history(root, display_season),
         "spieler": records
     }
 

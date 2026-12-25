@@ -10,33 +10,61 @@
       "target": "training",
       "children": [
         {
-          "target": "herren1"
+          "target": "training"
         },
         {
-          "target": "herren2"
+          "target": "external",
+          "url": "https://www.ttf-laudenbach.de/pages/training.html",
+          "label": "Training & Spiellokale"
         },
         {
-          "target": "herren3"
+          "target": "external",
+          "url": "https://www.ttf-laudenbach.de/pages/spielplaene.html",
+          "label": "Spielpläne"
         },
         {
-          "target": "herren4"
+          "target": "herren1",
+          "label": "1. Herren"
         },
         {
-          "target": "herren5"
+          "target": "herren2",
+          "label": "2. Herren"
         },
         {
-          "target": "jugend1"
+          "target": "herren3",
+          "label": "3. Herren"
         },
         {
-          "target": "jugend2"
+          "target": "herren4",
+          "label": "4. Herren"
+        },
+        {
+          "target": "herren5",
+          "label": "5. Herren"
+        },
+        {
+          "target": "jugend1",
+          "label": "1. Jugend"
+        },
+        {
+          "target": "jugend2",
+          "label": "2. Jugend"
         },
         {
           "target": "ranking"
         }
-      ]
+      ],
+      "label": "Spielbetrieb"
     },
     {
       "target": "membership"
+    },
+    {
+      "target": "news"
+    },
+    {
+      "target": "gallery",
+      "label": "Galerie"
     },
     {
       "target": "documents",
@@ -60,6 +88,9 @@
     },
     {
       "target": "links"
+    },
+    {
+      "target": "contact"
     }
   ],
   "footer": [

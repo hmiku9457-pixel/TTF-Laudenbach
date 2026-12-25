@@ -1,22 +1,9 @@
-/*
- * Zentraler Einstiegspunkt für die Website-Gestaltung.
- * Die Website lädt diese Datei direkt; die Imports bilden die CSS-Module ab.
- */
-@import url("./base/reset.css");
+/* Hallenlicht 2027 · gemeinsamer Einstieg für die öffentliche Seite und die CMS-Simulation */
 @import url("./base/theme.css");
-@import url("./layout/header-navigation.css");
-@import url("./layout/grid-boxes.css");
-@import url("./components/page-content.css");
-@import url("./components/animations.css");
-@import url("./components/news-slider.css");
 @import url("./components/news-content.css");
-@import url("./components/teams.css");
-@import url("./components/tables.css");
-@import url("./components/ui-buttons.css");
 @import url("./components/maps-consent.css");
-@import url("./layout/footer.css");
-@import url("./components/contact-form.css");
 @import url("./components/gallery.css");
-@import url("./components/robustness.css");
-@import url("./components/accessibility.css");
-@import url("./components/ewige-rangliste.css");
+@import url("./base/hallenlicht.css");
+@import url("./layout/navigation.css");
+@import url("./layout/startseite.css");
+@import url("./components/spielbetrieb.css");

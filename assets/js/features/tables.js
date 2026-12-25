@@ -25,7 +25,9 @@ export function initTableSearch() {
             .forEach(row => {
                 const nameCell = row.querySelector(".ranking-player-name") || row.children[1];
                 if (nameCell) {
-                    row.style.display = nameCell.textContent.toLowerCase().includes(search)
+                    const selected = !document.querySelector("#registered")?.checked ||
+                        row.classList.contains("ranking-player--registered");
+                    row.style.display = selected && nameCell.textContent.toLowerCase().includes(search)
                         ? ""
                         : "none";
                 }
@@ -42,7 +44,7 @@ export async function loadTable(config) {
     const table = tbody.closest("table");
 
     try {
-        const data = await fetchJson(config.url);
+        const [data, context] = await Promise.all([fetchJson(config.url),config.context()]);
         if (!Array.isArray(data)) {
             throw new Error(`${config.url} enthält keine Liste.`);
         }
@@ -59,14 +61,15 @@ export async function loadTable(config) {
 
         data.forEach(item => {
             const row = document.createElement("tr");
-            const cells = config.cells(item);
+            const cells = config.cells(item,context);
             cells.forEach(value => {
+                if (value instanceof HTMLTableCellElement) return row.append(value);
                 const cell = document.createElement("td");
                 cell.textContent = value ?? "–";
                 row.appendChild(cell);
             });
 
-            config.decorateRow?.(item, row);
+            config.decorateRow?.(item, row, context);
             tbody.appendChild(row);
         });
     } catch (error) {

@@ -86,25 +86,30 @@ def button(name, href):
 def render_training(data):
     halls = {k: data["hall" + k] for k in ("1", "2")}
     rows = []
-    prior_day = prior_hall = None
     for item in seq(data.get("times")):
         day, group, time, hall = (item[k] for k in ("day", "group", "time", "hall"))
         if day not in DAYS or group not in ("Jugend", "Erwachsene", "Alle") or hall not in halls:
             raise ValueError("Training: ungültige Auswahl")
         if not isinstance(time, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", time):
             raise ValueError("Training: Uhrzeit muss HH:MM sein")
-        rows.append([text(day) if day != prior_day else "", text(group), f"Ab {time} Uhr", text(halls[hall]["name"]) if day != prior_day or hall != prior_hall else ""])
-        prior_day, prior_hall = day, hall
-    out = "<h2>Tischtennis Training</h2><br/>" + rich(data["intro"], "training")
-    out += '<br/><h3 class="underline">Trainingszeiten:</h3>' + table("Trainingszeiten:", rows, ("Tag", "Für", "Uhrzeit", "Ort"))
+        rows.append([text(day), text(group), time, text(halls[hall]["name"])])
+    out = '<h2 class="clock">Trainingszeiten</h2>' + table("Trainingszeiten", rows, ("Tag", "Gruppe", "Beginn", "Trainingsort"), "training")
     if data.get("notice"):
-        out += f'<p class="u-text-center"><span class="underline">{text(data["notice"])}</span></p>'
-    return out
+        out += f'<p class="notice">{text(data["notice"])}</p>'
+    out += '<div class="membership"><h3>Probetraining &amp; Mitgliedschaft</h3>' + rich(data["intro"], "training")
+    return out + '<a href="/pages/vereinsmitgliedschaft.html">Informationen zur Mitgliedschaft →</a></div>'
+
+
+def venue(hall, heading="h3"):
+    address = quote(hall["street"] + ", " + hall["city"], safe="")
+    detail = " · ".join(text(hall[k]) for k in ("changing", "showers") if hall.get(k))
+    return (f'<{heading}>{text(hall["name"])}</{heading}>'
+            f'<p>{text(hall["street"])} · {text(hall["city"])}</p><p>{detail}</p>'
+            f'<a href="https://www.google.com/maps/dir/?api=1&amp;destination={address}" target="_blank" rel="noopener noreferrer">Route planen ↗</a>')
 
 
 def render_hall(hall, nr):
-    out = f"<h2>Spiellokal {nr}</h2>" + "".join(f"<p>{text(hall[k])}</p>" for k in ("name", "street", "city"))
-    out += "".join(f"<p>{text(hall[k])}</p>" for k in ("changing", "showers") if hall.get(k))
+    out = venue(hall, "h2")
     if hall.get("map_url"):
         url = hall["map_url"]
         p = urlsplit(url)
@@ -147,7 +152,9 @@ def build(output):
     items = seq(sponsors.get("items"))
     values = {"training": render_training(training), "hall1": render_hall(training["hall1"], 1), "hall2": render_hall(training["hall2"], 2),
               "sponsors": "".join(button(r["name"], web(r["url"])) for r in items)}
-    targets = ["index.html", "pages/aktiverSpielbetrieb.html", "pages/sponsoren.html"]
+    values["venues"] = '<h2 class="pin">Unsere Spiellokale</h2>' + "".join(
+        f'<section class="hall" id="ort-{n}">{venue(training[f"hall{n}"])}</section>' for n in (1, 2))
+    targets = ["index.html", "pages/training.html", "pages/aktiverSpielbetrieb.html", "pages/sponsoren.html"]
     seen = set()
     for target in targets:
         seen |= render_page(output, target, values)
@@ -155,6 +162,8 @@ def build(output):
         raise ValueError(f"Nicht verwendete CMS-Bausteine: {set(values)-seen}")
     link_file = output / "assets/data/links.json"
     data = json.loads(link_file.read_text(encoding="utf-8"))
+    from sport_overview import build_sport
+    build_sport(output, data, training)
     data["links"] = link_groups(links, sponsors)
     link_file.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print("CMS: Training, Sponsoren und Links erzeugt")

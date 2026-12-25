@@ -66,6 +66,8 @@ def resolve(row, custom, documents):
         default, href, external = entry["nav_label"], entry["url"], False
     elif target == "external":
         default, href, external = row.get("url"), web(row.get("url")), True
+        if href.startswith(BASE + "/pages/"):
+            href, external = href[len(BASE):], False
     else:
         raise ValueError(f"Unbekanntes Navigationsziel: {target!r}")
     label = text(row.get("label") or default)
@@ -130,6 +132,10 @@ def sync_sitemap(path, pages):
         loc = url.find(tag("loc"))
         if loc is not None and (loc.text or "").startswith(BASE + PREFIX):
             root.remove(url)
+    for slug in ("training", "spielplaene"):
+        location = BASE + "/pages/" + slug + ".html"
+        if not any(loc.text == location for loc in root.iter(tag("loc"))):
+            ET.SubElement(ET.SubElement(root, tag("url")), tag("loc")).text = location
     for entry in pages.values():
         url = ET.SubElement(root, tag("url"))
         ET.SubElement(url, tag("loc")).text = BASE + entry["url"]
@@ -151,6 +157,11 @@ def build(output):
     path.write_text(page, encoding="utf-8")
     (output / "components/footer.html").write_text(render_footer(data, custom, documents, sponsors), encoding="utf-8")
     sync_sitemap(output / "sitemap.xml", custom)
+    # Nur die generierten öffentlichen Seiten erhalten das Vereinswappen im Browser-Tab.
+    for path in output.rglob("*.html"):
+        html = path.read_text(encoding="utf-8")
+        if "</head>" in html and 'rel="icon"' not in html:
+            path.write_text(html.replace("</head>", '<link rel="icon" href="/assets/images/TTF-Laudenbach_Logo.png" type="image/png">\n</head>'), encoding="utf-8")
     print(f"CMS: {len(custom)} eigene Unterseiten, Navigation, Footer und Sitemap erzeugt")
 
 

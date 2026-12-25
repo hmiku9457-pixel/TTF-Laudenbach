@@ -32,11 +32,11 @@
   "training": {
     "sections": [
       {
-        "type": "fixed_venues_training",
+        "type": "fixed_teams",
         "enabled": true
       },
       {
-        "type": "fixed_teams",
+        "type": "fixed_venues_training",
         "enabled": true
       }
     ],

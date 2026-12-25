@@ -85,7 +85,8 @@ def build(output):
         if r.get("note"):
             category = f'<p>{category}</p><p>{text(r["note"])}</p>'
         fee_rows.append([category, amount + "€"])
-    values["fees"] = table("Mitgliedsbeiträge pro Jahr", fee_rows, ("Mitgliedschaft", "Jahresbeitrag"))
+    values["fees"] = '<div class="fees">' + "".join(
+        f'<div><div>{category}</div><strong>{amount}</strong></div>' for category, amount in fee_rows) + '</div>'
     stat, join = pdf(documents["statutes"]), pdf(documents["join"])
     seen = set()
     for target in ("pages/unserVerein.html", "pages/vereinsmitgliedschaft.html", "pages/dokumente.html", "pages/dokumente/newsletter.html", "components/header.html"):
