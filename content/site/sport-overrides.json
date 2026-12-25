@@ -541,13 +541,6 @@
       "value": "7:9"
     },
     {
-      "ident": "assets/data/spieleHerren4.json|[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]|ergebnis",
-      "path": "assets/data/spieleHerren4.json",
-      "key": "[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]",
-      "field": "ergebnis",
-      "value": "9:4"
-    },
-    {
       "ident": "assets/data/spieleJugend1.json|[\"Sa., 05.12.2026\",\"SV Onolzheim II\",\"TTF Laudenbach\"]|ergebnis",
       "path": "assets/data/spieleJugend1.json",
       "key": "[\"Sa., 05.12.2026\",\"SV Onolzheim II\",\"TTF Laudenbach\"]",
@@ -686,6 +679,251 @@
       "key": "VFB Bad Mergentheim IV",
       "field": "niederlagen",
       "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|VFB Jagstheim|siege",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "VFB Jagstheim",
+      "field": "siege",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|VFB Jagstheim|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "VFB Jagstheim",
+      "field": "spiele",
+      "value": "44:16"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim II|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim II",
+      "field": "spiele",
+      "value": "36:24"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim II|niederlagen",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim II",
+      "field": "niederlagen",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim II|unentschieden",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim II",
+      "field": "unentschieden",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSG Kirchberg|siege",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSG Kirchberg",
+      "field": "siege",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSG Kirchberg|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSG Kirchberg",
+      "field": "spiele",
+      "value": "37:23"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSG Kirchberg|unentschieden",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSG Kirchberg",
+      "field": "unentschieden",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSV Gerabronn II|siege",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSV Gerabronn II",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSV Gerabronn II|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSV Gerabronn II",
+      "field": "spiele",
+      "value": "25:35"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TSV Gerabronn II|niederlagen",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TSV Gerabronn II",
+      "field": "niederlagen",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TTF Laudenbach|siege",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TTF Laudenbach",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TTF Laudenbach|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TTF Laudenbach",
+      "field": "spiele",
+      "value": "30:30"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TTF Laudenbach|niederlagen",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TTF Laudenbach",
+      "field": "niederlagen",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|TTF Laudenbach|unentschieden",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "TTF Laudenbach",
+      "field": "unentschieden",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim III|siege",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim III",
+      "field": "siege",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim III|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim III",
+      "field": "spiele",
+      "value": "21:39"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|SV Onolzheim III|niederlagen",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "SV Onolzheim III",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|FC Langenburg II|spiele",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "FC Langenburg II",
+      "field": "spiele",
+      "value": "17:43"
+    },
+    {
+      "ident": "assets/data/tabelleJugend1.json|FC Langenburg II|niederlagen",
+      "path": "assets/data/tabelleJugend1.json",
+      "key": "FC Langenburg II",
+      "field": "niederlagen",
+      "value": "6"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TSV Gerabronn IV|siege",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TSV Gerabronn IV",
+      "field": "siege",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TSV Gerabronn IV|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TSV Gerabronn IV",
+      "field": "spiele",
+      "value": "41:9"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TTF Laudenbach II|siege",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TTF Laudenbach II",
+      "field": "siege",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TTF Laudenbach II|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TTF Laudenbach II",
+      "field": "spiele",
+      "value": "32:18"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TSV Dörzbach II|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TSV Dörzbach II",
+      "field": "spiele",
+      "value": "25:25"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TSV Dörzbach II|niederlagen",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TSV Dörzbach II",
+      "field": "niederlagen",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SC Buchenbach II|siege",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SC Buchenbach II",
+      "field": "siege",
+      "value": "3"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SC Buchenbach II|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SC Buchenbach II",
+      "field": "spiele",
+      "value": "31:19"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SC Buchenbach II|niederlagen",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SC Buchenbach II",
+      "field": "niederlagen",
+      "value": "2"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SV Elpersheim II|siege",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SV Elpersheim II",
+      "field": "siege",
+      "value": "1"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SV Elpersheim II|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SV Elpersheim II",
+      "field": "spiele",
+      "value": "18:32"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|SV Elpersheim II|niederlagen",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "SV Elpersheim II",
+      "field": "niederlagen",
+      "value": "4"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TV Niederstetten II|spiele",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TV Niederstetten II",
+      "field": "spiele",
+      "value": "3:47"
+    },
+    {
+      "ident": "assets/data/tabelleJugend2.json|TV Niederstetten II|niederlagen",
+      "path": "assets/data/tabelleJugend2.json",
+      "key": "TV Niederstetten II",
+      "field": "niederlagen",
+      "value": "5"
+    },
+    {
+      "ident": "assets/data/spieleHerren4.json|[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]|ergebnis",
+      "path": "assets/data/spieleHerren4.json",
+      "key": "[\"Fr., 11.12.2026\",\"SV Bieberehren\",\"TTF Laudenbach IV\"]",
+      "field": "ergebnis",
+      "value": "9:5"
     }
   ]
 }

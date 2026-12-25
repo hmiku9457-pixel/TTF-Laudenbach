@@ -2,67 +2,67 @@
   {
     "rang": "1",
     "mannschaft": "TSV Gerabronn IV",
-    "partien": "3",
-    "siege": "3",
+    "partien": "5",
+    "siege": "5",
     "unentschieden": "0",
     "niederlagen": "0",
-    "spiele": "21:9",
-    "spieleDifferenz": "+12",
-    "punkte": "6:0"
+    "spiele": "41:9",
+    "spieleDifferenz": "+32",
+    "punkte": "10:0"
   },
   {
     "rang": "2",
     "mannschaft": "TTF Laudenbach II",
-    "partien": "4",
-    "siege": "3",
+    "partien": "5",
+    "siege": "4",
     "unentschieden": "0",
     "niederlagen": "1",
-    "spiele": "26:14",
-    "spieleDifferenz": "+12",
-    "punkte": "6:2"
+    "spiele": "32:18",
+    "spieleDifferenz": "+14",
+    "punkte": "8:2"
   },
   {
     "rang": "3",
-    "mannschaft": "TSV Dörzbach II",
-    "partien": "3",
-    "siege": "2",
+    "mannschaft": "SC Buchenbach II",
+    "partien": "5",
+    "siege": "3",
     "unentschieden": "0",
-    "niederlagen": "1",
-    "spiele": "18:12",
-    "spieleDifferenz": "+6",
-    "punkte": "4:2"
+    "niederlagen": "2",
+    "spiele": "31:19",
+    "spieleDifferenz": "+12",
+    "punkte": "6:4"
   },
   {
     "rang": "4",
-    "mannschaft": "SC Buchenbach II",
-    "partien": "2",
-    "siege": "1",
+    "mannschaft": "TSV Dörzbach II",
+    "partien": "5",
+    "siege": "2",
     "unentschieden": "0",
-    "niederlagen": "1",
-    "spiele": "14:6",
-    "spieleDifferenz": "+8",
-    "punkte": "2:2"
+    "niederlagen": "3",
+    "spiele": "25:25",
+    "spieleDifferenz": "0",
+    "punkte": "4:6"
   },
   {
     "rang": "5",
     "mannschaft": "SV Elpersheim II",
-    "partien": "3",
-    "siege": "0",
+    "partien": "5",
+    "siege": "1",
     "unentschieden": "0",
-    "niederlagen": "3",
-    "spiele": "10:20",
-    "spieleDifferenz": "-10",
-    "punkte": "0:6"
+    "niederlagen": "4",
+    "spiele": "18:32",
+    "spieleDifferenz": "-14",
+    "punkte": "2:8"
   },
   {
     "rang": "6",
     "mannschaft": "TV Niederstetten II",
-    "partien": "3",
+    "partien": "5",
     "siege": "0",
     "unentschieden": "0",
-    "niederlagen": "3",
-    "spiele": "1:29",
-    "spieleDifferenz": "-28",
-    "punkte": "0:6"
+    "niederlagen": "5",
+    "spiele": "3:47",
+    "spieleDifferenz": "-44",
+    "punkte": "0:10"
   }
 ]
