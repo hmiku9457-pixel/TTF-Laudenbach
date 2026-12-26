@@ -80,7 +80,7 @@ table tbody td.result:last-child, :is(.table-schedule,.fixtures,#home-games-past
     .stackable:where(:not(.training):not(#teamcard table)) td:not([colspan])::before {
         display:block; content:attr(data-label); color:#aabed2; font-size:11px; font-weight:500;
     }
-    table.stackable td.result:last-child { text-align:center }
+    table.stackable:where(:not(.training):not(#teamcard table)) td:last-child:not(:only-child) { text-align:left; padding-inline:0 }
     .table-schedule td:last-child,.stackable td[colspan] { grid-column:1/-1 }
 }
 /* Keep one header row on the homepage, even in the narrower right column. */
@@ -108,13 +108,37 @@ table tbody td.result:last-child, :is(.table-schedule,.fixtures,#home-games-past
 .quick-teams,#team-options { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 .quick-teams button { font-size:14px; padding:7px 13px }
 #team-count { margin-left:auto; color:var(--copy); font-size:13px }
-#team-options { gap:8px 20px; margin:12px 0 16px; padding-bottom:12px; border-bottom:var(--border) }
-#team-options label { display:flex; align-items:center; cursor:pointer; padding:8px 0; gap:5px }
-#team-options label:has(:checked) { color:var(--link) }
-#team-options input { margin:0; cursor:pointer }
+#team-options { margin:12px 0 16px; padding-bottom:12px; border-bottom:var(--border) }
+.ranking-filter {
+    display:flex; max-width:100%; padding:3px; border-radius:11px;
+    background:var(--bg-main); border:var(--border)
+}
+:is(#team-options,.ranking-filter) label {
+    position:relative; display:flex; align-items:center; justify-content:center; gap:7px;
+    padding:8px 12px; text-align:center; font-weight:500; cursor:pointer;
+    border-radius:8px; border:var(--border); background:var(--panel)
+}
+.ranking-toolbar .ranking-filter label { flex:1 1 auto; background:transparent; border-color:transparent }
+:is(#team-options,.ranking-filter) input {
+    position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit
+}
+#team-options label::before { content:"+"; font-size:17px; width:1em; line-height:1 }
+#team-options label:has(:checked)::before { content:"✓" }
+:is(#team-options,.ranking-filter) label:has(:checked) {
+    border-color:var(--accent); color:var(--link); background:#203c54
+}
+:is(#team-options,.ranking-filter) label:hover { border-color:var(--accent) }
+:is(#team-options,.ranking-filter) label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px }
+.ranking-filter label:has(:disabled) { opacity:.55; cursor:default }
+@media(max-width:540px) {
+    .ranking-filter { width:100% }
+    .ranking-filter label { padding:8px 5px; font-size:13px }
+}
 .empty-selection { text-align:center; padding:24px 0 }
 .month article .result { text-align:center }
 @media(max-width:540px) {
+    #team-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:6px }
+    #team-options label { padding:9px 4px; font-size:13px; gap:4px }
     .quick-teams { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
     .quick-teams button { padding:9px 2px; font-size:13px }
     #team-count { grid-column:1/-1; margin:8px 0 0 }

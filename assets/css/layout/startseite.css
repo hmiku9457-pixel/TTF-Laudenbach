@@ -76,3 +76,29 @@ h2:is(.calendar,.people,.paper,.clock,.pin)::before,.contact-form h2::before {
     .training td,.training th { padding:9px 3px }
     .news-slide h3 { font-size:21px }
 }
+
+.game-pager {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:8px; padding-block:10px; border-bottom:var(--border); color:var(--copy); font-size:13px
+}
+.game-pager button { color:var(--link); padding:7px 12px; font-size:14px }
+.game-pager button::before { content:""; width:7px; height:7px; margin:-3px 10px 0 0;
+    border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg) }
+.game-pager button.collapse::before { transform:rotate(225deg); margin-top:3px }
+@media(min-width:851px) {
+    /* Only the fixtures scroll. The neighbouring column sets the card height. */
+    .home-games,.home-games > div { display:flex; flex-direction:column; flex:1 1 0; min-height:0 }
+    .home-games { min-height:200px }
+    .home-games .table-scroll { overflow:auto; scroll-padding-top:42px }
+    @container (max-width:555px) {
+        .home-games table.stackable tbody tr { padding-block:var(--game-padding,12px) }
+    }
+    @container (width > 555px) {
+        .home-games td { padding-block:var(--game-padding,10px) }
+    }
+    .home-games th { position:sticky; top:0; z-index:1; background:var(--bg-secondary); box-shadow:inset 0 -1px var(--line) }
+}
+@media(max-width:540px) {
+    .game-pager { justify-content:center }
+    .game-pager button { width:100% }
+}

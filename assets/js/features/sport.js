@@ -38,7 +38,7 @@ export function fixture(game, team, halls) {
     const code = String(game.spielort ?? "").trim();
     const named = /[a-zäöü]/i.test(code) ? code : "";
     const venue = game.heim.startsWith("TTF Laudenbach") ? halls[code] || named || "Spielort offen" :
-        "Auswärts · " + (named || game.heim);
+        "Auswärts";
     const date = game.datum.replace(/.*?(\d{1,2})\.(\d{1,2})\.(\d{4}).*/, (_,d,m,y) =>
         [y,m.padStart(2,"0"),d.padStart(2,"0")].join("-"));
     const time = formatUhrzeit(game.uhrzeit);

@@ -195,7 +195,7 @@ export async function initEwigeRangliste() {
         sortable(tbody);
         const filter = document.getElementById("registered");
         filter.disabled = !available;
-        filter.onchange = () => search.dispatchEvent(new Event("input"));
+        filter.closest(".ranking-filter").onchange = () => search.dispatchEvent(new Event("input"));
         if (seasonInfo) {
             if (seasonData) {
                 seasonInfo.textContent = "Saison " + seasonData.saison + " · " +

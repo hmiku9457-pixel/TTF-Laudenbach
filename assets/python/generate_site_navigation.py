@@ -161,7 +161,7 @@ def build(output):
     for path in output.rglob("*.html"):
         html = path.read_text(encoding="utf-8")
         if "</head>" in html and 'rel="icon"' not in html:
-            path.write_text(html.replace("</head>", '<link rel="icon" href="/assets/images/TTF-Laudenbach_Logo.png" type="image/png">\n</head>'), encoding="utf-8")
+            path.write_text(html.replace("</head>", '<link rel="icon" href="/assets/images/ttf-wappen-64.png" type="image/png" sizes="64x64">\n</head>'), encoding="utf-8")
     print(f"CMS: {len(custom)} eigene Unterseiten, Navigation, Footer und Sitemap erzeugt")
 
 

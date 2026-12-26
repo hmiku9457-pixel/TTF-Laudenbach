@@ -37,7 +37,9 @@ def inspect_site(root, browser, origin):
         page.goto(origin+"/"+quote(rel), wait_until="networkidle")
         page.wait_for_selector("#header-container .menu", state="attached")
         assert page.locator("main h1").count()==1, rel
-        assert page.locator("link[rel=icon]").count(), rel
+        assert page.locator("link[rel=icon]").get_attribute("href")=="/assets/images/ttf-wappen-64.png", rel
+        assert page.locator("#header-container .logo").evaluate(
+            "img=>img.src.endsWith('/TTF-Laudenbach-Wappen.svg') && img.naturalWidth>0"), rel
         for href in page.locator("a[href],img[src]").evaluate_all("els=>els.map(e=>e.href||e.src)"):
             url = urlsplit(urljoin(page.url,href))
             if url.hostname in ("127.0.0.1","www.ttf-laudenbach.de") and not (root/unquote(url.path).lstrip("/")).exists():
@@ -61,6 +63,8 @@ def inspect_site(root, browser, origin):
             if path.name=="spielplaene.html":
                 assert page.locator("#fixtures .tabs button").evaluate_all("""bs=>bs.every(b=>
                     b.clientWidth>=b.scrollWidth && b.offsetHeight===bs[0].offsetHeight)"""),width
+            assert page.locator("table.stackable td.result:visible").evaluate_all("""cells=>cells.every(c=>
+                getComputedStyle(c).textAlign===(getComputedStyle(c.parentElement).display==='grid'?'left':'center'))"""),(rel,width)
             overflow = page.evaluate("""() => [...document.querySelectorAll('body,main,.box,h1:not(.visually-hidden),h2,.contact-form,.menu,.footer')]
                 .filter(n=>n.clientWidth && n.scrollWidth > n.clientWidth+2)
                 .map(n=>[n.className||n.tagName,n.scrollWidth-n.clientWidth])""")
@@ -73,10 +77,17 @@ def inspect_site(root, browser, origin):
                 assert page.locator(".home-games td:nth-child(5)").evaluate_all("""cells=>cells.every(c=>
                     !c.textContent.includes('Auswärts')||c.textContent==='Auswärts')"""),width
                 assert page.locator("#home-games-upcoming th:last-child").evaluate("n=>getComputedStyle(n).textAlign")=="left"
-                assert page.locator("#home-games-past th:last-child,#home-games-past .result").evaluate_all(
-                    "cells=>cells.every(n=>getComputedStyle(n).textAlign==='center')"),width
+                assert page.locator("#home-games-past th:last-child").evaluate(
+                    "n=>getComputedStyle(n).textAlign==='center'"),width
                 for tab in ("past","upcoming"):
                     page.locator(f'[data-home-games-view="{tab}"]').click()
+                    assert page.locator(".home-games .result:visible").evaluate_all("""cells=>cells.every(c=>{
+                        const compact=getComputedStyle(c.parentElement).display==='grid';
+                        if(!compact)return getComputedStyle(c).textAlign==='center';
+                        const left=el=>el.getBoundingClientRect().left+parseFloat(getComputedStyle(el).paddingLeft);
+                        return getComputedStyle(c).textAlign==='left' &&
+                            [1,3].every(i=>left(c)===left(c.parentElement.cells[i]));
+                    })"""),width
                     issue = page.evaluate("""() => {
                       const rect = s=>document.querySelector(s).getBoundingClientRect();
                       const gap = (a,b,edge)=>Math.abs(rect(a)[edge]-rect(b)[edge]);
@@ -100,6 +111,45 @@ def inspect_site(root, browser, origin):
             checked+=1
         print(rel, "OK" if not any(err[0]==rel for err in errors) else "PRÜFEN",flush=True)
         if path.name=="index.html":
+            for width in (1440,390):
+                resize(width)
+                pager=page.locator(".game-pager button")
+                card=page.locator(".gamecard")
+                for tab in ("past","upcoming"):
+                    page.locator(f'[data-home-games-view="{tab}"]').click()
+                    region=page.locator(f"#home-games-{tab} .table-scroll")
+                    rows=region.locator("tbody tr:visible")
+                    initial=rows.count()
+                    total=region.locator("tbody tr").count()
+                    if total<=initial:
+                        assert not pager.is_visible()
+                        continue
+                    height=card.bounding_box()["height"]
+                    pager.click()
+                    shown=min(initial+5,total)
+                    assert rows.count()==shown
+                    assert page.locator(".game-pager [role=status]").inner_text()==f"{shown} von {total} Spielen angezeigt"
+                    if width>850:
+                        assert height==card.bounding_box()["height"]
+                        assert region.evaluate("""el=>{
+                            const head=el.querySelector('th'), y=head.getBoundingClientRect().top;
+                            el.scrollTop=el.scrollHeight;
+                            return el.scrollTop>0 && Math.abs(head.getBoundingClientRect().top-y)<1;
+                        }""")
+                    else:
+                        assert height<card.bounding_box()["height"]
+                        assert region.evaluate("el=>el.scrollHeight===el.clientHeight")
+                    page.locator("[data-home-games-view][aria-pressed=false]").click()
+                    page.locator(f'[data-home-games-view="{tab}"]').click()
+                    assert rows.count()==shown
+                    while shown<total:
+                        pager.click()
+                        shown=min(total,shown+5)
+                        assert rows.count()==shown
+                    assert pager.inner_text()=="Weniger Spiele anzeigen"
+                    pager.click()
+                    assert rows.count()==initial and region.evaluate("el=>el.scrollTop===0")
+                assert card.locator(".more a:visible").count()==2
             page.locator(".nav-toggle").click()
             page.locator(".dropdown-link").first.click()
             assert page.locator(".is-open .submenu").first.is_visible()
@@ -141,7 +191,8 @@ def inspect_site(root, browser, origin):
             assert page.locator(".place").count()>=3
             page.locator("#registered").check()
             assert page.locator("#rangliste-body tr:visible:not(.ranking-player--registered)").count()==0
-            page.locator("#registered").uncheck()
+            page.locator(".ranking-filter [value=all]").check()
+            assert page.locator("#rangliste-body tr:visible:not(.ranking-player--registered)").count()>0
             first = page.locator(".ranking-player-name").first.text_content()
             page.fill("#searchInput",first)
             page.locator(".table-ewigeRangliste th button").nth(1).click()
@@ -152,7 +203,8 @@ def inspect_site(root, browser, origin):
             assert page.locator(".own-team").count()==1,rel
             assert page.locator(".own-team td").count()==9
             assert page.locator(".table-schedule tbody tr").count()
-            assert page.locator(".result").first.evaluate("n=>getComputedStyle(n).textAlign")=="center"
+        assert page.locator(".table-schedule td,.fixtures td").evaluate_all("""cells=>cells.every(c=>
+            !c.textContent.startsWith('Auswärts')||c.textContent==='Auswärts')"""),rel
         if path.name=="training.html":
             assert not page.locator("iframe").count()
         if path.name=="historischeFotos.html":

@@ -40,7 +40,10 @@
 <section class="box full-width"><h2>Alle Einsätze</h2><div class="ranking-toolbar toolbar">
 <label class="visually-hidden" for="searchInput">Spieler suchen</label>
 <input class="table-search" id="searchInput" placeholder="Name suchen..." type="search"/>
-<label><input id="registered" type="checkbox"> Nur aktuell Gemeldete</label>
+<div class="ranking-filter" role="radiogroup" aria-label="Spielerauswahl">
+  <label><input type="radio" name="players" value="all" checked>Alle Spieler</label>
+  <label><input type="radio" name="players" value="registered" id="registered" disabled>Aktuell Gemeldete</label>
+</div>
 <button class="ranking-export" id="rangliste-export" type="button" disabled>CSV exportieren</button>
 </div>
 
