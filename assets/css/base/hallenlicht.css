@@ -47,7 +47,7 @@ main > *, .grid > * { min-width: 0 }
     background: var(--bg-secondary); border: 1px solid #26384d; border-radius: 13px;
     padding: var(--pad); min-width: 0; overflow-wrap: anywhere;
 }
-.box:has(>h1:first-child) {
+.box:where(:has(>h1:first-child)) {
     background: radial-gradient(ellipse at 50% -150%,#245574,transparent 79%),#14243a;
     text-align: center;
 }
@@ -72,8 +72,8 @@ button:disabled { opacity:.55; cursor:default }
 .box .grid-button { grid-template-columns:1fr; gap:0 }
 .box .grid-button .button { border:0; border-radius:0; border-bottom:var(--border); padding:12px 4px; font-weight:500 }
 .box .grid-button .button:hover { background:var(--panel) }
-.sponsors .button,.footer-sponsor a { background:#f4f8fc; color:#132640; justify-content:center; text-align:center; font-weight:700 }
-.sponsors .button:hover,.footer-sponsor a:hover { background:#d2edff; color:#102d4c }
+.sponsors .button,.footer-sponsor a { background:#a8b4c2; color:#102139; justify-content:center; text-align:center; font-weight:700 }
+.sponsors .button:hover,.footer-sponsor a:hover { background:#b9c9d9; color:#102139 }
 label { font-size: 14px; color: #cbd5e1 }
 input,textarea { background:var(--bg-main); padding:10px; accent-color:var(--accent) }
 textarea { resize:vertical }
@@ -100,10 +100,6 @@ td:last-child:not(:only-child),thead th:last-child { text-align:right }
 .timeline li { border-top:2px solid #365874; padding:14px 20px 0 0; position:relative }
 .timeline li::before { content:""; position:absolute; top:-7px; left:0; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #163552 }
 .timeline strong { font-size:21px; display:block; color:var(--link) }
-.fees { display:grid; gap:10px }
-.fees > div { background:var(--panel); padding:14px; border-radius:9px; display:flex; align-items:center; justify-content:space-between; gap:12px }
-.fees strong { font-size:22px; white-space:nowrap; color:var(--link) }
-.fees p+p { font-size:13px; color:var(--text-muted) }
 .news-page { width:min(100%,1040px); margin:auto; gap:var(--gap) }
 .news-overview__list { gap:var(--gap); min-width:0 }
 .news-overview-card__media { max-height:none; overflow:visible }

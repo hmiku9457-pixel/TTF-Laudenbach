@@ -51,28 +51,27 @@ export function fixture(game, team, halls) {
 export function resultCell(item) {
     const cell = el("td", item.result, "result");
     if (item.played) highlightGameResult(cell, "TTF Laudenbach", "", item.result);
-    if (item.played && getSafeHttpUrl(item.game.report)) {
-        const report = link(item.result,item.game.report);
-        report.setAttribute("aria-label","Spielbericht · "+item.opponent+" · "+item.result);
-        cell.replaceChildren(report);
-    }
     return cell;
 }
-export function venueCell(item) {
+export function venueCell(item, compact = false) {
     const cell = el("td");
     const local = item.home || item.game.heim.startsWith("TTF Laudenbach");
+    if (compact && !local) {
+        cell.textContent = "Auswärts";
+        return cell;
+    }
     const target = local && /^[12]$/.test(item.code) ? "/pages/training.html#ort-"+item.code : item.team.source;
     if (target) cell.append(link(item.venue, target));
     else cell.textContent = item.venue;
     return cell;
 }
 
-export function rowFor(item, result = true) {
+export function rowFor(item, result = true, compact = false) {
     const row = el("tr");
     const team = el("td");
     team.append(teamLink(item.team));
     row.append(el("td", item.game.datum), el("td",item.time), team,
-        el("td",item.opponent), venueCell(item));
+        el("td",item.opponent), venueCell(item,compact));
     if (result) row.append(resultCell(item));
     return row;
 }
@@ -106,7 +105,7 @@ function tableFor(items) {
     return region;
 }
 
-function renderCalendar(items) {
+function renderCalendar(items, preferredMonth) {
     const region = el("div");
     const select = el("select");
     select.setAttribute("aria-label","Kalendermonat");
@@ -125,7 +124,7 @@ function renderCalendar(items) {
         const name = new Date(month+"-01T12:00").toLocaleString("de-DE",{month:"long",year:"numeric"});
         select.add(new Option(name,month));
     }
-    select.value = months.find(m => m >= localDay().slice(0,7)) || months.at(-1);
+    select.value = months.includes(preferredMonth) ? preferredMonth : months.find(m => m >= localDay().slice(0,7)) || months.at(-1);
     function draw() {
         prev.disabled = select.selectedIndex === 0;
         next.disabled = select.selectedIndex === months.length-1;
@@ -161,20 +160,42 @@ function renderCalendar(items) {
 }
 
 function schedule(data) {
-    const select = document.querySelector("#team");
-    data.teams.forEach(team => select.add(new Option(team.title,team.id)));
+    const options = document.querySelector("#team-options");
+    const schedule = document.querySelector("#schedule");
+    const summary = document.querySelector("#team-count");
     const buttons = document.querySelectorAll("[data-view]");
+    const choices = data.teams.map(team => {
+        const input = el("input");
+        input.type = "checkbox";
+        input.value = team.id;
+        input.checked = true;
+        const label = el("label");
+        label.append(input, team.title);
+        options.append(label);
+        return {team,input};
+    });
+    let month;
     function show() {
-        const teams = data.teams.filter(t => !select.value || select.value===t.id);
+        month = schedule.querySelector("select")?.value || month;
+        const teams = choices.filter(c => c.input.checked).map(c => c.team);
+        summary.textContent = teams.length + " von " + choices.length + " ausgewählt";
         const items = fixtures(teams,data.halls);
-        const calendar = document.querySelector('[data-view="calendar"]').ariaPressed === "true";
-        document.querySelector("#schedule").replaceChildren(calendar ? renderCalendar(items) : tableFor(items));
+        const calendar = document.querySelector('[data-view="calendar"]').getAttribute("aria-pressed") === "true";
+        schedule.replaceChildren(!teams.length ? el("p","Bitte mindestens eine Mannschaft auswählen.","empty-selection")
+            : calendar ? renderCalendar(items,month) : tableFor(items));
     }
+    document.querySelectorAll("[data-filter]").forEach(button => {
+        const group = button.dataset.filter;
+        button.onclick = () => {
+            choices.forEach(({team,input}) => input.checked = group === "all" || team.group === group);
+            show();
+        };
+    });
     buttons.forEach(b => b.onclick = () => {
         buttons.forEach(tab => tab.setAttribute("aria-pressed", String(tab===b)));
         show();
     });
-    select.onchange = show;
+    options.addEventListener("change",show);
     show();
 }
 

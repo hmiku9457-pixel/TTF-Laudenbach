@@ -14,8 +14,7 @@ function createGameConfig(targetId, url) {
         context: () => context(targetId),
         cells: (game, {team,halls}) => {
             const item = fixture(game,team,halls);
-            const meta = team.games.find(g => g.datum===game.datum && g.heim===game.heim && g.gast===game.gast);
-            return [game.datum,item.time,venueCell(item),item.opponent,resultCell({...item,game:meta||game})];
+            return [game.datum,item.time,venueCell(item),item.opponent,resultCell(item)];
         },
         emptyMessage: "Für diese Mannschaft sind aktuell keine Spiele eingetragen.",
         errorMessage: "Der Spielplan konnte nicht geladen werden."

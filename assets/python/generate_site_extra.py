@@ -82,11 +82,19 @@ def build(output):
             raise ValueError("Ungültiger Mitgliedsbeitrag") from exc
         amount = f"{n:.2f}".replace(".", ",") if n != n.to_integral_value() else f"{n:.0f}"
         category = text(r["category"])
-        if r.get("note"):
-            category = f'<p>{category}</p><p>{text(r["note"])}</p>'
-        fee_rows.append([category, amount + "€"])
-    values["fees"] = '<div class="fees">' + "".join(
-        f'<div><div>{category}</div><strong>{amount}</strong></div>' for category, amount in fee_rows) + '</div>'
+        note = text(r["note"]).removeprefix("(").removesuffix(")") if r.get("note") else ""
+        symbol = "membership"
+        if category == "Schüler und Jugendliche bis einschließlich 18 Jahre":
+            note = " · ".join(filter(None, (category, note)))
+            category, symbol = "Jugend", "youth"
+        elif category == "Familienbeitrag":
+            category, symbol = "Familien", "club"
+        elif note in ("Aktiv", "Passiv"):
+            symbol = "activity" if note == "Aktiv" else "support"
+            note += "e Mitgliedschaft"
+        fee_rows.append(f'<article class="fee"><span class="member-icon" data-symbol="{symbol}" aria-hidden="true"></span>'
+                        f'<h3>{category}</h3><strong>{amount} €</strong><small>pro Jahr</small><p>{note}</p></article>')
+    values["fees"] = '<div class="fees">' + "".join(fee_rows) + '</div>'
     stat, join = pdf(documents["statutes"]), pdf(documents["join"])
     seen = set()
     for target in ("pages/unserVerein.html", "pages/vereinsmitgliedschaft.html", "pages/dokumente.html", "pages/dokumente/newsletter.html", "components/header.html"):

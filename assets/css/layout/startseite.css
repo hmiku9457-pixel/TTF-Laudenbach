@@ -1,7 +1,15 @@
 .home-row { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:var(--gap) }
 .home-right { align-self:start }
 .home-news { display:block }
-.news-slide:not(.active),.home-games-tabs__separator { display:none }
+/* Slides share a grid cell. The tallest preview at the current width sets the height. */
+.home-games-tabs__separator { display:none }
+.news-slider { display:grid; grid-template-columns:minmax(0,1fr) }
+.news-slide { grid-area:1/1; min-width:0 }
+.news-slide:not(.active) { visibility:hidden; pointer-events:none }
+.news-slider__footer { grid-row:2 }
+.news-slider__button--toggle { min-width:7.5em }
+.news-slider__read-more[hidden] { display:block !important; visibility:hidden }
+.news-slider__read-more:empty::before { content:"Mehr lesen" }
 .news-slide__body { display:flex; flex-direction:column-reverse }
 .news-slide__media img { width:100%; height:280px; display:block; object-fit:contain; background:var(--bg-main); border-radius:9px; margin-bottom:12px }
 .news-slide h3 { font-size:24px; letter-spacing:-.3px }
@@ -22,7 +30,10 @@
 .home-games th:nth-child(1) { width:17% }
 .home-games th:nth-child(2) { width:13% }
 .home-games th:nth-child(3) { width:17% }
-.home-games th:nth-child(6) { width:13%; text-align:center }
+.home-games th:nth-child(5) { text-align:left }
+.home-games th:nth-child(6) { width:14%; text-align:center }
+.home-games th,.home-games td { padding-inline:5px }
+.home-games th:last-child,.home-games td:last-child { padding-inline:5px }
 .home-games td { overflow-wrap:anywhere }
 .home-games td a { color:var(--copy) }
 .training td:nth-child(3) { color:var(--link); font-weight:600 }
@@ -38,8 +49,8 @@
 #kontakt .contact-form { grid-template-rows:auto auto 1fr auto auto }
 #kontakt textarea { min-height:110px; flex:1 }
 #teamcard > a { display:inline-block; margin-top:15px }
-#teamcard table { min-width:385px }
-#teamcard td:nth-child(n+3),#teamcard th:nth-child(n+3) { text-align:right }
+#teamcard table { min-width:0 }
+#teamcard td:nth-child(n+3),#teamcard th:nth-child(n+3) { text-align:center }
 #teamcard td:first-child { white-space:nowrap }
 h2:is(.calendar,.people,.paper,.clock,.pin)::before,.contact-form h2::before {
     width:21px; height:21px; border-radius:0; vertical-align:-.18em;

@@ -60,7 +60,7 @@ progress { display:block; width:100%; height:10px; accent-color:var(--accent); m
     .calendar-bar { gap:5px }
     .calendar-bar select { max-width:calc(100% - 85px); padding:8px }
 }
-table tbody td.result,table thead tr th:last-child:is(.table-schedule th,.fixtures th,#home-games-past th) { text-align:center }
+table tbody td.result:last-child, :is(.table-schedule,.fixtures,#home-games-past) thead th:last-child { text-align:center }
 .form-status.error { color:var(--error) }
 .form-status.success { color:var(--success) }
 .table-scroll { container-type:inline-size }
@@ -83,18 +83,40 @@ table tbody td.result,table thead tr th:last-child:is(.table-schedule th,.fixtur
     table.stackable td.result:last-child { text-align:center }
     .table-schedule td:last-child,.stackable td[colspan] { grid-column:1/-1 }
 }
-@container (max-width: 410px) {
-    #teamcard table,.training { min-width:0; font-size:12px }
-    #teamcard th,#teamcard td,.training th,.training td { font-size:12px; padding:9px 3px; white-space:normal }
-    #teamcard td:first-child { white-space:normal }
+/* Keep one header row on the homepage, even in the narrower right column. */
+.venue-short,.stat-short { display:none }
+@container (max-width: 470px) {
+    .venue-long { display:none }
+    .venue-short { display:inline; white-space:nowrap }
+    .training th,.training td,#teamcard th,#teamcard td { padding:10px 4px; font-size:13px }
+    #teamcard th,.training th { font-size:12px }
 }
-@container (max-width: 335px) {
-    #teamcard table,.training,.training tbody,#teamcard tbody { display:block }
-    #teamcard thead,.training thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-    #teamcard tr,.training tr { display:flex; flex-wrap:wrap; gap:5px 14px; border-bottom:var(--border); padding:10px 0 }
-    #teamcard td,.training td { border:0; padding:0; font-size:13px; overflow-wrap:anywhere; text-align:left }
-    #teamcard td::before,.training td::before { content:attr(data-label); font-size:11px; color:#aabed2; display:block }
-    .training td:last-child { flex-basis:100%; max-width:none }
+@container (max-width: 390px) {
+    #teamcard .stat-long { display:none }
+    #teamcard .stat-short { display:inline; text-decoration:none }
+    #teamcard td,#teamcard th,.training th,.training td { font-size:12px; padding:10px 3px }
 }
-.result a { color:inherit; text-decoration:underline; text-decoration-thickness:1px }
-.result a:hover { text-decoration-thickness:2px }
+@container (max-width: 315px) {
+    .training th,.training td,#teamcard th,#teamcard td { padding-inline:2px }
+    .training td:not(:last-child),#teamcard td:nth-child(2) { overflow-wrap:anywhere; hyphens:auto }
+    .training td:nth-child(3) { white-space:nowrap }
+}
+#fixtures .toolbar { padding-bottom:14px; border-bottom:var(--border) }
+#filter-title { margin:0; border:0; padding:0 }
+#fixtures .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; width:min(100%,230px) }
+#fixtures .tabs button { white-space:nowrap; min-height:42px }
+.quick-teams,#team-options { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.quick-teams button { font-size:14px; padding:7px 13px }
+#team-count { margin-left:auto; color:var(--copy); font-size:13px }
+#team-options { gap:8px 20px; margin:12px 0 16px; padding-bottom:12px; border-bottom:var(--border) }
+#team-options label { display:flex; align-items:center; cursor:pointer; padding:8px 0; gap:5px }
+#team-options label:has(:checked) { color:var(--link) }
+#team-options input { margin:0; cursor:pointer }
+.empty-selection { text-align:center; padding:24px 0 }
+.month article .result { text-align:center }
+@media(max-width:540px) {
+    .quick-teams { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+    .quick-teams button { padding:9px 2px; font-size:13px }
+    #team-count { grid-column:1/-1; margin:8px 0 0 }
+    #fixtures .tabs { width:100% }
+}

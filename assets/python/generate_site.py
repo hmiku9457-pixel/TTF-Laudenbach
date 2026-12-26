@@ -92,7 +92,12 @@ def render_training(data):
             raise ValueError("Training: ungültige Auswahl")
         if not isinstance(time, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", time):
             raise ValueError("Training: Uhrzeit muss HH:MM sein")
-        rows.append([text(day), text(group), time, text(halls[hall]["name"])])
+        name = text(halls[hall]["name"])
+        town = next((town for town in ("Weikersheim", "Laudenbach") if name.endswith(" " + town)), None)
+        if town:
+            name = (f'<span class="venue-long">{name}</span>'
+                    f'<span class="venue-short">{town}</span>')
+        rows.append([text(day), text(group), time, name])
     out = '<h2 class="clock">Trainingszeiten</h2>' + table("Trainingszeiten", rows, ("Tag", "Gruppe", "Beginn", "Trainingsort"), "training")
     if data.get("notice"):
         out += f'<p class="notice">{text(data["notice"])}</p>'

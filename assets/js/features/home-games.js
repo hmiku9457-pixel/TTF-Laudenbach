@@ -1,7 +1,7 @@
 import { el, fixtures, rowFor, sportData, teamLink, upcoming } from "./sport.js";
 
 function fill(body, items, past) {
-    body.replaceChildren(...items.map(item => rowFor(item,past)));
+    body.replaceChildren(...items.map(item => rowFor(item,past,true)));
     if (!items.length) {
         const cell = body.insertRow().insertCell();
         cell.colSpan = past ? 6 : 5;
